@@ -1,0 +1,29 @@
+level,run_type,pool_round,run_key,pool_id,seq_field,n_libraries,n_missing,n_duplicate_values,n_libraries_in_duplicates
+pool,full_lane,Test Lane,NA,Och-ACat,full_seq_decode,42,0,0,0
+pool,full_lane,Test Lane,NA,Och-ACat,full_seq_name,42,0,0,0
+pool,full_lane,Test Lane,NA,Och-ATum,full_seq_decode,36,0,0,0
+pool,full_lane,Test Lane,NA,Och-ATum,full_seq_name,36,0,0,0
+pool,full_lane,Test Lane,NA,Och-CCat,full_seq_decode,48,0,0,0
+pool,full_lane,Test Lane,NA,Och-CCat,full_seq_name,48,0,0,0
+pool,full_lane,Test Lane,NA,Och-CTum,full_seq_decode,48,0,0,0
+pool,full_lane,Test Lane,NA,Och-CTum,full_seq_name,48,0,0,0
+pool,full_lane,Test Lane 2,NA,Och-ACan-full,full_seq_decode,24,0,0,0
+pool,full_lane,Test Lane 2,NA,Och-ACan-full,full_seq_name,24,0,0,0
+pool,full_lane,Test Lane 2,NA,Och-CBur-full,full_seq_decode,48,0,0,0
+pool,full_lane,Test Lane 2,NA,Och-CBur-full,full_seq_name,48,0,0,0
+pool,test_lane,Test Lane,NA,Och-A,novogene_seq_id,84,0,0,0
+pool,test_lane,Test Lane,NA,Och-A,sequence_id,84,0,0,0
+pool,test_lane,Test Lane,NA,Och-C,novogene_seq_id,113,0,0,0
+pool,test_lane,Test Lane,NA,Och-C,sequence_id,113,0,0,0
+pool,test_lane_2,Test Lane 2,NA,Och-A-2,novogene_seq_id,24,0,0,0
+pool,test_lane_2,Test Lane 2,NA,Och-A-2,sequence_id,24,0,0,0
+pool,test_lane_2,Test Lane 2,NA,Och-C-2,novogene_seq_id,64,0,0,0
+pool,test_lane_2,Test Lane 2,NA,Och-C-2,sequence_id,64,0,0,0
+run,full_lane,Test Lane,full_lane|Test Lane,NA,full_seq_decode,174,0,0,0
+run,full_lane,Test Lane,full_lane|Test Lane,NA,full_seq_name,174,0,0,0
+run,full_lane,Test Lane 2,full_lane|Test Lane 2,NA,full_seq_decode,72,0,0,0
+run,full_lane,Test Lane 2,full_lane|Test Lane 2,NA,full_seq_name,72,0,0,0
+run,test_lane,Test Lane,test_lane|Test Lane,NA,novogene_seq_id,197,0,0,0
+run,test_lane,Test Lane,test_lane|Test Lane,NA,sequence_id,197,0,0,0
+run,test_lane_2,Test Lane 2,test_lane_2|Test Lane 2,NA,novogene_seq_id,88,0,0,0
+run,test_lane_2,Test Lane 2,test_lane_2|Test Lane 2,NA,sequence_id,88,0,0,0
