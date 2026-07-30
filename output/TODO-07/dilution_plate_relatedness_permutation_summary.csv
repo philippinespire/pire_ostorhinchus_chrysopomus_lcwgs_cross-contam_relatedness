@@ -1,0 +1,16 @@
+plate_key,plateid,n_wells,metric,observed_value,permutation_mean,permutation_sd,enrichment_p_value,two_sided_p_value
+Och-C_DilutionPlate,Och-C_DilutionPlate,96,neighbor_relatedness_mean,NA,NA,NA,NA,NA
+Och-C_DilutionPlate,Och-C_DilutionPlate,96,neighbor_relatedness_median,NA,NA,NA,NA,NA
+Och-C_DilutionPlate,Och-C_DilutionPlate,96,neighbor_relatedness_max,NA,NA,NA,NA,NA
+Och-C_DilutionPlate,Och-C_DilutionPlate,96,prop_neighbor_relatedness_ge_0_125,NA,NA,NA,NA,NA
+Och-C_DilutionPlate,Och-C_DilutionPlate,96,prop_neighbor_relatedness_ge_0_25,NA,NA,NA,NA,NA
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,59,neighbor_relatedness_mean,NA,NA,NA,NA,NA
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,59,neighbor_relatedness_median,NA,NA,NA,NA,NA
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,59,neighbor_relatedness_max,NA,NA,NA,NA,NA
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,59,prop_neighbor_relatedness_ge_0_125,NA,NA,NA,NA,NA
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,59,prop_neighbor_relatedness_ge_0_25,NA,NA,NA,NA,NA
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,75,neighbor_relatedness_mean,NA,NA,NA,NA,NA
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,75,neighbor_relatedness_median,NA,NA,NA,NA,NA
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,75,neighbor_relatedness_max,NA,NA,NA,NA,NA
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,75,prop_neighbor_relatedness_ge_0_125,NA,NA,NA,NA,NA
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,75,prop_neighbor_relatedness_ge_0_25,NA,NA,NA,NA,NA
