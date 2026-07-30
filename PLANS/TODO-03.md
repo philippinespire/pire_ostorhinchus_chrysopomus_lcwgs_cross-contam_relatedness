@@ -1,30 +1,28 @@
-# TODO 3 Plan
+# Task 03 plan — tissue-subsampling order
 
-Goal: Test tissue subsampling order effects by sorting by `date_subsampling`, `subsampler`, `individual_id` and evaluating adjacency or periodic contamination patterns with permutation baselines.
+Status: implemented in `scripts/03_tissue_subsampling_relatedness_tests.R`.
+
+## Goal
+
+Test whether specimens adjacent in tissue-subsampling order have greater pairwise relatedness than expected under random ordering within the same event.
 
 ## Inputs
-- `output/admixture_extraction_library_key.csv`
-- `data/och_extractions_only.xlsx`
 
-## Proposed Steps
-1. Load extraction metadata and normalize identifiers (`individual_id`, `extraction_id`) into canonical keys (strip `-`/`_`).
-2. Join admixture metrics (e.g., `admixedness`, `max_prop`, `dominant_cluster`) from the key table onto the extraction data by canonical individual key.
-3. Sort within each (`date_subsampling`, `subsampler`) group by `individual_id` numeric order (extract numeric portion).
-4. Define adjacency-based metrics within each group:
-   - Neighbor difference in `admixedness` (absolute delta between consecutive individuals).
-   - Indicator of high admixedness followed by low (or vice versa) using quantiles, without hard thresholds.
-5. Define periodic pattern tests:
-   - Compare sequences against alternating (period-2) and period-3 patterns using correlation with synthetic patterns based on `admixedness` ranks.
-6. Run permutation baselines within each (`date_subsampling`, `subsampler`) group by shuffling the order and recomputing adjacency/periodic metrics (e.g., 1,000 permutations).
-7. Aggregate results across groups and report empirical p-values for observed metrics.
-8. Save per-group metrics and permutation distributions for diagnostics.
+- `output/relatedness/relatedness_master_metadata.csv`
+- `output/relatedness/ngsremix_relatedness_pairs.csv`
 
-## Outputs
-- `output/tissue_subsampling_adjacency_metrics.csv`
-- `output/tissue_subsampling_permutation_summary.csv`
-- `output/tissue_subsampling_permutation_distributions.csv`
+## Method
 
-## Checks
-- Report groups with fewer than 3 individuals (insufficient for periodic checks).
-- Ensure each individual appears once per group; flag duplicates or missing joins.
-- Preserve all records; do not drop unmatched individuals.
+1. Group samples by subsampling date and subsampler.
+2. Reconstruct the documented order without inventing an order for missing identifiers.
+3. Look up relatedness for each adjacent pair.
+4. Compare observed summaries with at least 1,000 within-event permutations.
+5. Export observed pairs, metrics, null distributions, empirical p-values, and plots.
+
+Values near `0.125` and `0.25` may be displayed as approximate relationship references but are not contamination thresholds.
+
+## Output location
+
+- `output/TODO-03/`
+
+Small groups, missing pair estimates, duplicate identifiers, and unmatched samples must remain visible in diagnostics.

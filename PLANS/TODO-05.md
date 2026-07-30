@@ -1,30 +1,28 @@
-# TODO 5 Plan
+# Task 05 plan — extraction-plate adjacency
 
-Goal: Test extraction plate adjacency effects using `elution[1234]_plateid`, `elution[1234]_row`, `elution[1234]_column` to see whether admixed wells cluster near wells from different genetic groups.
+Status: planned. The existing task 05 script is admixture-based and requires conversion.
+
+## Goal
+
+Test whether specimens in neighboring extraction-plate wells have greater pairwise relatedness than expected from their arrangement on the same plate.
 
 ## Inputs
-- `output/admixture_extraction_library_key.csv`
+
+- `output/relatedness/relatedness_master_metadata.csv`
+- `output/relatedness/ngsremix_relatedness_pairs.csv`
 - `data/och_extractions_only.xlsx`
 
-## Proposed Steps
-1. Load extraction metadata and normalize identifiers (`individual_id`, `extraction_id`) into canonical keys (strip `-`/`_`).
-2. Join admixture metrics (`admixedness`, `dominant_cluster`) from the key table onto extraction metadata by canonical individual key.
-3. Reshape elution plate fields into a long table with one row per elution well (`elution1`–`elution4`).
-4. Standardize plate coordinates (row letter to index, column to integer) and flag missing/duplicate wells.
-5. For each plate, compute adjacency metrics based on 4-neighbor wells:
-   - Mean/median absolute differences in `admixedness` between adjacent wells.
-   - Dominant cluster mismatch rate between adjacent wells.
-6. Generate permutation baselines by shuffling `admixedness` and `dominant_cluster` within each plate and recomputing metrics.
-7. Aggregate observed vs permutation metrics with empirical p-values per plate.
-8. Save per-plate metrics, permutation summaries, distributions, and diagnostics.
+## Method
 
-## Outputs
-- `output/extraction_plate_adjacency_metrics.csv`
-- `output/extraction_plate_permutation_summary.csv`
-- `output/extraction_plate_permutation_distributions.csv`
-- `output/extraction_plate_diagnostics.csv`
+1. Reshape `elution1`–`elution4` plate, row, and column fields into one row per specimen-well record.
+2. Validate plate coordinates and report duplicated or missing wells.
+3. Define four-neighbor adjacency within each plate.
+4. Attach pairwise relatedness to observed neighboring specimens.
+5. Shuffle specimen placement within each plate to form a permutation baseline.
+6. Report per-plate observed statistics, empirical p-values, adjacent pairs, diagnostics, and heatmaps.
 
-## Checks
-- Report plates with fewer than 2 wells (insufficient adjacency).
-- Flag missing coordinates or duplicated wells; do not drop unmatched individuals.
-- Preserve all records and document counts per plate.
+## Planned output location
+
+- `output/TODO-05/`
+
+Plate association is supporting evidence only; genuine relatives placed near one another remain a possible explanation.

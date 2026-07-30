@@ -1,17 +1,22 @@
 # TODO
 
-Objective: Determine whether cross contamination can explain any of the admixed individuals in `data/och_admixture_values.csv`.
+## Objective
 
-Plan:
-1. Define admixed criteria from `data/och_admixture_values.csv` and produce a reproducible list of admixed and pure individuals.
-2. Build a unified key table that links admixture results to `data/och_extractions_only.xlsx` and `data/Och_SSLibrariesforCapture_metadata.xlsx`, preserving one row per individual and flagging known conflicts.
-3. Test tissue subsampling order effects by sorting by `date_subsampling`, `subsampler`, `individual_id` and evaluating adjacency or periodic contamination patterns with permutation baselines.
-4. Test extraction order effects by sorting by `date_extracting`, `tube_stuffer`, `individual_id` and evaluating adjacency or periodic contamination patterns with permutation baselines.
-5. Test extraction plate adjacency effects using `elution[1234]_plateid`, `elution[1234]_row`, `elution[1234]_column` to see whether admixed wells cluster near discordant pure wells.
-6. Test library plate adjacency effects using `Library Plate`, `Library plate row`, `Library plate col` from `data/Och_SSLibrariesforCapture_metadata.xlsx`.
-7. Test dilution plate adjacency effects using `Dilution Plate`, `Dilution Plate Row`, `Dilution Plate Col`.
-8. Check index integrity within sequencing pools: duplicates of `i5` and `i7` index combinations within the same pool or run.
-9. Check seq name integrity within sequencing pools: duplicates of `Test Lane Seq Name`, `NovoGeneSeqID`, `Full seq Name`, and decode names where they should be unique.
-10. Verify decode files against metadata for each sequencing run as described in `OBJECTIVES.md` using `data/pire_ostorhinchus_chrysopomus_lcwgs/*/fq_raw/decode_sedlist.txt`.
-11. Verify `data/pire_ostorhinchus_chrysopomus_lcwgs/GenErode_Och_20k/data/raw_reads_symlinks/` link naming consistency with original FASTQ names.
-12. Summarize evidence across all sources and identify which admixed individuals are plausibly explained by cross contamination.
+Determine whether unexpectedly elevated pairwise relatedness is associated with laboratory processing proximity, shared sequencing identifiers, or downstream file-organization errors. Evaluate technical explanations alongside genuine biological relatedness and other sources of uncertainty.
+
+## Status
+
+- [x] 1. Build a master metadata table mapping NGSremix indices and BAM paths to sample, extraction, library, and processing metadata.
+- [x] 2. Calculate pairwise relatedness (`0.5 × k1 + k2`) and kinship (`0.25 × k1 + 0.5 × k2`) from NGSremix output.
+- [x] 3. Test tissue-subsampling order using observed adjacent-pair relatedness and within-event permutation baselines.
+- [x] 4. Test extraction order using observed adjacent-pair relatedness and within-event permutation baselines.
+- [ ] 5. Convert the extraction-plate analysis to test whether adjacent wells have greater pairwise relatedness than expected from within-plate permutations.
+- [ ] 6. Convert the library-plate analysis to the same relatedness-based framework.
+- [ ] 7. Convert the dilution-plate analysis to the same relatedness-based framework.
+- [ ] 8. Check for duplicate or missing i5+i7 combinations within sequencing pools and connect flagged libraries to relatedness pairs.
+- [ ] 9. Check sequencing-name uniqueness within the relevant pools and runs and connect conflicts to relatedness pairs.
+- [ ] 10. Compare decode files with library metadata for each sequencing run and identify affected samples and pairs.
+- [ ] 11. Verify GenErode symlink identifiers against original FASTQ names and identify affected samples and pairs.
+- [ ] 12. Combine relatedness, laboratory proximity, identifier integrity, and notes into a candidate-evidence table without classifying elevated relatedness as contamination by itself.
+
+Detailed methods and expected outputs are in `PLANS/TODO-01.md` through `PLANS/TODO-12.md`.

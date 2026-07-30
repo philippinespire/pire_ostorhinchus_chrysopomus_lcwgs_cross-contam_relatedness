@@ -1,30 +1,26 @@
-# TODO 2 Plan
+# Task 02 plan — calculate pairwise relatedness
 
-Goal: Build a unified key table that links admixture results to `data/och_extractions_only.xlsx` and `data/Och_SSLibrariesforCapture_metadata.xlsx`, preserving one row per individual and flagging known conflicts.
+Status: implemented in `scripts/02_calculate_relatedness_metrics.R`.
+
+## Goal
+
+Convert NGSremix identity-by-descent coefficients into a named, reusable table of undirected specimen pairs.
 
 ## Inputs
-- `output/admixture_summary.csv` (from TODO #1)
-- `data/och_extractions_only.xlsx`
-- `data/Och_SSLibrariesforCapture_metadata.xlsx`
-- `data/pire_ostorhinchus_chrysopomus_lcwgs/*/fq_raw/decode_sedlist.txt`
 
-## Proposed Steps
-1. Inspect column names and key identifiers in the extraction and library metadata files.
-2. Parse `sample_id` from `output/admixture_summary.csv` into components (species code, era code, location code, individual id).
-3. Derive a canonical individual key (e.g., `species + era + location + individual_id`) to use across all tables.
-4. Create extraction metadata key(s) based on `individual_id` (and other available identifiers) while keeping all records.
-5. Create library metadata key(s) based on `Extraction_ID`, `Library_id`, and any individual-level identifiers.
-6. Join admixture to extraction metadata using the canonical individual key; summarize any one-to-many relationships without dropping rows.
-7. Use decode files to reconcile sequence naming differences between metadata and downstream files; capture any alternate name mappings.
-8. Join the result to library metadata using `Extraction_ID` when available, otherwise fall back to individual key with clear diagnostics.
-9. Flag known conflicts (`OcA0102311B`, `OchACat039`) and any mismatched or missing joins.
-10. Produce a unified key table plus a diagnostics table of join outcomes.
+- `data/ngsRemix/ngsremix_fixed_k3`
+- `output/relatedness/relatedness_master_metadata.csv`
 
-## Outputs
-- `output/admixture_extraction_library_key.csv` (one row per individual with join fields)
-- `output/admixture_extraction_library_diagnostics.csv` (join counts, unmatched records, conflicts)
+## Method
 
-## Checks
-- Confirm each individual has exactly 4 cluster probability rows before aggregation.
-- Report any individuals with missing extraction or library metadata.
-- Preserve all records; do not drop unmatched rows.
+1. Validate NGSremix indices against the master metadata.
+2. Attach specimen identifiers to both members of each pair.
+3. Calculate `relatedness = 0.5 × k1 + k2`.
+4. Calculate `kinship = 0.25 × k1 + 0.5 × k2`.
+5. Store a stable undirected pair key and preserve the original coefficients.
+
+## Output
+
+- `output/relatedness/ngsremix_relatedness_pairs.csv`
+
+Report invalid indices, duplicate pairs, self-pairs, and missing sample mappings.

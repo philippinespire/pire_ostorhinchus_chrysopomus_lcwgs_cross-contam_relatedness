@@ -1,24 +1,27 @@
-# TODO 1 Plan
+# Task 01 plan — build relatedness metadata
 
-Goal: Summarize admixture data into reusable continuous metrics without hard pure/admixed thresholds.
+Status: implemented in `scripts/01_build_relatedness_metadata_table.R`.
+
+## Goal
+
+Create one master sample table that maps NGSremix numeric indices and BAM paths to specimen, extraction, library, and processing metadata.
 
 ## Inputs
-- `data/och_admixture_values.csv`
 
-## Proposed Steps
-1. Load admixture data and standardize sample identifiers.
-2. Reshape to long format with `cluster` and `prop` columns.
-3. Produce a wide table with one row per individual and K1–K4 probabilities.
-4. Calculate continuous metrics (max cluster probability, admixedness, entropy, effective clusters).
-5. Generate QC summaries (prop sum, cluster count per individual).
-6. Save outputs for downstream joins.
+- `data/ngsRemix/bam_list_all_fullpath.txt`
+- `data/och_extractions_only.xlsx`
+- `data/Och_SSLibrariesforCapture_metadata.xlsx`
 
-## Outputs
-- `output/admixture_long.csv`
-- `output/admixture_metrics.csv`
-- `output/admixture_summary.csv`
-- `output/admixture_qc.csv`
+## Method
 
-## Checks
-- Ensure each individual has four cluster entries.
-- Confirm probability sums are near 1 with small residuals.
+1. Preserve BAM-list order and assign the NGSremix index.
+2. Parse sample identifiers from BAM basenames.
+3. Create normalized join keys while retaining original identifiers.
+4. Join extraction and library metadata.
+5. Diagnose missing, duplicated, and one-to-many joins.
+
+## Output
+
+- `output/relatedness/relatedness_master_metadata.csv`
+
+No sample should be silently removed because metadata are missing.

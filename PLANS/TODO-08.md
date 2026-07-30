@@ -1,29 +1,27 @@
-# TODO 8 Plan
+# Task 08 plan — index-pair integrity
 
-Goal: Check index integrity within sequencing pools to identify duplicate `i5` + `i7` index combinations among libraries sequenced together.
+Status: planned for the relatedness workflow. The existing task 08 script should be reviewed and converted where it depends on legacy inputs or outputs.
+
+## Goal
+
+Identify duplicate or missing i5+i7 index combinations within the same sequencing context and connect conflicts to affected samples and relatedness pairs.
 
 ## Inputs
-- `output/admixture_extraction_library_key.csv`
+
 - `data/Och_SSLibrariesforCapture_metadata.xlsx`
+- `output/relatedness/relatedness_master_metadata.csv`
+- `output/relatedness/ngsremix_relatedness_pairs.csv`
 
-## Proposed Steps
-1. Load library metadata and normalize identifiers (`individual_id`, `extraction_id`, `library_id`) into canonical keys (strip `-`/`_`).
-2. Extract index fields: `i5 Primer`, `i5 Index for Novogene`, `i7 Primer`, `i7 Index`.
-3. Build pool membership for each sequencing context:
-   - Test lane: `Pool for lcwgs test? = Yes` and group by `TestLanePool` (column BF).
-   - Test lane 2: `Pool Round = Test Lane 2` and group by `TestLanePool`.
-   - Full lane: `Pool for full seq? = Yes` and group by `Pool` (column CL).
-   - Include `Pool Round` to map pools to runs.
-4. For each pool, detect duplicate index pairs:
-   - Primary key: (`i5 Index for Novogene`, `i7 Index`).
-   - Report counts and which libraries share a duplicate combination.
-5. Summarize duplicates across all pools and flag pools with any duplicates.
-6. Save detailed and summary reports without dropping any records.
+## Method
 
-## Outputs
-- `output/index_pair_duplicates_by_pool.csv`
-- `output/index_pair_duplicate_summary.csv`
+1. Preserve original library, pool, run, i5, and i7 values.
+2. Define the applicable test-lane and full-lane sequencing contexts.
+3. Detect duplicate index pairs within each context.
+4. Report missing indexes separately from duplicates.
+5. Map affected libraries to specimens and retrieve pairwise relatedness among conflicts.
 
-## Checks
-- Report missing index values separately (do not drop).
-- Preserve all rows and document counts per pool/run.
+## Planned output location
+
+- `output/TODO-08/`
+
+A duplicate index pair is a technical conflict; relatedness helps characterize its genetic consequence but is not required for the conflict to be valid.

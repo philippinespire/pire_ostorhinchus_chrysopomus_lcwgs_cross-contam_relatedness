@@ -1,12 +1,28 @@
 # Data
 
-This directory contains the analysis inputs and mirrors the Wahab repo layout for the Och LCWGS project.
+This directory contains genetic results and laboratory, sequencing, and provenance metadata for the relatedness-based cross-contamination investigation.
 
-Contents:
-- `och_admixture_values.csv`: individual-level admixture summaries.
-- `och_extractions_only.xlsx`: extraction metadata and tissue subsampling notes.
-- `Och_SSLibrariesforCapture_metadata.xlsx`: library construction and sequencing metadata.
-- `individuals_sheet_och.xlsx`: individual-level reference sheet used to reconcile identifiers and sampling context.
-- `lot_sheet_och.xlsx`: lot-level reference sheet for tissue/extraction tracking and provenance.
-- `seq_reports/`: sequencing summary spreadsheets from Novogene.
-- `pire_ostorhinchus_chrysopomus_lcwgs/`: Wahab repo-style layout for sequencing runs and GenErode symlink captures.
+## Primary relatedness inputs
+
+- `ngsRemix/ngsremix_fixed_k3`: pairwise NGSremix `k0`, `k1`, and `k2` estimates.
+- `ngsRemix/ngsremix_fixed_k3.anccoef`: ancestry coefficients used by the NGSremix analysis.
+- `ngsRemix/bam_list_all_fullpath.txt`: ordered BAM paths used to map NGSremix row indices to specimens.
+- `ngsRemix/k1_k2_and_total_relatedness_script_ceb.R`: earlier exploratory relatedness and plotting script retained for provenance.
+
+See `ngsRemix/README.md` for details.
+
+## Laboratory and sample metadata
+
+- `och_extractions_only.xlsx`: individual, tissue-subsampling, extraction, plate, and laboratory-note metadata.
+- `Och_SSLibrariesforCapture_metadata.xlsx`: library construction, plate, index, pool, and sequencing-name metadata.
+- `individuals_sheet_och.xlsx`: individual-level reference sheet for identifiers and sampling context.
+- `lot_sheet_och.xlsx`: lot-level tissue and extraction tracking.
+
+## Sequencing and provenance metadata
+
+- `seq_reports/`: Novogene sequencing summary spreadsheets.
+- `pire_ostorhinchus_chrysopomus_lcwgs/`: sequencing-run decode files and captured GenErode symlink listings.
+
+## Inherited supporting input
+
+- `och_admixture_values.csv`: admixture summaries retained from the earlier repository. This is not the primary response variable in the current workflow, although it may remain useful for ancestry context or comparison with legacy analyses.

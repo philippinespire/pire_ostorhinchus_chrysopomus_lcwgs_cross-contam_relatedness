@@ -1,82 +1,65 @@
 # Scripts
 
-## TODO 01
-Script: `01_admixture_summary.R`
-Summarizes admixture proportions into reusable, continuous metrics. Produces long and wide tables plus per-sample metrics and QC outputs for downstream joins.
+Run scripts from the repository root. The current relatedness workflow is implemented through task 04. Scripts for tasks 05–12 were inherited from the admixture project and require conversion before use for the objectives in this repository.
 
----
-## TODO 02
-Script: `02_build_key_table.R`
-Builds a unified key table linking admixture summaries to extraction metadata, library metadata, and decode mappings. Generates diagnostics for unmatched or mismatched joins.
+## Current relatedness workflow
 
----
-## TODO 03
-Script: `03_tissue_subsampling_tests.R`
-Tests whether tissue subsampling order shows non-random admixture patterns within each (`date_subsampling_date`, `subsampler`) group using continuous `admixedness` metrics and permutation baselines. Also generates K2–K4 and K4-only heatmaps by individual faceted by location and era.
+### Task 01 — master metadata
 
-Statistical hypotheses:
-- Adjacency shifts: observed neighbor-to-neighbor changes in `admixedness` are consistent with random ordering within a subsampling group.
-- High/low transitions: the observed rate of switching between lower and higher `admixedness` quantiles is consistent with random ordering.
-- Period-2 pattern: the observed sequence is not more correlated with an alternating pattern than expected under random ordering.
-- Period-3 pattern: the observed sequence is not more correlated with a period-3 pattern than expected under random ordering.
+Script: `01_build_relatedness_metadata_table.R`
 
-Each hypothesis is evaluated using empirical p-values derived from within-group permutations.
+Maps the ordered BAM list to specimen identifiers and joins extraction and library metadata. Produces the master sample-level metadata used by downstream relatedness analyses.
 
----
-## TODO 04
-Script: `04_extraction_order_tests.R`
-Tests whether extraction order shows non-random admixture patterns within each (`date_extracting_date`, `tube_stuffer`) group using continuous `admixedness` metrics and permutation baselines.
+Expected output: `output/relatedness/relatedness_master_metadata.csv`.
 
-Statistical hypotheses:
-- Adjacency shifts: observed neighbor-to-neighbor changes in `admixedness` are consistent with random ordering within an extraction group.
-- High/low transitions: the observed rate of switching between lower and higher `admixedness` quantiles is consistent with random ordering.
-- Period-2 pattern: the observed sequence is not more correlated with an alternating pattern than expected under random ordering.
-- Period-3 pattern: the observed sequence is not more correlated with a period-3 pattern than expected under random ordering.
+### Task 02 — pairwise metrics
 
-Each hypothesis is evaluated using empirical p-values derived from within-group permutations.
+Script: `02_calculate_relatedness_metrics.R`
 
----
-## TODO 05
-Script: `05_extraction_plate_adjacency.R`
-Tests whether extraction plate layout shows non-random spatial adjacency patterns in `admixedness` and dominant genetic cluster using 4-neighbor wells within each plate and permutation baselines. Also generates plate-layout heatmaps (admixedness, K4 affiliation, dominant cluster) and per-plate admixedness summaries.
+Reads the NGSremix pairwise coefficients, maps numeric indices to samples, and calculates relatedness and kinship statistics.
 
----
-## TODO 06
-Script: `06_library_plate_adjacency.R`
-Tests whether library plate layout shows non-random spatial adjacency patterns in `admixedness` and dominant genetic cluster using 4-neighbor wells within each plate and permutation baselines. Also generates plate-layout heatmaps (admixedness, K4 affiliation, dominant cluster) and per-plate admixedness summaries.
+Expected output: `output/relatedness/ngsremix_relatedness_pairs.csv`.
 
----
-## TODO 07
-Script: `07_dilution_plate_adjacency.R`
-Tests whether dilution plate layout shows non-random spatial adjacency patterns in `admixedness` and dominant genetic cluster using 4-neighbor wells within each plate and permutation baselines. Also generates plate-layout heatmaps (admixedness, K4 affiliation, dominant cluster) and per-plate admixedness summaries.
+Note: scripts 01–02 currently reference these filenames directly under `output/`, whereas scripts 03–04 and the existing generated files use `output/relatedness/`. The code paths must be harmonized before a clean end-to-end rerun.
 
----
-## TODO 08
-Script: `08_index_integrity_checks.R`
-Checks for duplicate i5+i7 index pairs within sequencing pools and within `Pool Round` runs using library metadata. Outputs pool-level duplicate details, summary counts with missing index diagnostics, and a rendered summary table PNG.
+### Task 03 — tissue-subsampling order
 
----
-## TODO 09
-Script: `09_seq_name_integrity_checks.R`
-Checks for duplicate sequencing name fields within pools and `Pool Round` runs using library metadata. Outputs pool-level duplicate details and summary counts with missing name diagnostics.
+Script: `03_tissue_subsampling_relatedness_tests.R`
 
----
-## TODO 10
-Script: `10_decode_file_checks.R`
-Compares decode sedlist files to expected metadata pairs for each sequencing run and reports unmatched decode entries, missing expected pairs, and per-run summaries.
+Tests whether samples adjacent in the documented tissue-subsampling order have greater pairwise relatedness than expected under within-event permutations. It reports observed adjacent pairs, group-level metrics, permutation summaries, distributions, and diagnostic plots.
 
----
-## TODO 11
-Script: `11_generode_symlink_checks.R`
-Checks GenErode symlink naming consistency by comparing normalized individual IDs in link vs target filenames and reports mismatches by era.
+The values `0.125` and `0.25` are used descriptively as approximate relationship levels; they are not contamination thresholds.
 
-Statistical hypotheses:
-- Adjacency differences: observed neighbor-to-neighbor `admixedness` differences are consistent with random arrangement within each plate.
-- Cluster mismatch: observed dominant-cluster mismatch rates between neighboring wells are consistent with random arrangement within each plate.
+### Task 04 — extraction order
 
-Each hypothesis is evaluated using empirical p-values derived from within-plate permutations.
+Script: `04_extraction_order_relatedness_tests.R`
 
----
-## TODO 12
-Script: `12_contamination_evidence_summary.R`
-Synthesizes evidence across all contamination sources (order effects, plate adjacency, index/seq duplicates, decode mismatches, symlink checks, and lab notes) into per-individual summaries and a prioritized candidate list.
+Tests whether samples adjacent in the documented extraction order have greater pairwise relatedness than expected under within-event permutations. It produces the analogous extraction-order tables and figures.
+
+## Legacy admixture scripts
+
+The following scripts came from the earlier admixture-focused repository:
+
+- `01_admixture_summary.R`
+- `02_build_key_table.R`
+- `03_tissue_subsampling_tests.R`
+- `04_extraction_order_tests.R`
+- `05_extraction_plate_adjacency.R`
+- `06_library_plate_adjacency.R`
+- `07_dilution_plate_adjacency.R`
+- `08_index_integrity_checks.R`
+- `09_seq_name_integrity_checks.R`
+- `10_decode_file_checks.R`
+- `11_generode_symlink_checks.R`
+- `12_contamination_evidence_summary.R`
+
+The duplicate task 01–04 scripts are superseded by the relatedness versions listed above. Scripts 05–12 contain useful inherited logic, but their inputs, metrics, joins, outputs, and interpretations may still depend on admixture summaries. Convert and validate them against the corresponding `PLANS/TODO-*.md` file before treating them as part of the relatedness workflow.
+
+## Implementation expectations for tasks 05–12
+
+- Use the master sample metadata and undirected pairwise-relatedness table as primary inputs.
+- Preserve original identifiers alongside normalized join keys.
+- Retain unmatched samples and missing pair estimates in diagnostic outputs.
+- Use within-event or within-plate permutation baselines where appropriate.
+- Connect identifier-integrity problems to affected samples and relatedness pairs.
+- Do not label elevated relatedness as contamination without corroborating technical evidence.

@@ -1,29 +1,25 @@
-# TODO 9 Plan
+# Task 09 plan — sequencing-name integrity
 
-Goal: Check sequence name integrity within sequencing pools by finding duplicate `Test Lane Seq Name`, `NovoGeneSeqID`, `Full seq Name`, and decode names where they should be unique.
+Status: planned for the relatedness workflow. The existing task 09 script requires review and integration with relatedness outputs.
+
+## Goal
+
+Find sequencing names that are missing or assigned to multiple libraries where uniqueness is expected, then connect conflicts to samples and relatedness pairs.
 
 ## Inputs
-- `output/admixture_extraction_library_key.csv`
+
 - `data/Och_SSLibrariesforCapture_metadata.xlsx`
+- `output/relatedness/relatedness_master_metadata.csv`
+- `output/relatedness/ngsremix_relatedness_pairs.csv`
 
-## Proposed Steps
-1. Load library metadata and normalize identifiers (`individual_id`, `extraction_id`, `library_id`) into canonical keys (strip `-`/`_`).
-2. Extract sequencing name fields:
-   - Test lane: `Test Lane Seq Name`, `NovoGeneSeqID`, `Sequence_ID`.
-   - Full lane: `Full seq Name`, `Full seq decode`.
-3. Build pool/run membership:
-   - Test lane: `Pool for lcwgs test? = Yes`, group by `TestLanePool`, and retain `Pool Round` (Test Lane vs Test Lane 2).
-   - Full lane: `Pool for full seq? = Yes`, group by `Pool`, retain `Pool Round`.
-4. For each pool/run, identify duplicates for each name field:
-   - Count duplicates of `Test Lane Seq Name` and `NovoGeneSeqID` within test lane pools/runs.
-   - Count duplicates of `Full seq Name` and `Full seq decode` within full lane pools/runs.
-5. Summarize duplicates across pools and runs and flag any pools with repeated names.
-6. Save detailed duplicate tables and summary tables without dropping any records.
+## Method
 
-## Outputs
-- `output/seq_name_duplicates_by_pool.csv`
-- `output/seq_name_duplicate_summary.csv`
+1. Evaluate `Test Lane Seq Name`, `NovoGeneSeqID`, `Full seq Name`, and other applicable fields.
+2. Test uniqueness within the correct pool and run.
+3. Distinguish legitimate reuse across separate contexts from conflicts within one context.
+4. Map each conflict to libraries, specimens, and available relatedness estimates.
+5. Preserve original names and normalized comparison keys.
 
-## Checks
-- Report missing name values separately (do not drop).
-- Preserve all rows and document counts per pool/run.
+## Planned output location
+
+- `output/TODO-09/`

@@ -1,185 +1,113 @@
 # Objectives
 
-Determine whether cross contamination can explain any of the admixed individuals in the `data/och_admixture_values.csv` file.
+## Primary objective
 
----
+Determine whether unexpectedly elevated pairwise relatedness among *Ostorhinchus chrysopomus* samples is associated with laboratory processing proximity, shared sequencing identifiers, or downstream file-organization errors.
 
-Don't modify this file.
+NGSremix estimates pairwise identity-by-descent coefficients (`k0`, `k1`, and `k2`) while accounting for ancestry in admixed populations. This project derives:
 
----
+```text
+relatedness = 0.5 × k1 + k2
+kinship     = 0.25 × k1 + 0.5 × k2
+```
 
-## Source of Cross Contamination: Tissue Subsampling
+These statistics are used as continuous measures. Values near expected relationship classes may be useful descriptively, but they are not hard thresholds for contamination.
 
-cross contamination during tissue subsampling and extraction could result in a pattern where individuals appear admixed because of DNA carry over from one sample to the next.  
+## Interpretation
 
-* the `data/och_extractions_only.xlsx` contains a notes column where potential cross contamination events were logged if detected by students in the lab.  
+Cross-contamination can make two samples appear more genetically similar, but elevated relatedness has several possible causes:
 
-* The individuals (individual_id) were given their id as they were processed, so we can assume that the individuals were processed in numerical order based on the `individual_id`, `date_subsampling`, `subsampler` columns.  
-	* assume that when sorting by date_subampling, subsampler, individual_id that cross contam was possible within the interaction of data_subsampling and subsampler.  
-* We want to test for a non-random pattern in the occurence of admixed individuals with respect to tissue subsampling .  
-	* More explicitly, is there a pattern of e.g. (1) pure, admixed, pure (model where dissection tools are cleaned every other individal), (2)  pure, admixed, less admixed, pure (model where dissection tools are cleaned every 3 inviduals), etc...
+- genuine biological relationship;
+- population structure or imperfect ancestry adjustment;
+- uncertainty from low-coverage sequencing;
+- sample duplication or sample-name reuse;
+- sample swaps or metadata mismatches;
+- DNA carryover or mixing during laboratory processing.
 
-## Source of Cross Contamination: DNA Extraction
-	
-For extraction, again cross contam was possible
+The analysis therefore asks whether relatedness is unusually concentrated at specific laboratory or informatic boundaries. A flagged association identifies candidates for review; it does not establish causality.
 
-* sorting by date_extracting, tube_stuffer, and individual_id, cross contam was possible within the interaction of date_extacting and tube_stuffer.  
+## Candidate source: tissue subsampling
 
-* We want to test for a non-random pattern in the occurence of admixed individuals with respect to extraction.  
-	* More explicitly, is there a pattern of e.g. (1) pure, admixed, pure (model where dissection tools are cleaned every other individal), (2)  pure, admixed, less admixed, pure (model where dissection tools are cleaned every 3 inviduals), etc...
+DNA carryover during tissue subsampling could affect samples handled consecutively by the same person on the same date.
 
-## Source of Cross Contamination: Transfer DNA extract to 96 well microplates
+- Use `date_subsampling`, `subsampler`, and the documented sample order.
+- Compare relatedness of adjacent samples with a permutation baseline within each subsampling event.
+- Review laboratory notes in `data/och_extractions_only.xlsx`.
+- Preserve small groups and missing pairs in diagnostics rather than silently dropping them.
 
-downstream, it might be possible that cross contamination occurred in transferring dna extract to the 96 well microplates.  
+## Candidate source: DNA extraction
 
-* Following extraction, dna was transferring into microplates. 
-	* In `data/och_extractions_only.xlsx`, the `plateid` column is the parent or base name for all plates containing dna extract. 
-	* the `elution[1234]_plateid` is the specific plate id for each elution from the silica membranes used for dna extraction. 
-	* the `elution[1234]_column` and `elution[1234]_row` contain the well address for each extract (`extraction_id`).  
-* We are interested in testing for a non-random pattern in the occurence of admixed individuals with respect to position in the extraction plate     
-	* More explicitly, are wells with admixed invididuals more likely to be adjacent to wells with pure individuals from different groups than wells with pure individuals.
+Carryover or tube-handling errors could affect samples processed consecutively during the same extraction event.
 
-## Source of Cross Contamination: Library prep transfer to lib plate
+- Use `date_extracting`, `tube_stuffer`, and the documented sample order.
+- Compare adjacent-pair relatedness with within-event permutations.
+- Review whether flagged pairs share extraction plates, wells, staff, or notes.
 
-cross contamination may occur during library construction when samples are transferred from the dna extract plates to the library plates, or due to pipetting errors that occur prior to pcr where the libraries are uniquely indexed.
+## Candidate source: extraction plates
 
-* library construction is documented in `data/Och_SSLibrariesforCapture_metadata.xlsx`
-	* the `Extraction_ID` and `Library_id` columns uniquely identify each row.
-	* the dna extract plate names are in the 5th column (E) 'Sample Plate'
-		* the positions of the dna in the dna extract plates are columns 6 (F) and 7 (G), `Sample Column` and `Sample Row`.
-	* The samples are transferred from the dna extract plate to the library plate 
-		* column AB, `Library Plate`
-		* column Z, `Library plate col`
-		* column AA, `Library plate row`
+Transfer of DNA extracts to 96-well plates could produce spatial contamination.
 
-* We are interested in testing for a non-random pattern in the occurence of admixed individuals with respect to the position in the library plate.     
-	* More explicitly, are wells with admixed invididuals more likely to be adjacent to wells with pure individuals from different groups than wells with pure individuals.
-	
+- Reconstruct wells from `elution[1-4]_plateid`, row, and column fields.
+- Compare relatedness of neighboring wells with within-plate permutations.
+- Flag duplicate, missing, or invalid well coordinates.
 
-## Source of Cross Contamination: Library prep indexing
+## Candidate source: library plates
 
-cross contamination may occur due to the assignment of the same indexes to different individuals within the same sequening pool or run.
+Contamination before unique indexing could occur while DNA extracts are transferred to library plates or during early library construction.
 
-* we employ illumina truseq with dual indexing.
-	* each library within a sequencing run should have a unique combination of indexes
-	* there were 3 sequencing runs for Och. These are documented in the `data/seq_reports` dir which contains the names of the sequences and some stats about the sequencing output.
-		* test lane: `data/seq_reports/PIRE-Cha-Och-TestLane_SeqSummary.xlsx`
-		* test lane 2: `data/seq_reports/PIRE_Och-TestLane2_SeqSummary.xlsx`
-		* full lane: `data/seq_reports/PIRE-Adu-Och-Sde-Sin_December2024_SeqSummary.xlsx`
+- Use `Library Plate`, `Library plate row`, and `Library plate col`.
+- Test whether neighboring wells have greater relatedness than expected within each plate.
+- Link any spatial signal to extraction history and index assignments.
 
-* pools of libraries would be 
-	* first sequenced on a small "test lane" to help with balancing sequencing effort between libs
-	* second sequenced on a larger "full lane" where libs would be rebalanced/normalized based on the representation of each library in the test lane
+## Candidate source: index assignment
 
-* library construction is documented in `data/Och_SSLibrariesforCapture_metadata.xlsx`
-	* The indexes assigned to each library are documented
-		* column AG, `i5 Primer`, the name of the i5 primer where each indexed primer has a different name
-		* column AH, `i5 Index for Novogene`, the index sequence
-		* column AI, `i7 Primer`, the i7 primer name where each indexed primer has a different name
-		* column AJ, `i7 Index`, the index sequence
-	* Inclusion of libraries in a test lane are documented in column BE `Pool for lcwgs test?`
-	* The pool id for the test lanes are documented in column BF `TestLanePool`
-		* a single sequencing run such as "test lane" could have multiple pools
-	* The pooling of pools for a given sequencing round is documented in column BX `Pool Round`
-		* Pools in the same Pool Round were sequenced together on the same lanes in the same run.
-	* Inclusion of libraries in a full lane are documented in column CJ `Pool for full seq?`
-	* The pool id for the full lanes are documented in column CL `Pool`
-	* All pools were pooled into a single superpool for the full lane 
-		* Test lanes and full lanes were sequenced separately
-* We are interested in determining whether any libraries that were sequenced together had the same index combination.  
+Duplicate or incorrect i5+i7 combinations within the same sequencing context can merge or misassign reads.
 
-* We are interested in determining whether any libraries that were sequenced together had the same index combination.     
+- Test index-pair uniqueness within test-lane and full-lane pools.
+- Report missing indexes separately from duplicate indexes.
+- Map affected libraries back to the pairwise relatedness table.
 
-## Source of Cross Contamination: Library prep transfer to library dilution plate (normalization)
+## Candidate source: dilution plates
 
-cross contamination should not occur during library construction when samples are transferred from the library plates to the library dilution plates, which are necessary when samples must be diluted to achieve the desired amount of DNA to be pooled per lib, because the DNA is already indexed at this point. A problem here might be related to something with the library contruction upstream.
+Because libraries should already be uniquely indexed at normalization, a dilution-plate pattern may reflect an upstream problem rather than contamination introduced at dilution.
 
-* library construction is documented in `data/Och_SSLibrariesforCapture_metadata.xlsx`
-	* The samples are transferred from the library plate to the library dilution plate 
-	* the library dilution plate names are in column BP 'Dilution Plate'
-		* the positions of the library in the library dilution plates are columns BQ and BR, `Dilution Plate Col` and `Dilution Plate Row`.
+- Use `Dilution Plate`, `Dilution Plate Row`, and `Dilution Plate Col`.
+- Test neighboring-well relatedness while interpreting any signal in light of earlier processing stages.
 
-* We are interested in testing for a non-random pattern in the occurence of admixed individuals with respect to the position in the library dilution plate.     
-	* More explicitly, are wells with admixed invididuals more likely to be adjacent to wells with pure individuals from different groups than wells with pure individuals.
+## Candidate source: sequencing-name assignment
 
-## Source of Cross Contamination: Coding the Index Combinations for Sequencing
+Reusing a sequencing name for different libraries within the same pool or run can cause reads to be associated with the wrong specimen.
 
-cross contamination may occur due to the assignment of the same sequence names to different individuals within the same sequening pool or run.
+- Check `Test Lane Seq Name`, `NovoGeneSeqID`, `Full seq Name`, and applicable decode names for uniqueness.
+- Evaluate uniqueness within the relevant pool and run, not only across the complete project.
+- Trace conflicts to libraries, individuals, and relatedness pairs.
 
-* we employ illumina truseq with dual indexing.
-	* each library within a sequencing run should have a unique combination of indexes
-	* each unique combination of indexes within a seq run should have a unique seq name
-	* we gave the same libraries from the same individuals different seq names in the test lanes versus the full lanes
+## Candidate source: decode files
 
-* library construction is documented in `data/Och_SSLibrariesforCapture_metadata.xlsx`
-	* The seq names assigned to each library are documented
-		* column CD, `Test Lane Seq Name`
-			* the seq name assigned to a given library in the test lane seq run
-			* This is not unique, it's a base name
-		* column CE, `NovoGeneSeqID`
-			* the seq name assigned to a given library in the test lane seq run
-			* this is supposed to be unique and is composed of both the `Test Lane Seq Name` and the address of the well
-			* If multiple individuals have the same seq name, this could cause reads from different libs to be assigned to the same seq name resulting in "cross contamination"
-		* column CF, `Sequence_ID`, this is the PIRE sequence name which includes the extraction id, library id and seq run
-			* example: Och-ACat_020-Ex1-8B-lcwgs-2-1
-				* Och - species code
-				* A - era (historical = A, contemporary = C)
-				* Cat - location id
-				* 020 - individual id within species, era, location
-				* Ex1 - extraction id within species, era, location, individual
-				* 8B - library well position
-				* lcwgs - library type
-				* 2 - library id within species, era, location, individual, extraction
-				* 1 - seq run id within species, era, location, individual, extraction, library
-		* column CM, `Full seq Name`
-			* the seq name assigned to a given library in the full lane seq run
-			* this is supposed to be unique 
-			*  reads from different libs that are assigned to the same seq name would cause "cross contamination"
-		* column CN, `Full seq decode`, this is the PIRE sequence name which includes the extraction id, library id and seq run
-			* example: Och-ACat_020-Ex1-8B-lcwgs-2-2
-				* Och - species code
-				* A - era (historical = A, contemporary = C)
-				* Cat - location id
-				* 020 - individual id within species, era, location
-				* Ex1 - extraction id within species, era, location, individual
-				* 8B - library well position
-				* lcwgs - library type
-				* 2 - library id within species, era, location, individual, extraction
-				* 2 - seq run id within species, era, location, individual, extraction, library
+Decode-file errors can break the mapping between Novogene names and PIRE library or sample identifiers.
 
-* We are interested in determining whether any libraries that were sequenced together had the same seq name. 
+- Compare `decode_sedlist.txt` with the expected metadata mapping for each sequencing run.
+- Report unmatched decode entries, missing expected pairs, duplicate mappings, and affected individuals.
+- The first-run file duplicates the first test lane; use the second sequencing-run copy for routine comparisons unless the original artifact is specifically needed.
 
-## Source of Cross Contamination: Decode Files 
+## Candidate source: GenErode symlinks
 
-cross contamination may occur due to errors in creating the sequencing decode files which associate the two sequencing names given to each library in each seq run.
+Incorrect symlink names or targets can merge, omit, or mislabel raw-read inputs.
 
-* The decode files are in `data/pire_ostorhinchus_chrysopomus_lcwgs/*_sequencing_run/fq_raw/decode_sedlist.txt`
-	* `1st` and `2nd_sequencing_run` dirs are the same libs and seqs ("test lane")
-		* ignore `1st_sequencing_run` dir
-		* test against metadata file `data/Och_SSLibrariesforCapture_metadata.xlsx`
-			* libs (rows) differentiated by column BX `Pool Round` = "Test Lane"
-			* compare first name col in decode file to column CE `NovoGeneSeqID`
-			* compare second name col in decode file to column CF `Sequence_ID`
-	* `3rd_sequencing_run` dir is "test lane 2"
-		* test against metadata file `data/Och_SSLibrariesforCapture_metadata.xlsx`
-			* libs (rows) differentiated by column BX `Pool Round` = "Test Lane 2"
-			* compare first name col in decode file to column CE `NovoGeneSeqID`
-			* compare second name col in decode file to column CF `Sequence_ID`
-	* `4th_sequencing_run` dir is "full lane"
-		* test against metadata file `data/Och_SSLibrariesforCapture_metadata.xlsx`
-			* libs (rows) differentiated by column CJ `Pool for full seq?` = "Yes"
-			* compare first name col in decode file to column CM `Full seq Name`
-			* compare second name col in decode file to column CN `Full seq decode`
-* We expect the file names and associations to be the same in the decode files and the metadata file.
+- Compare the captured modern and historical symlink listings with original FASTQ identifiers.
+- Normalize identifiers only for comparison and preserve the original strings in diagnostics.
+- Map discrepancies to samples and relatedness pairs.
 
-## Source of Cross Contamination: GenErode Symlinks 
+## Evidence synthesis
 
-cross contamination may occur due to errors in creating the symlinks in the generode dir which associate multiple pairs of fastq files with the same seq id.
+The final analysis should produce a per-pair evidence table containing:
 
-* The symlink files are in `data/pire_ostorhinchus_chrysopomus_lcwgs/GenErode_Och_20k/data/raw_reads_symlinks/historical/generode_hist_symlinks.txt` and `data/pire_ostorhinchus_chrysopomus_lcwgs/GenErode_Och_20k/data/raw_reads_symlinks/modern/generode_cont_symlinks.txt`
-	* these files contain the results of `ls -lhbGenErode_Och_20k/data/raw_reads_symlinks/(historical|modern)/*gz` from the `pire_ostorhinchus_chrysopomus_lcwgs` repo on the wahab hpc, not the present repo.
-* We expect the individual ID in the link to match that in the original file name.
-	* in the link name, the `_` and `-` have been removed
-		* e.g. OchATum036
-	* in the orginal file name, they have not been removed
-		* e.g. Och-ATum_036
+- relatedness and kinship estimates;
+- population, era, and available sampling context;
+- tissue and extraction-order proximity;
+- extraction, library, and dilution-plate proximity;
+- index and sequencing-name conflicts;
+- decode and symlink discrepancies;
+- laboratory notes and missing-data flags.
+
+Candidate pairs should be prioritized by converging evidence. The summary must keep “possible contamination,” “possible sample misassignment,” and “plausible biological relatives” as distinct interpretations.

@@ -1,29 +1,26 @@
-# TODO 10 Plan
+# Task 10 plan — decode-file checks
 
-Goal: Verify decode files against metadata for each sequencing run as described in `OBJECTIVES.md`.
+Status: planned for the relatedness workflow. The existing task 10 script requires review and integration with relatedness outputs.
+
+## Goal
+
+Verify that each sequencing-run decode file maps Novogene names to the expected PIRE identifiers and identify affected relatedness pairs.
 
 ## Inputs
+
+- `data/pire_ostorhinchus_chrysopomus_lcwgs/*/fq_raw/decode_sedlist.txt`
 - `data/Och_SSLibrariesforCapture_metadata.xlsx`
-- `data/pire_ostorhinchus_chrysopomus_lcwgs/2nd_sequencing_run/fq_raw/decode_sedlist.txt`
-- `data/pire_ostorhinchus_chrysopomus_lcwgs/3rd_sequencing_run/fq_raw/decode_sedlist.txt`
-- `data/pire_ostorhinchus_chrysopomus_lcwgs/4th_sequencing_run/fq_raw/decode_sedlist.txt`
+- `output/relatedness/relatedness_master_metadata.csv`
+- `output/relatedness/ngsremix_relatedness_pairs.csv`
 
-## Proposed Steps
-1. Parse each `decode_sedlist.txt` file into pairs (`decode_first`, `decode_second`) from `s/first/second/` lines.
-2. Build expected pairs from metadata:
-   - Test Lane: `Pool Round = Test Lane` and compare `NovoGeneSeqID` (CE) to `Sequence_ID` (CF).
-   - Test Lane 2: `Pool Round = Test Lane 2` and compare `NovoGeneSeqID` (CE) to `Sequence_ID` (CF).
-   - Full lane: `Pool for full seq? = Yes` and compare `Full seq Name` (CM) to `Full seq decode` (CN).
-3. For each run, identify:
-   - Decode entries not found in metadata (unexpected).
-   - Expected pairs missing from decode files.
-4. Summarize counts per run.
+## Method
 
-## Outputs
-- `output/decode_file_unmatched_decode_entries.csv`
-- `output/decode_file_missing_expected_entries.csv`
-- `output/decode_file_comparison_summary.csv`
+1. Build the expected name mapping separately for each sequencing run.
+2. Parse each decode file without discarding original values.
+3. Report unmatched decode entries, missing expected pairs, duplicate mappings, and conflicting mappings.
+4. Use the second sequencing-run copy for the first test lane in routine comparisons; retain the first-run artifact for provenance.
+5. Map discrepancies to specimens and relatedness pairs.
 
-## Checks
-- Preserve all entries; do not drop mismatches.
-- Report run labels and decode file paths with each discrepancy.
+## Planned output location
+
+- `output/TODO-10/`
