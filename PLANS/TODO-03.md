@@ -1,6 +1,6 @@
 # Task 03 plan — tissue-subsampling order
 
-Status: implemented in `scripts/03_tissue_subsampling_relatedness_tests.R`.
+Status: complete. Implemented in `scripts/03_tissue_subsampling_relatedness_tests.R`.
 
 ## Goal
 
@@ -26,3 +26,7 @@ Values near `0.125` and `0.25` may be displayed as approximate relationship refe
 - `output/TODO-03/`
 
 Small groups, missing pair estimates, duplicate identifiers, and unmatched samples must remain visible in diagnostics.
+
+## Observed result
+
+At least two subsampling groups had unadjusted two-sided permutation p-values below 0.05 for a relatedness metric: `2022-02-14|Hunter_Martin` and `2022-09-22|John_Schaefer`. These are exploratory because multiple groups and metrics were tested.

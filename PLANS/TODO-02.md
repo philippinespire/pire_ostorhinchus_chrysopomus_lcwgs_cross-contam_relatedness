@@ -1,6 +1,6 @@
 # Task 02 plan — calculate pairwise relatedness
 
-Status: implemented in `scripts/02_calculate_relatedness_metrics.R`.
+Status: complete. Implemented in `scripts/02_calculate_relatedness_metrics.R`.
 
 ## Goal
 
@@ -24,3 +24,7 @@ Convert NGSremix identity-by-descent coefficients into a named, reusable table o
 - `output/relatedness/ngsremix_relatedness_pairs.csv`
 
 Report invalid indices, duplicate pairs, self-pairs, and missing sample mappings.
+
+## Observed result
+
+The named pairwise table is stored at `output/relatedness/ngsremix_relatedness_pairs.csv`.

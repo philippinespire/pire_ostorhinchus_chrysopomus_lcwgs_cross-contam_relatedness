@@ -2,56 +2,76 @@
 
 This repository investigates whether unexpectedly elevated pairwise relatedness among *Ostorhinchus chrysopomus* samples is associated with shared or adjacent handling during tissue subsampling, DNA extraction, plate processing, library preparation, indexing, sequencing, or downstream file organization.
 
-Pairwise identity-by-descent coefficients (`k0`, `k1`, and `k2`) were estimated with NGSremix. The analysis uses:
+NGSremix was used to estimate pairwise identity-by-descent coefficients (`k0`, `k1`, and `k2`). The workflow derives:
 
 ```text
 relatedness = 0.5 × k1 + k2
 kinship     = 0.25 × k1 + 0.5 × k2
 ```
 
-Elevated relatedness near a laboratory or informatic boundary is evidence worth investigating, but it is not proof of contamination. Genuine biological relatives, population structure, low-coverage uncertainty, sample duplication, and sample misassignment are alternative explanations that must be considered.
+Elevated relatedness near a laboratory or informatic boundary is evidence for follow-up, not proof of contamination. Genuine biological relatives, population structure, uncertainty from low-coverage sequencing, sample duplication, and sample misassignment remain alternative explanations.
 
-## Analysis outline
+## Workflow status
 
-1. Map NGSremix row indices to sample names and laboratory metadata.
-2. Calculate pairwise relatedness and kinship statistics.
-3. Test whether samples handled consecutively during tissue subsampling have greater relatedness than expected under permutation.
-4. Test the same relationship for DNA extraction order.
-5. Evaluate spatial patterns on extraction, library, and dilution plates.
-6. Check index pairs, sequencing names, decode files, and GenErode symlinks for inconsistencies.
-7. Synthesize genetic and metadata evidence while distinguishing possible technical artifacts from plausible biological relatives.
+| Task | Analysis | Status |
+|---|---|---|
+| 01 | Build master relatedness metadata | Complete |
+| 02 | Calculate pairwise relatedness and kinship | Complete |
+| 03 | Test tissue-subsampling order | Complete |
+| 04 | Test extraction order | Complete |
+| 05 | Test extraction-plate adjacency | Complete; duplicate-well records require review |
+| 06 | Test library-plate adjacency | Executed, but not evaluable because no neighboring pairs matched the relatedness table |
+| 07 | Test dilution-plate adjacency | Executed, but not evaluable because no neighboring pairs matched the relatedness table |
+| 08 | Check i5+i7 index-pair integrity | Complete; no duplicates or missing index pairs detected |
+| 09 | Check sequencing-name integrity | Complete; no duplicate or missing names detected in evaluated contexts |
+| 10 | Check decode files against metadata | Complete; four unmatched and four corresponding missing mappings detected |
+| 11 | Check GenErode symlink integrity | Complete; no mismatches detected |
+| 12 | Synthesize screening evidence | Complete; exploratory candidate prioritization produced |
 
-## Repository structure
+See `RESULTS.md` for a concise findings summary and `TODO.md` for follow-up work.
 
-- `data/ngsRemix/`: NGSremix results, ancestry coefficients, BAM-order mapping, and supporting analysis material.
-- `data/`: extraction, library, individual, lot, sequencing-run, and provenance metadata.
-- `scripts/`: implemented relatedness analyses plus inherited admixture scripts awaiting conversion.
-- `PLANS/`: the intended analysis for each numbered task.
-- `output/relatedness/`: master sample metadata and pairwise relatedness tables.
-- `output/TODO-*/`: task-specific results and figures.
+## Active scripts
 
-## Implemented relatedness workflow
-
-Run scripts from the repository root:
+Run scripts from the repository root in numerical order:
 
 ```r
 source("scripts/01_build_relatedness_metadata_table.R")
 source("scripts/02_calculate_relatedness_metrics.R")
 source("scripts/03_tissue_subsampling_relatedness_tests.R")
 source("scripts/04_extraction_order_relatedness_tests.R")
+source("scripts/05_extraction_plate_adjacency_relatedness.R")
+source("scripts/06_library_plate_relatedness_adjacency.R")
+source("scripts/07_dilution_plate_relatedness_adjacency.R")
+source("scripts/08_index_integrity_checks_updated_for_relatedness.R")
+source("scripts/09_seq_name_integrity_checks_updated_for_relatedness.R")
+source("scripts/10_decode_file_checks_updated_for_relatedness.R")
+source("scripts/11_generode_symlink_checks_updated_for_relatedness.R")
+source("scripts/12_contamination_evidence_summary_updated_for_relatedness.R")
 ```
 
-The first two scripts generate the reusable relatedness inputs. Tasks 03 and 04 test whether observed processing-order adjacency is associated with pairwise relatedness using within-group permutation baselines.
+Task 12 depends on outputs from the preceding tasks. Do not interpret task 06 or 07 plate figures as relatedness results until their identifier-matching problem is resolved.
 
-Scripts 05–12 were inherited from the admixture version of this project and do not yet implement the relatedness-based plans in `PLANS/`. They should not be interpreted as part of the completed relatedness workflow until converted and validated.
+## Repository structure
 
-## Known path inconsistency
+- `data/ngsRemix/`: NGSremix results, ancestry coefficients, and BAM-order mapping.
+- `data/`: extraction, library, sample, lot, sequencing, and provenance metadata.
+- `scripts/`: active relatedness scripts and retained legacy admixture scripts.
+- `PLANS/`: task-specific methods, implementation status, outputs, and findings.
+- `output/relatedness/`: master metadata and pairwise relatedness tables.
+- `output/TODO-*/`: task-specific tables, diagnostics, permutation results, and figures.
+- `RESULTS.md`: high-level findings and limitations.
+- `output/README.md`: output-file guide.
 
-The canonical generated tables are currently stored in `output/relatedness/`, and tasks 03–04 read them there. However, scripts 01–02 still write or read the same filenames directly under `output/`. A clean end-to-end rerun therefore requires those script paths to be harmonized. This documentation update does not alter analysis code.
+## Interpretation and statistical cautions
 
-## Key documentation
+- The values `0.125` and `0.25` are descriptive relationship references, not contamination thresholds.
+- Current permutation p-values are unadjusted across multiple groups and metrics. Treat `p < 0.05` flags as exploratory until a multiple-testing strategy and primary metrics are specified.
+- Candidate flags in task 12 combine several screening signals. They do not classify an individual as contaminated.
+- Missing relatedness matches are different from evidence of no association.
 
-- `OBJECTIVES.md`: scientific objective, interpretation, and candidate sources of technical artifacts.
-- `TODO.md`: implementation status and remaining work.
-- `scripts/README.md`: script-level documentation.
-- `data/README.md`: input-data inventory.
+## Known implementation issues
+
+- Tasks 06–07 generated zero neighboring pairs with matched relatedness and require identifier reconciliation.
+- Task 05 reports 77 duplicate extraction-plate well records that require review.
+- Scripts 01–02 reference their generated files directly under `output/`, whereas later scripts and the stored files use `output/relatedness/`.
+- Active and legacy scripts currently coexist with similar names. Consult `scripts/README.md` before running a task.

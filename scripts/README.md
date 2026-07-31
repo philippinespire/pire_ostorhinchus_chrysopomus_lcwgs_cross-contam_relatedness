@@ -1,44 +1,37 @@
 # Scripts
 
-Run scripts from the repository root. The current relatedness workflow is implemented through task 04. Scripts for tasks 05–12 were inherited from the admixture project and require conversion before use for the objectives in this repository.
+Run active relatedness scripts from the repository root in numerical order. Task 12 depends on the outputs of tasks 03–11.
 
-## Current relatedness workflow
+## Active relatedness workflow
 
-### Task 01 — master metadata
+| Task | Script | Purpose | Output |
+|---|---|---|---|
+| 01 | `01_build_relatedness_metadata_table.R` | Map NGSremix indices and BAM paths to specimen and laboratory metadata | `output/relatedness/relatedness_master_metadata.csv` |
+| 02 | `02_calculate_relatedness_metrics.R` | Calculate named pairwise relatedness and kinship | `output/relatedness/ngsremix_relatedness_pairs.csv` |
+| 03 | `03_tissue_subsampling_relatedness_tests.R` | Test processing-order adjacency within tissue-subsampling events | `output/TODO-03/` |
+| 04 | `04_extraction_order_relatedness_tests.R` | Test processing-order adjacency within extraction events | `output/TODO-04/` |
+| 05 | `05_extraction_plate_adjacency_relatedness.R` | Test four-neighbor extraction-plate adjacency | `output/TODO-05/` |
+| 06 | `06_library_plate_relatedness_adjacency.R` | Test four-neighbor library-plate adjacency | `output/TODO-06/` |
+| 07 | `07_dilution_plate_relatedness_adjacency.R` | Test four-neighbor dilution-plate adjacency | `output/TODO-07/` |
+| 08 | `08_index_integrity_checks_updated_for_relatedness.R` | Check i5+i7 combinations by pool and run | `output/TODO-08/` |
+| 09 | `09_seq_name_integrity_checks_updated_for_relatedness.R` | Check sequencing-name uniqueness by context | `output/TODO-09/` |
+| 10 | `10_decode_file_checks_updated_for_relatedness.R` | Compare decode-file mappings with metadata | `output/TODO-10/` |
+| 11 | `11_generode_symlink_checks_updated_for_relatedness.R` | Compare symlink names with FASTQ targets | `output/TODO-11/` |
+| 12 | `12_contamination_evidence_summary_updated_for_relatedness.R` | Combine genetic, laboratory, and informatic screening evidence | `output/TODO-12/` |
 
-Script: `01_build_relatedness_metadata_table.R`
+## Important execution notes
 
-Maps the ordered BAM list to specimen identifiers and joins extraction and library metadata. Produces the master sample-level metadata used by downstream relatedness analyses.
+- Scripts 01–02 currently reference their generated filenames directly under `output/`, while stored files and downstream scripts use `output/relatedness/`. Harmonize these paths before a clean end-to-end rerun.
+- Tasks 03–07 use within-group or within-plate permutations.
+- The values `0.125` and `0.25` are descriptive relationship references, not contamination thresholds.
+- Tasks 06–07 currently match no observed neighboring pairs to the relatedness table. Their output statistics are therefore `NA`.
+- Task 05 reports 77 duplicate well records that require review.
+- Current empirical p-values are not adjusted across groups and metrics.
+- Set and document shared random seeds before treating reruns as fully reproducible.
 
-Expected output: `output/relatedness/relatedness_master_metadata.csv`.
+## Legacy and duplicate scripts
 
-### Task 02 — pairwise metrics
-
-Script: `02_calculate_relatedness_metrics.R`
-
-Reads the NGSremix pairwise coefficients, maps numeric indices to samples, and calculates relatedness and kinship statistics.
-
-Expected output: `output/relatedness/ngsremix_relatedness_pairs.csv`.
-
-Note: scripts 01–02 currently reference these filenames directly under `output/`, whereas scripts 03–04 and the existing generated files use `output/relatedness/`. The code paths must be harmonized before a clean end-to-end rerun.
-
-### Task 03 — tissue-subsampling order
-
-Script: `03_tissue_subsampling_relatedness_tests.R`
-
-Tests whether samples adjacent in the documented tissue-subsampling order have greater pairwise relatedness than expected under within-event permutations. It reports observed adjacent pairs, group-level metrics, permutation summaries, distributions, and diagnostic plots.
-
-The values `0.125` and `0.25` are used descriptively as approximate relationship levels; they are not contamination thresholds.
-
-### Task 04 — extraction order
-
-Script: `04_extraction_order_relatedness_tests.R`
-
-Tests whether samples adjacent in the documented extraction order have greater pairwise relatedness than expected under within-event permutations. It produces the analogous extraction-order tables and figures.
-
-## Legacy admixture scripts
-
-The following scripts came from the earlier admixture-focused repository:
+The following scripts are inherited admixture versions or superseded copies:
 
 - `01_admixture_summary.R`
 - `02_build_key_table.R`
@@ -53,13 +46,4 @@ The following scripts came from the earlier admixture-focused repository:
 - `11_generode_symlink_checks.R`
 - `12_contamination_evidence_summary.R`
 
-The duplicate task 01–04 scripts are superseded by the relatedness versions listed above. Scripts 05–12 contain useful inherited logic, but their inputs, metrics, joins, outputs, and interpretations may still depend on admixture summaries. Convert and validate them against the corresponding `PLANS/TODO-*.md` file before treating them as part of the relatedness workflow.
-
-## Implementation expectations for tasks 05–12
-
-- Use the master sample metadata and undirected pairwise-relatedness table as primary inputs.
-- Preserve original identifiers alongside normalized join keys.
-- Retain unmatched samples and missing pair estimates in diagnostic outputs.
-- Use within-event or within-plate permutation baselines where appropriate.
-- Connect identifier-integrity problems to affected samples and relatedness pairs.
-- Do not label elevated relatedness as contamination without corroborating technical evidence.
+Do not substitute these for the active scripts without reviewing their inputs and response variables. A future cleanup should move them to a clearly labeled legacy directory and give the active scripts consistent names.

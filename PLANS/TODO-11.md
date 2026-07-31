@@ -1,6 +1,6 @@
 # Task 11 plan — GenErode symlink checks
 
-Status: planned for the relatedness workflow. The existing task 11 script requires review and integration with relatedness outputs.
+Status: complete. Implemented in `scripts/11_generode_symlink_checks_updated_for_relatedness.R`.
 
 ## Goal
 
@@ -20,6 +20,10 @@ Verify that modern and historical GenErode symlink names identify the same speci
 3. Report mismatched specimens, malformed names, duplicate targets, broken pair structure, and missing identifiers.
 4. Map discrepancies to specimens and relatedness pairs.
 
-## Planned output location
+## Output location
 
 - `output/TODO-11/`
+
+## Observed result
+
+All 416 historical and 642 modern symlink records matched their parsed FASTQ target identifiers. No mismatches, unparsed lines, or duplicate link paths were detected.

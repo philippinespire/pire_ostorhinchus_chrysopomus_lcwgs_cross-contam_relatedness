@@ -1,6 +1,6 @@
 # Task 07 plan — dilution-plate adjacency
 
-Status: planned. The existing task 07 script is admixture-based and requires conversion.
+Status: executed but not evaluable. Implemented in `scripts/07_dilution_plate_relatedness_adjacency.R`.
 
 ## Goal
 
@@ -20,8 +20,12 @@ Test whether specimens in neighboring dilution-plate wells have greater pairwise
 4. Compare observed neighbor relatedness with within-plate permutations.
 5. Export observed pairs, metrics, null distributions, empirical p-values, diagnostics, and plate maps.
 
-## Planned output location
+## Output location
 
 - `output/TODO-07/`
 
 Because libraries should already be indexed at normalization, a dilution-plate association may point to an upstream issue rather than contamination introduced during dilution.
+
+## Observed result
+
+Three plates and 403 neighboring well pairs were reconstructed, but zero pairs matched the pairwise relatedness table. All relatedness and permutation statistics are therefore `NA`. Diagnostics also report 127 records with missing or unparsed dilution-plate coordinates.

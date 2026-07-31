@@ -1,6 +1,6 @@
 # Task 04 plan — extraction order
 
-Status: implemented in `scripts/04_extraction_order_relatedness_tests.R`.
+Status: complete. Implemented in `scripts/04_extraction_order_relatedness_tests.R`.
 
 ## Goal
 
@@ -26,3 +26,7 @@ Values near `0.125` and `0.25` are descriptive relationship references, not cont
 - `output/TODO-04/`
 
 Preserve small groups, missing estimates, duplicate identifiers, and unmatched samples in diagnostics.
+
+## Observed result
+
+At least three extraction groups had unadjusted two-sided permutation p-values below 0.05 for a relatedness metric: `2022-09-27|Chandy_Jablonski`, `2022-10-05|Chandy_Jablonski`, and `2022-11-09|John_Schaefer`. These are exploratory because multiple groups and metrics were tested.

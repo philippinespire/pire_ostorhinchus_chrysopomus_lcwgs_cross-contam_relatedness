@@ -1,6 +1,6 @@
 # Task 01 plan — build relatedness metadata
 
-Status: implemented in `scripts/01_build_relatedness_metadata_table.R`.
+Status: complete. Implemented in `scripts/01_build_relatedness_metadata_table.R`.
 
 ## Goal
 
@@ -25,3 +25,7 @@ Create one master sample table that maps NGSremix numeric indices and BAM paths 
 - `output/relatedness/relatedness_master_metadata.csv`
 
 No sample should be silently removed because metadata are missing.
+
+## Observed result
+
+The generated master table is stored at `output/relatedness/relatedness_master_metadata.csv` and is used by the pairwise and processing-order analyses.

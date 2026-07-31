@@ -1,6 +1,6 @@
 # Task 08 plan — index-pair integrity
 
-Status: planned for the relatedness workflow. The existing task 08 script should be reviewed and converted where it depends on legacy inputs or outputs.
+Status: complete. Implemented in `scripts/08_index_integrity_checks_updated_for_relatedness.R`.
 
 ## Goal
 
@@ -20,8 +20,12 @@ Identify duplicate or missing i5+i7 index combinations within the same sequencin
 4. Report missing indexes separately from duplicates.
 5. Map affected libraries to specimens and retrieve pairwise relatedness among conflicts.
 
-## Planned output location
+## Output location
 
 - `output/TODO-08/`
 
 A duplicate index pair is a technical conflict; relatedness helps characterize its genetic consequence but is not required for the conflict to be valid.
+
+## Observed result
+
+No missing or duplicate i5+i7 index pairs were detected in the seven evaluated pool/run contexts.

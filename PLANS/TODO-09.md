@@ -1,6 +1,6 @@
 # Task 09 plan — sequencing-name integrity
 
-Status: planned for the relatedness workflow. The existing task 09 script requires review and integration with relatedness outputs.
+Status: complete. Implemented in `scripts/09_seq_name_integrity_checks_updated_for_relatedness.R`.
 
 ## Goal
 
@@ -20,6 +20,10 @@ Find sequencing names that are missing or assigned to multiple libraries where u
 4. Map each conflict to libraries, specimens, and available relatedness estimates.
 5. Preserve original names and normalized comparison keys.
 
-## Planned output location
+## Output location
 
 - `output/TODO-09/`
+
+## Observed result
+
+No missing or duplicate sequencing-name values were detected in the 28 evaluated field-by-context groups.

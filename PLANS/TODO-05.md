@@ -1,6 +1,6 @@
 # Task 05 plan — extraction-plate adjacency
 
-Status: planned. The existing task 05 script is admixture-based and requires conversion.
+Status: complete. Implemented in `scripts/05_extraction_plate_adjacency_relatedness.R`.
 
 ## Goal
 
@@ -21,8 +21,14 @@ Test whether specimens in neighboring extraction-plate wells have greater pairwi
 5. Shuffle specimen placement within each plate to form a permutation baseline.
 6. Report per-plate observed statistics, empirical p-values, adjacent pairs, diagnostics, and heatmaps.
 
-## Planned output location
+## Output location
 
 - `output/TODO-05/`
 
 Plate association is supporting evidence only; genuine relatives placed near one another remain a possible explanation.
+
+## Observed result
+
+All seven extraction plates had relatedness values for their observed neighboring pairs. Five plates had an unadjusted enrichment p-value below 0.05 for at least one metric: `Mix-A_005`, `Mix-C_005`, `Mix-C_008`, `Mix-C_010`, and `Och-A_001`.
+
+Diagnostics report 77 duplicate well records. Resolve whether these represent valid repeated records or join duplication before final interpretation.

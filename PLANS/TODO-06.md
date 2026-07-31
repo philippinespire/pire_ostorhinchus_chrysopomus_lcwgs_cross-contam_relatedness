@@ -1,6 +1,6 @@
 # Task 06 plan — library-plate adjacency
 
-Status: planned. The existing task 06 script is admixture-based and requires conversion.
+Status: executed but not evaluable. Implemented in `scripts/06_library_plate_relatedness_adjacency.R`.
 
 ## Goal
 
@@ -20,8 +20,12 @@ Test whether specimens in neighboring library-plate wells have greater pairwise 
 4. Compare observed neighbor relatedness with within-plate permutations.
 5. Export observed pairs, per-plate metrics, null distributions, empirical p-values, diagnostics, and plate maps.
 
-## Planned output location
+## Output location
 
 - `output/TODO-06/`
 
 Interpret any signal with extraction history and index assignments to identify the most plausible processing stage.
+
+## Observed result
+
+Six plates and 616 neighboring well pairs were reconstructed, but zero pairs matched the pairwise relatedness table. All relatedness and permutation statistics are therefore `NA`. Reconcile the library-metadata identifiers with the relatedness keys and rerun this task.
