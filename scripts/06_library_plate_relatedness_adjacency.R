@@ -604,7 +604,8 @@ ggsave(
   width = 12,
   height = 8,
   units = "in",
-  dpi = 300
+  dpi = 300,
+  bg = "white"
 )
 
 #### CONSOLE SUMMARY ####

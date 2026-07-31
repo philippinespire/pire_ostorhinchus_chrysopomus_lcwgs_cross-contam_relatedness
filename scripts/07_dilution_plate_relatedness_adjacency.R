@@ -481,7 +481,8 @@ ggsave(
   width = 8,
   height = 6,
   units = "in",
-  dpi = 300
+  dpi = 300,
+  bg = "white"
 )
 
 #### VISUALIZATION 2: NEIGHBOR-PAIR RELATEDNESS ####
@@ -520,7 +521,8 @@ ggsave(
   width = 14,
   height = 10,
   units = "in",
-  dpi = 300
+  dpi = 300,
+  bg = "white"
 )
 
 #### VISUALIZATION 3: MAXIMUM NEIGHBOR RELATEDNESS PER WELL ####
@@ -604,11 +606,12 @@ ggsave(
   width = 12,
   height = 8,
   units = "in",
-  dpi = 300
+  dpi = 300,
+  bg = "white"
 )
 
 #### CONSOLE SUMMARY ####
-cat("\nTODO-06 completed successfully.\n")
+cat("\nTODO-07 completed successfully.\n")
 cat("Dilution plates analyzed:", nrow(plate_metrics), "\n")
 cat("Observed neighboring-well pairs:", nrow(observed_neighbor_pairs), "\n")
 cat(

@@ -578,7 +578,8 @@ ggsave(
   width = plot_width,
   height = plot_height,
   units = "in",
-  dpi = 300
+  dpi = 300,
+  bg = "white"
 )
 
 #### CONSOLE SUMMARY ####
