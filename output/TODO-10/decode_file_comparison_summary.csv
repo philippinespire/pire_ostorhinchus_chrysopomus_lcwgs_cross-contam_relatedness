@@ -1,0 +1,4 @@
+run_label,file_path,n_decode_lines,n_decode_pairs,n_expected_rows,n_expected_pairs,n_unmatched_decode,n_missing_expected,n_duplicate_decode_pairs,n_duplicate_expected_pairs,n_unparsed_substitution_lines,all_expected_pairs_found,all_decode_pairs_recognized,check_pass
+test_lane,data/pire_ostorhinchus_chrysopomus_lcwgs/2nd_sequencing_run/fq_raw/decode_sedlist.txt,197,197,197,197,2,2,0,0,0,FALSE,FALSE,FALSE
+test_lane_2,data/pire_ostorhinchus_chrysopomus_lcwgs/3rd_sequencing_run/fq_raw/decode_sedlist.txt,88,88,88,88,0,0,0,0,0,TRUE,TRUE,TRUE
+full_lane,data/pire_ostorhinchus_chrysopomus_lcwgs/4th_sequencing_run/fq_raw/decode_sedlist.txt,246,246,246,246,2,2,0,0,0,FALSE,FALSE,FALSE

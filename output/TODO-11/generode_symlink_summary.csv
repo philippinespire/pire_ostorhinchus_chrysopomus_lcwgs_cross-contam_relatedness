@@ -1,0 +1,3 @@
+era,file_path,n_total,n_matches,n_mismatches,n_ids_not_parsed,n_unparsed_symlink_lines,n_duplicate_link_paths,mismatch_rate,check_pass,example_links
+historical,data/pire_ostorhinchus_chrysopomus_lcwgs/GenErode_Och_20k/data/raw_reads_symlinks/historical/generode_hist_symlinks.txt,416,416,0,0,0,0,0,TRUE,OchACan001_Ex1_L2_R1.fastq.gz;OchACan001_Ex1_L2_R2.fastq.gz;OchACan001_Ex1_L4_R1.fastq.gz;OchACan001_Ex1_L4_R2.fastq.gz;OchACan002_Ex1_L2_R1.fastq.gz
+modern,data/pire_ostorhinchus_chrysopomus_lcwgs/GenErode_Och_20k/data/raw_reads_symlinks/modern/generode_cont_symlinks.txt,642,642,0,0,0,0,0,TRUE,OchCBur013_Ex1_L2_R1.fastq.gz;OchCBur013_Ex1_L2_R2.fastq.gz;OchCBur013_Ex1_L4_R1.fastq.gz;OchCBur013_Ex1_L4_R2.fastq.gz;OchCBur014_Ex1_L2_R1.fastq.gz

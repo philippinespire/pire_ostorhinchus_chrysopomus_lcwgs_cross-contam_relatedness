@@ -1,0 +1,5 @@
+run_label,file_path,line_number,decode_first,decode_second,pair_key
+full_lane,data/pire_ostorhinchus_chrysopomus_lcwgs/4th_sequencing_run/fq_raw/decode_sedlist.txt,64,OchACat039,Och-ACat_039-Ex1-3D-lcwgs-2-2,OchACat039|Och-ACat_039-Ex1-3D-lcwgs-2-2
+full_lane,data/pire_ostorhinchus_chrysopomus_lcwgs/4th_sequencing_run/fq_raw/decode_sedlist.txt,65,OchACat039,Och-ACat_039-Ex1-8A-lcwgs-1-2,OchACat039|Och-ACat_039-Ex1-8A-lcwgs-1-2
+test_lane,data/pire_ostorhinchus_chrysopomus_lcwgs/2nd_sequencing_run/fq_raw/decode_sedlist.txt,24,OcA0102311B,Och-ACat_023-Ex1-11B-lcwgs-2-1,OcA0102311B|Och-ACat_023-Ex1-11B-lcwgs-2-1
+test_lane,data/pire_ostorhinchus_chrysopomus_lcwgs/2nd_sequencing_run/fq_raw/decode_sedlist.txt,134,OcA0102311B,Och-ATum_023-Ex1-11B-lcwgs-1-1,OcA0102311B|Och-ATum_023-Ex1-11B-lcwgs-1-1

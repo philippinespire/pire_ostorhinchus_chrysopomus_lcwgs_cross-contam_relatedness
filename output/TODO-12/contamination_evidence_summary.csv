@@ -1,0 +1,17 @@
+evidence_source,n_individuals
+any_evidence,173
+high_relatedness_pair,143
+very_high_relatedness_pair,13
+candidate_individuals,134
+high_priority_candidates,62
+total_individuals,278
+tissue_subsampling,74
+extraction_order,74
+extraction_plate,173
+library_plate,0
+dilution_plate,0
+index_duplicate,0
+seq_name_duplicate,0
+decode_mismatch,0
+generode_mismatch,0
+lab_notes,50
