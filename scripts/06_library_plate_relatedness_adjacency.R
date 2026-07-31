@@ -481,7 +481,8 @@ ggsave(
   width = 8,
   height = 6,
   units = "in",
-  dpi = 300
+  dpi = 300,
+  bg = "white"
 )
 
 #### VISUALIZATION 2: NEIGHBOR-PAIR RELATEDNESS ####
@@ -520,7 +521,8 @@ ggsave(
   width = 14,
   height = 10,
   units = "in",
-  dpi = 300
+  dpi = 300,
+  bg = "white"
 )
 
 #### VISUALIZATION 3: MAXIMUM NEIGHBOR RELATEDNESS PER WELL ####
