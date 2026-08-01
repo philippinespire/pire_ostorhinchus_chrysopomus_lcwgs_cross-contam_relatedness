@@ -21,12 +21,12 @@ Run active relatedness scripts from the repository root in numerical order. Task
 
 ## Important execution notes
 
-- Scripts 01–02 currently reference their generated filenames directly under `output/`, while stored files and downstream scripts use `output/relatedness/`. Harmonize these paths before a clean end-to-end rerun.
+- Scripts 01–02 currently reference their generated filenames directly under `output/`, while stored files and downstream scripts use `output/relatedness/`.
 - Tasks 03–07 use within-group or within-plate permutations.
-- The values `0.125` and `0.25` are descriptive relationship references, not contamination thresholds.
-- Tasks 06–07 currently match no observed neighboring pairs to the relatedness table. Their output statistics are therefore `NA`.
+- Updated specimen-key matching gives task 06 relatedness for 609 of 616 neighboring pairs and task 07 relatedness for all 403 neighboring pairs.
 - Task 05 reports 77 duplicate well records that require review.
 - Current empirical p-values are not adjusted across groups and metrics.
+- Task 12 prioritizes 272 of 278 individuals, largely because every individual receives library-plate evidence. Treat this as a specificity warning, not a contamination prevalence estimate.
 - Set and document shared random seeds before treating reruns as fully reproducible.
 
 ## Legacy and duplicate scripts

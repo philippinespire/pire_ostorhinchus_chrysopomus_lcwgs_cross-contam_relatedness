@@ -20,8 +20,8 @@ Elevated relatedness near a laboratory or informatic boundary is evidence for fo
 | 03 | Test tissue-subsampling order | Complete |
 | 04 | Test extraction order | Complete |
 | 05 | Test extraction-plate adjacency | Complete; duplicate-well records require review |
-| 06 | Test library-plate adjacency | Executed, but not evaluable because no neighboring pairs matched the relatedness table |
-| 07 | Test dilution-plate adjacency | Executed, but not evaluable because no neighboring pairs matched the relatedness table |
+| 06 | Test library-plate adjacency | Complete; 609 of 616 neighboring pairs had relatedness data |
+| 07 | Test dilution-plate adjacency | Complete; all 403 neighboring pairs had relatedness data |
 | 08 | Check i5+i7 index-pair integrity | Complete; no duplicates or missing index pairs detected |
 | 09 | Check sequencing-name integrity | Complete; no duplicate or missing names detected in evaluated contexts |
 | 10 | Check decode files against metadata | Complete; four unmatched and four corresponding missing mappings detected |
@@ -49,7 +49,7 @@ source("scripts/11_generode_symlink_checks_updated_for_relatedness.R")
 source("scripts/12_contamination_evidence_summary_updated_for_relatedness.R")
 ```
 
-Task 12 depends on outputs from the preceding tasks. Do not interpret task 06 or 07 plate figures as relatedness results until their identifier-matching problem is resolved.
+Task 12 depends on outputs from the preceding tasks. The task 06–07 identifier matching has been corrected and the updated plate results are included in the current synthesis.
 
 ## Repository structure
 
@@ -67,11 +67,12 @@ Task 12 depends on outputs from the preceding tasks. Do not interpret task 06 or
 - The values `0.125` and `0.25` are descriptive relationship references, not contamination thresholds.
 - Current permutation p-values are unadjusted across multiple groups and metrics. Treat `p < 0.05` flags as exploratory until a multiple-testing strategy and primary metrics are specified.
 - Candidate flags in task 12 combine several screening signals. They do not classify an individual as contaminated.
-- Missing relatedness matches are different from evidence of no association.
+- Task 12 now prioritizes 272 of 278 individuals, largely because library-plate evidence applies to all individuals. This near-universal candidate rate limits screening specificity and must not be interpreted as contamination prevalence.
 
 ## Known implementation issues
 
-- Tasks 06–07 generated zero neighboring pairs with matched relatedness and require identifier reconciliation.
+- Task 06 has seven neighboring pairs without relatedness data; task 07 has complete neighbor-pair coverage.
+- Task 07 reports 127 metadata records with missing or unparsed dilution-plate coordinates.
 - Task 05 reports 77 duplicate extraction-plate well records that require review.
 - Scripts 01–02 reference their generated files directly under `output/`, whereas later scripts and the stored files use `output/relatedness/`.
 - Active and legacy scripts currently coexist with similar names. Consult `scripts/README.md` before running a task.

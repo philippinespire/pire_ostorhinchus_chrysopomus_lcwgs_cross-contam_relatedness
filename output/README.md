@@ -1,6 +1,6 @@
 # Output guide
 
-All files in this directory are generated analysis products. Interpret them with `RESULTS.md` and the corresponding plan in `PLANS/`.
+All files in this directory are generated analysis products. Interpret them with `RESULTS.md`, the corresponding plan in `PLANS/`, and each output subdirectory's README.
 
 ## `relatedness/`
 
@@ -9,57 +9,19 @@ All files in this directory are generated analysis products. Interpret them with
 
 ## `TODO-03/` and `TODO-04/`
 
-Tissue-subsampling and extraction-order analyses:
-
-- `*_observed_adjacent_pairs.csv`: relatedness for pairs adjacent in the documented processing order.
-- `*_relatedness_adjacency_metrics.csv`: observed group-level statistics.
-- `*_relatedness_permutation_summary.csv`: observed values, null summaries, and empirical p-values.
-- `*_relatedness_permutation_distributions.csv`: full permutation results.
-- `*.png`: observed-versus-null and adjacent-pair visualizations.
+Tissue-subsampling and extraction-order analyses. Each directory contains observed adjacent pairs, group metrics, permutation summaries/distributions, figures, and a README.
 
 ## `TODO-05/`, `TODO-06/`, and `TODO-07/`
 
-Extraction-, library-, and dilution-plate analyses:
+Extraction-, library-, and dilution-plate analyses. Each directory contains four-neighbor pairs, plate metrics, permutation summaries/distributions, coordinate diagnostics, figures, and a README.
 
-- `*_observed_neighbor_pairs.csv`: four-neighbor well pairs and matched relatedness.
-- `*_relatedness_adjacency_metrics.csv`: observed plate-level statistics and pair coverage.
-- `*_relatedness_permutation_summary.csv`: observed values and empirical p-values.
-- `*_relatedness_permutation_distributions.csv`: full permutation results.
-- `*_counts.csv` and `*_diagnostics.csv`: plate coverage and coordinate problems.
-- `*.png`: plate heatmaps, pair distributions, and observed-versus-null plots.
+- Task 06 contains relatedness for 609 of 616 neighboring pairs.
+- Task 07 contains relatedness for all 403 neighboring pairs.
+- Updated task 06–07 permutation results feed into task 12.
 
-Task 06 and task 07 outputs currently contain zero neighboring pairs with matched relatedness. Their `NA` statistics indicate unavailable data, not evidence of no association.
+## `TODO-08/` through `TODO-11/`
 
-## `TODO-08/`
-
-Index-pair integrity:
-
-- `index_pair_duplicate_summary.csv`: missing and duplicate counts by pool and run.
-- `index_pair_duplicates_by_pool.csv` and `index_pair_duplicates_by_run.csv`: conflict details.
-- `index_pair_duplicate_summary.png`: rendered summary.
-
-## `TODO-09/`
-
-Sequencing-name integrity:
-
-- `seq_name_duplicate_summary.csv`: missing and duplicate counts by field and context.
-- `seq_name_duplicates_by_pool.csv` and `seq_name_duplicates_by_run.csv`: conflict details.
-
-## `TODO-10/`
-
-Decode-file integrity:
-
-- `decode_file_comparison_summary.csv`: run-level comparison counts.
-- `decode_file_unmatched_decode_entries.csv`: mappings present only in decode files.
-- `decode_file_missing_expected_entries.csv`: mappings expected from metadata but absent from decode files.
-- Duplicate and parsing tables provide additional diagnostics.
-
-## `TODO-11/`
-
-GenErode symlink integrity:
-
-- `generode_symlink_summary.csv`: counts and mismatch rates by era.
-- Mismatch, duplicate-link, and unparsed-line tables provide record-level diagnostics.
+Index-pair, sequencing-name, decode-file, and GenErode-symlink integrity checks. See each subdirectory README for findings and table descriptions.
 
 ## `TODO-12/`
 
@@ -72,4 +34,4 @@ Combined screening evidence:
 - `contamination_relatedness_observed_pairs.csv`: contributing observed pairs.
 - `contamination_dataset_qc_summary.csv`: integrity-check pass/fail summary.
 
-The term `contamination` in these filenames reflects the screening objective. These outputs are not confirmed contamination classifications.
+The current synthesis prioritizes 272 of 278 individuals. This near-universal rate indicates limited screening specificity and is not an estimate of contamination prevalence.

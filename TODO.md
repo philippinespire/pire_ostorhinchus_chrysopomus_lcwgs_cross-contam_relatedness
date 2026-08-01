@@ -11,23 +11,25 @@ Determine whether unexpectedly elevated pairwise relatedness is associated with 
 - [x] 3. Test tissue-subsampling order with within-event permutation baselines.
 - [x] 4. Test extraction order with within-event permutation baselines.
 - [x] 5. Test extraction-plate adjacency with within-plate permutation baselines.
-- [x] 6. Run the library-plate adjacency workflow.
-- [x] 7. Run the dilution-plate adjacency workflow.
+- [x] 6. Test library-plate adjacency after correcting specimen-key matching.
+- [x] 7. Test dilution-plate adjacency after correcting specimen-key matching.
 - [x] 8. Check index-pair integrity within sequencing contexts.
 - [x] 9. Check sequencing-name integrity within pools and runs.
 - [x] 10. Compare sequencing-run decode files with expected metadata mappings.
 - [x] 11. Compare GenErode symlink names with their FASTQ targets.
 - [x] 12. Combine genetic, laboratory, and informatic screening evidence.
 
-Completion means that the task ran and produced outputs. It does not guarantee that the task produced an evaluable statistical result. Tasks 06 and 07 matched zero neighboring pairs to relatedness values.
+Task 06 now has relatedness for 609 of 616 neighboring pairs, and task 07 has relatedness for all 403 neighboring pairs.
 
 ## Recommended follow-up
 
-- [ ] Reconcile specimen identifiers in tasks 06–07 and rerun both plate analyses.
+- [ ] Investigate the seven unmatched task 06 neighboring pairs.
+- [ ] Review the 127 task 07 metadata records with missing or unparsed dilution-plate coordinates.
 - [ ] Determine why task 05 contains 77 duplicate extraction-plate well records and whether they reflect valid repeated records or join duplication.
 - [ ] Manually review the four decode conflicts involving `OcA0102311B` and `OchACat039`.
 - [ ] Select primary metrics for tasks 03–07 and add a documented multiple-testing correction.
-- [ ] Reassess task 12 candidate rules after identifier and multiple-testing issues are resolved.
+- [ ] Reassess task 12 candidate rules: 272 of 278 individuals are currently prioritized, so the screen has little specificity.
+- [ ] Decide whether plate-level significance should flag every individual on a plate or require pair-level/local supporting evidence.
 - [ ] Harmonize scripts 01–02 with the canonical `output/relatedness/` paths.
 - [ ] Separate active relatedness scripts from legacy admixture scripts and standardize filenames.
 - [ ] Record R and package versions, set shared random seeds, and add an end-to-end workflow driver.

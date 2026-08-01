@@ -1,6 +1,6 @@
 # Task 06 plan — library-plate adjacency
 
-Status: executed but not evaluable. Implemented in `scripts/06_library_plate_relatedness_adjacency.R`.
+Status: complete and evaluable after specimen-key correction. Implemented in `scripts/06_library_plate_relatedness_adjacency.R`.
 
 ## Goal
 
@@ -14,18 +14,21 @@ Test whether specimens in neighboring library-plate wells have greater pairwise 
 
 ## Method
 
-1. Standardize `Library Plate`, row, and column fields.
-2. Diagnose invalid, missing, and duplicate wells.
-3. Define four-neighbor adjacency within each plate.
-4. Compare observed neighbor relatedness with within-plate permutations.
-5. Export observed pairs, per-plate metrics, null distributions, empirical p-values, diagnostics, and plate maps.
+1. Standardize library-plate identifiers and coordinates.
+2. Reconcile library specimens to the sample keys used in the pairwise relatedness table.
+3. Diagnose invalid, missing, and duplicate wells.
+4. Define four-neighbor adjacency within each plate.
+5. Compare observed neighbor relatedness with within-plate permutations.
+6. Export observed pairs, metrics, null distributions, empirical p-values, diagnostics, and plate maps.
 
 ## Output location
 
 - `output/TODO-06/`
 
-Interpret any signal with extraction history and index assignments to identify the most plausible processing stage.
-
 ## Observed result
 
-Six plates and 616 neighboring well pairs were reconstructed, but zero pairs matched the pairwise relatedness table. All relatedness and permutation statistics are therefore `NA`. Reconcile the library-metadata identifiers with the relatedness keys and rerun this task.
+Six plates and 616 neighboring well pairs were reconstructed. Relatedness was available for 609 pairs: four pairs were missing on `PIRE-C_Libraries-Apr2023-1` and three on `PIRE-C_LibrariesforCapture_Jan2023-2`.
+
+Every plate had at least one unadjusted two-sided permutation p-value below 0.05. Mean and/or median neighbor relatedness was elevated on all six plates. `PIRE-C_Libraries-Apr2023-1` also had an elevated proportion of neighbor pairs with relatedness at or above 0.25.
+
+These results are exploratory because multiple plates and metrics were tested without adjustment. Interpret plate-level associations alongside extraction history and pair-level evidence.
