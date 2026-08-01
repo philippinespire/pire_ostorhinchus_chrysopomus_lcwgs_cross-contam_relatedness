@@ -33,12 +33,12 @@ extraction_plate,Mix-C_010,neighbor_relatedness_median,0.01698301698301698,0.021
 extraction_plate,Och-A_001,neighbor_relatedness_mean,9.99000999000999e-4,9.99000999000999e-4,TRUE
 extraction_plate,Och-C_001,neighbor_relatedness_mean,0.1108891108891109,0.2217782217782218,FALSE
 extraction_plate,Och-C_002,neighbor_relatedness_max,0.06593406593406594,0.1018981018981019,FALSE
-library_plate,Och-ACan_LCWGS-libraries,NA,NA,NA,FALSE
-library_plate,Och-A_RedoLibraries,NA,NA,NA,FALSE
-library_plate,Och-CBur_LCWGS-libraries,NA,NA,NA,FALSE
-library_plate,PIRE-A_LibrariesforCapture_Jan2023-2,NA,NA,NA,FALSE
-library_plate,PIRE-C_Libraries-Apr2023-1,NA,NA,NA,FALSE
-library_plate,PIRE-C_LibrariesforCapture_Jan2023-2,NA,NA,NA,FALSE
-dilution_plate,Och-C_DilutionPlate,NA,NA,NA,FALSE
-dilution_plate,Och-Mixed_Dilution Plate,NA,NA,NA,FALSE
-dilution_plate,Och-TL2-DilutionPlate,NA,NA,NA,FALSE
+library_plate,Och-ACan_LCWGS-libraries,neighbor_relatedness_mean,0.00199800199800199,0.00199800199800199,TRUE
+library_plate,Och-A_RedoLibraries,neighbor_relatedness_mean,9.99000999000999e-4,9.99000999000999e-4,TRUE
+library_plate,Och-CBur_LCWGS-libraries,neighbor_relatedness_median,0.00199800199800199,0.00199800199800199,TRUE
+library_plate,PIRE-A_LibrariesforCapture_Jan2023-2,neighbor_relatedness_mean,9.99000999000999e-4,9.99000999000999e-4,TRUE
+library_plate,PIRE-C_Libraries-Apr2023-1,prop_neighbor_relatedness_ge_0_25,9.99000999000999e-4,9.99000999000999e-4,TRUE
+library_plate,PIRE-C_LibrariesforCapture_Jan2023-2,neighbor_relatedness_median,9.99000999000999e-4,0.00499500499500499,TRUE
+dilution_plate,Och-C_DilutionPlate,neighbor_relatedness_mean,0.04295704295704296,0.07992007992007992,TRUE
+dilution_plate,Och-Mixed_Dilution Plate,neighbor_relatedness_mean,9.99000999000999e-4,9.99000999000999e-4,TRUE
+dilution_plate,Och-TL2-DilutionPlate,neighbor_relatedness_mean,9.99000999000999e-4,9.99000999000999e-4,TRUE

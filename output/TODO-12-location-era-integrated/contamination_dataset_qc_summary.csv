@@ -1,0 +1,5 @@
+check,n_groups_checked,n_issues,n_missing,check_pass
+index_integrity,7,0,0,TRUE
+sequencing_name_integrity,28,0,0,TRUE
+decode_file_integrity,3,8,4,FALSE
+generode_symlink_integrity,2,0,0,TRUE

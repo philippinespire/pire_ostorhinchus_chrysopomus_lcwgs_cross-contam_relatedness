@@ -1,0 +1,17 @@
+batch_id,date_extracting_date,tube_stuffer,era,location,location_era,n_batch,n_stratum,n_adjacent_pairs,n_adjacent_pairs_with_data,adjacent_relatedness_mean,adjacent_relatedness_median,adjacent_relatedness_max,prop_adjacent_relatedness_ge_0_125,prop_adjacent_relatedness_ge_0_25
+2022-02-15|Jem_Baldisimo,2022-02-15,Jem_Baldisimo,contemporary,TUM,contemporary|TUM,8,8,7,7,0.117952,0.119756,0.13036550000000002,0.14285714285714285,0
+2022-09-27|Chandy_Jablonski,2022-09-27,Chandy_Jablonski,contemporary,TUM,contemporary|TUM,21,21,20,20,0.101327275,0.10859225,0.152148,0.2,0
+2022-09-27|John_Schaefer,2022-09-27,John_Schaefer,contemporary,TUM,contemporary|TUM,21,21,20,20,0.082706725,0.09503725,0.116668,0,0
+2022-10-05|Chandy_Jablonski,2022-10-05,Chandy_Jablonski,historical,CAN,historical|CAN,12,12,11,11,0.100885,0.124187,0.1642555,0.45454545454545453,0
+2022-10-05|John_Schaefer,2022-10-05,John_Schaefer,historical,CAN,historical|CAN,12,12,11,11,0.13041959090909092,0.144208,0.1547305,0.8181818181818182,0
+2022-11-09|Chandy_Jablonski,2022-11-09,Chandy_Jablonski,historical,CAT,historical|CAT,36,18,12,12,0.04018725,0.042452000000000004,0.073594,0,0
+2022-11-09|Chandy_Jablonski,2022-11-09,Chandy_Jablonski,historical,TUM,historical|TUM,36,18,12,12,0.0290255,0.022602499999999998,0.0822415,0,0
+2022-11-09|John_Schaefer,2022-11-09,John_Schaefer,historical,CAT,historical|CAT,41,23,16,16,0.0691994375,0.06239,0.147804,0.0625,0
+2022-11-09|John_Schaefer,2022-11-09,John_Schaefer,historical,TUM,historical|TUM,41,18,12,12,0.05772125,0.049569749999999996,0.098077,0,0
+2022-12-01|Chandy_Jablonski,2022-12-01,Chandy_Jablonski,contemporary,CAT,contemporary|CAT,10,10,9,9,0.1244215,0.145394,0.210442,0.6666666666666666,0
+2022-12-01|John_Schaefer,2022-12-01,John_Schaefer,contemporary,CAT,contemporary|CAT,12,12,11,11,0.10955140909090909,0.13494,0.176676,0.6363636363636364,0
+2023-02-28|Chandy_Jablonski,2023-02-28,Chandy_Jablonski,contemporary,BUR,contemporary|BUR,19,19,18,18,0.1583072222222222,0.1792665,0.194429,0.8888888888888888,0
+2023-02-28|David_Baker,2023-02-28,David_Baker,contemporary,BUR,contemporary|BUR,22,22,21,21,0.1219492380952381,0.1301155,0.282762,0.5238095238095238,0.047619047619047616
+2023-02-28|John_Schaefer,2023-02-28,John_Schaefer,contemporary,BUR,contemporary|BUR,23,23,22,22,0.15468131818181818,0.1871375,0.196592,0.8181818181818182,0
+2023-03-01|Gabe_Salomon,2023-03-01,Gabe_Salomon,contemporary,CAT,contemporary|CAT,25,25,24,24,0.149047875,0.14297300000000002,0.381784,0.5833333333333334,0.125
+2023-03-01|John_Schaefer,2023-03-01,John_Schaefer,contemporary,CAT,contemporary|CAT,16,16,15,15,0.08568826666666667,0.081273,0.297489,0.2,0.06666666666666667
