@@ -26,6 +26,12 @@ Cross-contamination can make two samples appear more genetically similar, but el
 
 The analysis therefore asks whether relatedness is unusually concentrated at specific laboratory or informatic boundaries. A flagged association identifies candidates for review; it does not establish causality.
 
+## Location and era stratification
+
+Naturally elevated relatedness within a sampling location or era can be mistaken for a laboratory-processing effect if all specimens are analyzed together. The preferred tissue-subsampling and extraction-order analyses therefore require observed adjacent pairs to share the same location and era and constrain permutations within those strata.
+
+When explicit metadata are unavailable, location and era may be derived from recognized specimen codes. Derived assignments must be retained in diagnostics and checked against source metadata. Stratified analyses report false-discovery-rate-adjusted results in addition to raw permutation p-values.
+
 ## Candidate source: tissue subsampling
 
 DNA carryover during tissue subsampling could affect samples handled consecutively by the same person on the same date.

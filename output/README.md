@@ -1,37 +1,34 @@
 # Output guide
 
-All files in this directory are generated analysis products. Interpret them with `RESULTS.md`, the corresponding plan in `PLANS/`, and each output subdirectory's README.
+All files in this directory are generated analysis products. Each output directory should be interpreted with its README and corresponding plan.
 
-## `relatedness/`
+## Core relatedness data
 
-- `relatedness_master_metadata.csv`: specimen metadata indexed to the BAM order used by NGSremix.
-- `ngsremix_relatedness_pairs.csv`: named pairwise `k0`, `k1`, `k2`, relatedness, and kinship estimates.
+- `relatedness/`: master specimen metadata and named NGSremix pairwise relatedness/kinship estimates.
 
-## `TODO-03/` and `TODO-04/`
+## Processing-order analyses
 
-Tissue-subsampling and extraction-order analyses. Each directory contains observed adjacent pairs, group metrics, permutation summaries/distributions, figures, and a README.
+- `TODO-03-location-era-stratified/`: preferred tissue-subsampling analysis, stratified by era and location with FDR correction.
+- `TODO-03/`: pooled tissue-subsampling sensitivity analysis.
+- `TODO-04-location-era-stratified/`: preferred extraction-order analysis, stratified by era and location with FDR correction.
+- `TODO-04/`: pooled extraction-order sensitivity analysis.
 
-## `TODO-05/`, `TODO-06/`, and `TODO-07/`
+## Plate analyses
 
-Extraction-, library-, and dilution-plate analyses. Each directory contains four-neighbor pairs, plate metrics, permutation summaries/distributions, coordinate diagnostics, figures, and a README.
+- `TODO-05/`: extraction-plate adjacency.
+- `TODO-06/`: library-plate adjacency.
+- `TODO-07/`: dilution-plate adjacency.
 
-- Task 06 contains relatedness for 609 of 616 neighboring pairs.
-- Task 07 contains relatedness for all 403 neighboring pairs.
-- Updated task 06–07 permutation results feed into task 12.
+## Integrity checks
 
-## `TODO-08/` through `TODO-11/`
+- `TODO-08/`: i5+i7 index-pair integrity.
+- `TODO-09/`: sequencing-name integrity.
+- `TODO-10/`: decode-file integrity.
+- `TODO-11/`: GenErode symlink integrity.
 
-Index-pair, sequencing-name, decode-file, and GenErode-symlink integrity checks. See each subdirectory README for findings and table descriptions.
+## Evidence synthesis
 
-## `TODO-12/`
+- `TODO-12-location-era-integrated/`: preferred synthesis using stratified task 03 and 04 results and FDR-aware source summaries.
+- `TODO-12/`: pooled sensitivity synthesis.
 
-Combined screening evidence:
-
-- `contamination_evidence_by_individual.csv`: evidence flags and relatedness summaries for all individuals.
-- `contamination_evidence_candidates.csv`: prioritized screening candidates.
-- `contamination_evidence_summary.csv`: counts by evidence source.
-- `contamination_relatedness_group_tests.csv`: processing groups and plate-level permutation flags.
-- `contamination_relatedness_observed_pairs.csv`: contributing observed pairs.
-- `contamination_dataset_qc_summary.csv`: integrity-check pass/fail summary.
-
-The current synthesis prioritizes 272 of 278 individuals. This near-universal rate indicates limited screening specificity and is not an estimate of contamination prevalence.
+The preferred integrated synthesis prioritizes 272 of 278 individuals. This near-universal rate indicates limited screening specificity and is not an estimate of contamination prevalence.

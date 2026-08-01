@@ -26,3 +26,13 @@ See `ngsRemix/README.md` for details.
 ## Inherited supporting input
 
 - `och_admixture_values.csv`: admixture summaries retained from the earlier repository. This is not the primary response variable in the current workflow, although it may remain useful for ancestry context or comparison with legacy analyses.
+
+## Era and location assignments
+
+The preferred task 03, 04, and 12 analyses use era and location to reduce confounding by expected population structure.
+
+- Explicit `era` and `location` metadata are used when available.
+- Otherwise, recognized specimen/population codes are parsed from identifiers such as `ACan`, `ACat`, `ATum`, `CBur`, `CCat`, and `CTum`.
+- The leading `A`/`C` component is mapped to era by the analysis scripts, while `CAN`, `CAT`, `TUM`, or `BUR` provides location.
+- Original identifiers and the resulting assignments should be retained so derived values can be audited.
+- Current stratified diagnostics report no missing era or location assignments among the 278 analyzed individuals.

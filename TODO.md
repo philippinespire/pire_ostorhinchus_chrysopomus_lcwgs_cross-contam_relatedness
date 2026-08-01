@@ -19,6 +19,13 @@ Determine whether unexpectedly elevated pairwise relatedness is associated with 
 - [x] 11. Compare GenErode symlink names with their FASTQ targets.
 - [x] 12. Combine genetic, laboratory, and informatic screening evidence.
 
+## Completed stratified extensions
+
+- [x] Run tissue-subsampling tests within location/era strata and calculate FDR-adjusted results.
+- [x] Run extraction-order tests within location/era strata and calculate FDR-adjusted results.
+- [x] Integrate stratified task 03 and 04 evidence into a location/era-aware task 12 synthesis.
+- [x] Produce person-by-location/era effect summaries and stratified figures.
+
 Task 06 now has relatedness for 609 of 616 neighboring pairs, and task 07 has relatedness for all 403 neighboring pairs.
 
 ## Recommended follow-up
@@ -30,6 +37,7 @@ Task 06 now has relatedness for 609 of 616 neighboring pairs, and task 07 has re
 - [ ] Select primary metrics for tasks 03–07 and add a documented multiple-testing correction.
 - [ ] Reassess task 12 candidate rules: 272 of 278 individuals are currently prioritized, so the screen has little specificity.
 - [ ] Decide whether plate-level significance should flag every individual on a plate or require pair-level/local supporting evidence.
+- [ ] Treat the location/era-integrated synthesis as primary and document the pooled synthesis as a sensitivity analysis in future updates.
 - [ ] Harmonize scripts 01–02 with the canonical `output/relatedness/` paths.
 - [ ] Separate active relatedness scripts from legacy admixture scripts and standardize filenames.
 - [ ] Record R and package versions, set shared random seeds, and add an end-to-end workflow driver.

@@ -11,34 +11,17 @@ kinship     = 0.25 × k1 + 0.5 × k2
 
 Elevated relatedness near a laboratory or informatic boundary is evidence for follow-up, not proof of contamination. Genuine biological relatives, population structure, uncertainty from low-coverage sequencing, sample duplication, and sample misassignment remain alternative explanations.
 
-## Workflow status
+## Preferred analysis
 
-| Task | Analysis | Status |
-|---|---|---|
-| 01 | Build master relatedness metadata | Complete |
-| 02 | Calculate pairwise relatedness and kinship | Complete |
-| 03 | Test tissue-subsampling order | Complete |
-| 04 | Test extraction order | Complete |
-| 05 | Test extraction-plate adjacency | Complete; duplicate-well records require review |
-| 06 | Test library-plate adjacency | Complete; 609 of 616 neighboring pairs had relatedness data |
-| 07 | Test dilution-plate adjacency | Complete; all 403 neighboring pairs had relatedness data |
-| 08 | Check i5+i7 index-pair integrity | Complete; no duplicates or missing index pairs detected |
-| 09 | Check sequencing-name integrity | Complete; no duplicate or missing names detected in evaluated contexts |
-| 10 | Check decode files against metadata | Complete; four unmatched and four corresponding missing mappings detected |
-| 11 | Check GenErode symlink integrity | Complete; no mismatches detected |
-| 12 | Synthesize screening evidence | Complete; exploratory candidate prioritization produced |
+The preferred tissue-subsampling and extraction-order analyses constrain comparisons and permutations by location and era. This reduces the chance that naturally elevated within-population relatedness is mistaken for a laboratory-processing effect. The stratified scripts also report Benjamini–Hochberg false-discovery-rate corrections.
 
-See `RESULTS.md` for a concise findings summary and `TODO.md` for follow-up work.
-
-## Active scripts
-
-Run scripts from the repository root in numerical order:
+Run the workflow from the repository root:
 
 ```r
 source("scripts/01_build_relatedness_metadata_table.R")
 source("scripts/02_calculate_relatedness_metrics.R")
-source("scripts/03_tissue_subsampling_relatedness_tests.R")
-source("scripts/04_extraction_order_relatedness_tests.R")
+source("scripts/03_tissue_subsampling_relatedness_location_era_stratified.R")
+source("scripts/04_extraction_order_relatedness_location_era_stratified.R")
 source("scripts/05_extraction_plate_adjacency_relatedness.R")
 source("scripts/06_library_plate_relatedness_adjacency.R")
 source("scripts/07_dilution_plate_relatedness_adjacency.R")
@@ -46,33 +29,60 @@ source("scripts/08_index_integrity_checks_updated_for_relatedness.R")
 source("scripts/09_seq_name_integrity_checks_updated_for_relatedness.R")
 source("scripts/10_decode_file_checks_updated_for_relatedness.R")
 source("scripts/11_generode_symlink_checks_updated_for_relatedness.R")
-source("scripts/12_contamination_evidence_summary_updated_for_relatedness.R")
+source("scripts/12_contamination_evidence_summary_location_era_integrated.R")
 ```
 
-Task 12 depends on outputs from the preceding tasks. The task 06–07 identifier matching has been corrected and the updated plate results are included in the current synthesis.
+The original pooled task 03, 04, and 12 scripts remain available as sensitivity analyses.
+
+## Primary stratified results
+
+| Analysis | FDR-significant strata |
+|---|---|
+| Tissue subsampling | `2022-02-14 | Hunter_Martin | contemporary | TUM`; `2022-09-22 | John_Schaefer | historical | CAN` |
+| Extraction order | `2022-10-05 | Chandy_Jablonski | historical | CAN`; `2022-11-09 | John_Schaefer | historical | TUM` |
+
+The integrated task 12 synthesis includes 278 individuals, prioritizes 272 candidates, and labels 161 as high priority. Because library-plate evidence applies to all 278 individuals, this near-universal candidate rate indicates limited screening specificity and must not be interpreted as contamination prevalence.
+
+See `RESULTS.md` for full findings and limitations.
+
+## Flagship figures
+
+### Tissue-subsampling effect by location and era
+
+![Tissue-subsampling effects by location and era](output/TODO-03-location-era-stratified/tissue_subsampler_effect_by_location_era.png)
+
+### Extraction effect by location and era
+
+![Extraction effects by location and era](output/TODO-04-location-era-stratified/tube_stuffer_effect_by_location_era.png)
+
+## Workflow status
+
+| Task | Analysis | Status |
+|---|---|---|
+| 01–02 | Build metadata and pairwise relatedness | Complete |
+| 03 | Tissue-subsampling order | Preferred stratified and pooled sensitivity analyses complete |
+| 04 | Extraction order | Preferred stratified and pooled sensitivity analyses complete |
+| 05 | Extraction-plate adjacency | Complete; duplicate-well records require review |
+| 06 | Library-plate adjacency | Complete; 609 of 616 neighboring pairs had relatedness data |
+| 07 | Dilution-plate adjacency | Complete; all 403 neighboring pairs had relatedness data |
+| 08–11 | Identifier and file-integrity checks | Complete |
+| 12 | Evidence synthesis | Preferred location/era-integrated and pooled sensitivity analyses complete |
 
 ## Repository structure
 
-- `data/ngsRemix/`: NGSremix results, ancestry coefficients, and BAM-order mapping.
-- `data/`: extraction, library, sample, lot, sequencing, and provenance metadata.
-- `scripts/`: active relatedness scripts and retained legacy admixture scripts.
-- `PLANS/`: task-specific methods, implementation status, outputs, and findings.
+- `data/`: genetic results and laboratory, sample, sequencing, and provenance metadata.
+- `scripts/`: active relatedness scripts; older admixture scripts are under `scripts/duplicate_scripts/`.
+- `PLANS/`: task-specific methods and stratified-analysis extensions.
 - `output/relatedness/`: master metadata and pairwise relatedness tables.
-- `output/TODO-*/`: task-specific tables, diagnostics, permutation results, and figures.
-- `RESULTS.md`: high-level findings and limitations.
-- `output/README.md`: output-file guide.
+- `output/TODO-*/`: pooled, stratified, integrity-check, and synthesis outputs.
+- `RESULTS.md`: primary results, sensitivity context, and limitations.
+- `output/README.md`: output-directory guide.
 
-## Interpretation and statistical cautions
+## Interpretation cautions
 
 - The values `0.125` and `0.25` are descriptive relationship references, not contamination thresholds.
-- Current permutation p-values are unadjusted across multiple groups and metrics. Treat `p < 0.05` flags as exploratory until a multiple-testing strategy and primary metrics are specified.
-- Candidate flags in task 12 combine several screening signals. They do not classify an individual as contaminated.
-- Task 12 now prioritizes 272 of 278 individuals, largely because library-plate evidence applies to all individuals. This near-universal candidate rate limits screening specificity and must not be interpreted as contamination prevalence.
-
-## Known implementation issues
-
-- Task 06 has seven neighboring pairs without relatedness data; task 07 has complete neighbor-pair coverage.
-- Task 07 reports 127 metadata records with missing or unparsed dilution-plate coordinates.
+- FDR correction reduces but does not eliminate the need to interpret effect sizes, design assumptions, and correlated tests.
+- Candidate flags combine screening signals and do not classify an individual as contaminated.
+- Plate-level evidence currently propagates broadly across individuals, limiting task 12 specificity.
 - Task 05 reports 77 duplicate extraction-plate well records that require review.
-- Scripts 01–02 reference their generated files directly under `output/`, whereas later scripts and the stored files use `output/relatedness/`.
-- Active and legacy scripts currently coexist with similar names. Consult `scripts/README.md` before running a task.
+- Task 07 reports 127 metadata records with missing or unparsed dilution-plate coordinates.

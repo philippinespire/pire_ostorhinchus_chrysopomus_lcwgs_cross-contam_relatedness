@@ -2,56 +2,46 @@
 
 ## Scope
 
-This file summarizes outputs from tasks 01–12. Results are screening evidence for possible cross-contamination, sample duplication, or sample misassignment. They do not establish that any specimen is contaminated.
+These results screen for possible cross-contamination, sample duplication, or sample misassignment. They do not establish that any specimen is contaminated. Location/era-stratified analyses are treated as primary; pooled analyses are retained as sensitivity results.
 
-## Processing-order tests
+## Primary tissue-subsampling analysis
 
-Tissue-subsampling and extraction-order analyses found several groups with unadjusted permutation p-values below 0.05 for at least one relatedness metric. The two-sided results include:
+The stratified analysis included all 278 individuals with no missing subsampling date, subsampler, era, or location assignments. Comparisons and permutations were constrained within batch, era, and location.
 
-- Tissue subsampling: `2022-02-14|Hunter_Martin` and `2022-09-22|John_Schaefer`.
-- Extraction order: `2022-09-27|Chandy_Jablonski`, `2022-10-05|Chandy_Jablonski`, and `2022-11-09|John_Schaefer`.
+FDR-significant batch strata were:
 
-These tests cover multiple groups and metrics and currently use unadjusted p-values.
+- `2022-02-14 | Hunter_Martin | contemporary | TUM`: mean (`q = 0.02997`) and median (`q = 0.02398`) adjacent relatedness.
+- `2022-09-22 | John_Schaefer | historical | CAN`: mean adjacent relatedness (`q = 0.01199`).
 
-## Plate-adjacency tests
+In the pooled subsampler-by-location/era summary, `John_Schaefer | historical | CAN` remained FDR significant.
 
-### Extraction plates
+## Primary extraction-order analysis
 
-All seven evaluated extraction plates had relatedness data for their observed neighboring pairs. Five plates had a one-sided enrichment p-value below 0.05 for at least one metric: `Mix-A_005`, `Mix-C_005`, `Mix-C_008`, `Mix-C_010`, and `Och-A_001`.
+The stratified analysis included all 278 individuals with no missing extraction date, tube stuffer, era, or location assignments.
 
-Diagnostics report 77 duplicate well records. Resolve their source before final inference.
+FDR-significant batch strata were:
 
-### Library plates
+- `2022-10-05 | Chandy_Jablonski | historical | CAN`: mean adjacent relatedness (`q = 0.04795`).
+- `2022-11-09 | John_Schaefer | historical | TUM`: mean adjacent relatedness (`q = 0.01598`).
 
-Six library plates and 616 neighboring pairs were reconstructed. Relatedness was available for 609 pairs. Every plate had at least one unadjusted two-sided p-value below 0.05:
+Both effects also remained significant in the pooled tube-stuffer-by-location/era summaries.
 
-- `Och-ACan_LCWGS-libraries`: elevated mean and median neighbor relatedness.
-- `Och-A_RedoLibraries`: elevated mean and median neighbor relatedness.
-- `Och-CBur_LCWGS-libraries`: elevated mean and median neighbor relatedness.
-- `PIRE-A_LibrariesforCapture_Jan2023-2`: elevated mean and median neighbor relatedness.
-- `PIRE-C_Libraries-Apr2023-1`: elevated mean relatedness and proportion of neighbor pairs at or above 0.25.
-- `PIRE-C_LibrariesforCapture_Jan2023-2`: elevated mean and median neighbor relatedness.
+## Plate-adjacency analyses
 
-### Dilution plates
+- Extraction plates: five of seven plates had an FDR-significant enrichment result. Diagnostics report 77 duplicate well records.
+- Library plates: all six plate groups had an FDR-significant enrichment result. Relatedness was available for 609 of 616 observed pairs.
+- Dilution plates: all three plate groups had an FDR-significant enrichment result. All 403 observed pairs had relatedness data, although 127 metadata records lacked parseable dilution-plate coordinates outside the reconstructed set.
 
-Three dilution plates and 403 neighboring pairs were reconstructed, all with relatedness data.
-
-- `Och-Mixed_Dilution Plate` had elevated mean and median neighbor relatedness.
-- `Och-TL2-DilutionPlate` had elevated mean and median neighbor relatedness and an elevated proportion of pairs at or above 0.125.
-- `Och-C_DilutionPlate` had a one-sided enrichment result for mean relatedness (`p = 0.04296`), but its two-sided p-value was `0.07992`.
-
-Diagnostics still report 127 metadata records with missing or unparsed dilution-plate coordinates.
-
-All plate results are exploratory because multiple plates and metrics were tested without adjustment.
+Plate results remain exploratory because multiple correlated metrics are evaluated and significant plate-level evidence can be propagated to many individuals.
 
 ## Metadata-integrity checks
 
-- No missing or duplicate i5+i7 index pairs were detected in seven evaluated contexts.
-- No missing or duplicate sequencing names were detected in 28 evaluated field-by-context groups.
-- Four decode mapping discrepancies were identified involving `OcA0102311B` and `OchACat039` naming variants.
+- No missing or duplicate i5+i7 index pairs were detected in seven contexts.
+- No missing or duplicate sequencing-name values were detected in 28 field-by-context groups.
+- Four decode mapping discrepancies involve `OcA0102311B` and `OchACat039` naming variants.
 - All 416 historical and 642 modern GenErode symlink records matched their parsed FASTQ target identifiers.
 
-## Updated evidence synthesis
+## Preferred integrated synthesis
 
 | Summary | Individuals |
 |---|---:|
@@ -60,17 +50,35 @@ All plate results are exploratory because multiple plates and metrics were teste
 | Pairwise relatedness at or above 0.125 | 156 |
 | Pairwise relatedness at or above 0.25 | 21 |
 | Prioritized candidates | 272 |
-| High-priority candidates | 172 |
+| High-priority candidates | 161 |
 
-Evidence-source counts include 278 individuals with library-plate evidence, 230 with dilution-plate evidence, 173 with extraction-plate evidence, 74 each with tissue-subsampling and extraction-order evidence, 50 with laboratory-note evidence, and 3 with decode-mismatch evidence.
+Evidence-source counts include 278 individuals with library-plate evidence, 230 with dilution-plate evidence, 173 with extraction-plate evidence, 65 with tissue-subsampling evidence, 27 with extraction-order evidence, 50 with laboratory-note evidence, and 3 with decode-mismatch evidence.
 
-The updated synthesis resolves the previous absence of task 06–07 and decode evidence, but it introduces a major specificity problem: nearly every individual is now flagged and 97.8% are prioritized. These counts should not be interpreted as contamination prevalence. Plate-level significance is currently propagated broadly to all individuals associated with a flagged plate.
+FDR-significant group-stratum counts in the integrated synthesis are:
+
+| Source | Tested | FDR significant |
+|---|---:|---:|
+| Tissue subsampling | 12 | 2 |
+| Extraction order | 16 | 2 |
+| Extraction plate | 7 | 5 |
+| Library plate | 6 | 6 |
+| Dilution plate | 3 | 3 |
+
+## Sensitivity comparison
+
+Relative to the pooled synthesis, location/era integration changes evidence attribution:
+
+- Tissue-subsampling evidence decreases from 74 to 65 individuals.
+- Extraction-order evidence decreases from 74 to 27.
+- High-priority candidates decrease from 172 to 161.
+- Total candidates remain 272 because plate-level evidence is widespread.
+
+The stratified results are preferred because they better separate processing effects from expected location/era structure.
 
 ## Limitations
 
-- Candidate rules are exploratory and use unadjusted permutation p-values and fixed evidence thresholds.
-- Multiple metrics are tested within multiple groups and plates.
+- Candidate rules remain exploratory and prioritize 97.8% of individuals, providing little specificity.
+- Plate-level significance is propagated broadly and should be replaced or supplemented with local pair-level evidence.
 - Task 05 contains unresolved duplicate-well records.
-- Task 07 contains incomplete coordinate metadata outside the reconstructed plates.
-- Task 12 summarizes many pairwise signals at the individual level and may over-propagate group-level evidence.
+- Era and location can be derived from specimen identifiers when explicit metadata are unavailable; derivation assumptions must be preserved and validated.
 - Relationship-reference values are not diagnostic thresholds for contamination.
