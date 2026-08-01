@@ -1,404 +1,404 @@
 plate_key,plateid,source_index,neighbor_index,individual_key1,individual_key2,row1,col1,row2,col2,relatedness
-Och-C_DilutionPlate,Och-C_DilutionPlate,1,13,OchCCat088,OchCTum025,1,1,2,1,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,2,14,OchCTum020,OchCTum043,1,2,2,2,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,3,15,OchCTum015,OchCCat012,1,3,2,3,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,4,16,OchCTum022,OchCTum028,1,4,2,4,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,5,17,OchCCat022,OchCCat028,1,5,2,5,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,6,18,OchCCat005,OchCCat095,1,6,2,6,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,7,19,OchCCat036,OchCCat069,1,7,2,7,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,8,20,OchCCat004,OchCCat021,1,8,2,8,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,9,21,OchCCat079,OchCCat018,1,9,2,9,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,10,22,OchCTum039,OchCTum048,1,10,2,10,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,11,23,OchCCat029,OchCCat017,1,11,2,11,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,12,24,OchCCat035,OchCCat077,1,12,2,12,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,13,25,OchCTum025,OchCCat086,2,1,3,1,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,14,26,OchCTum043,OchCTum021,2,2,3,2,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,15,27,OchCCat012,OchCTum047,2,3,3,3,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,16,28,OchCTum028,OchCTum008,2,4,3,4,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,17,29,OchCCat028,OchCTum036,2,5,3,5,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,18,30,OchCCat095,OchCTum007,2,6,3,6,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,19,31,OchCCat069,OchCTum005,2,7,3,7,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,20,32,OchCCat021,OchCCat051,2,8,3,8,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,21,33,OchCCat018,OchCCat082,2,9,3,9,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,22,34,OchCTum048,OchCCat023,2,10,3,10,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,23,35,OchCCat017,OchCCat066,2,11,3,11,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,24,36,OchCCat077,OchCCat075,2,12,3,12,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,25,37,OchCCat086,OchCTum018,3,1,4,1,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,26,38,OchCTum021,OchCCat081,3,2,4,2,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,27,39,OchCTum047,OchCTum032,3,3,4,3,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,28,40,OchCTum008,OchCCat002,3,4,4,4,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,29,41,OchCTum036,OchCTum041,3,5,4,5,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,30,42,OchCTum007,OchCCat009,3,6,4,6,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,31,43,OchCTum005,OchCCat047,3,7,4,7,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,32,44,OchCCat051,OchCCat063,3,8,4,8,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,33,45,OchCCat082,OchCTum017,3,9,4,9,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,34,46,OchCCat023,OchCCat020,3,10,4,10,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,35,47,OchCCat066,OchCCat010,3,11,4,11,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,36,48,OchCCat075,OchCCat025,3,12,4,12,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,37,49,OchCTum018,OchCTum027,4,1,5,1,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,38,50,OchCCat081,OchCTum003,4,2,5,2,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,39,51,OchCTum032,OchCCat074,4,3,5,3,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,40,52,OchCCat002,OchCTum044,4,4,5,4,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,41,53,OchCTum041,OchCCat091,4,5,5,5,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,42,54,OchCCat009,OchCCat085,4,6,5,6,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,43,55,OchCCat047,OchCTum006,4,7,5,7,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,44,56,OchCCat063,OchCCat092,4,8,5,8,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,45,57,OchCTum017,OchCCat024,4,9,5,9,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,46,58,OchCCat020,OchCTum001,4,10,5,10,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,47,59,OchCCat010,OchCCat011,4,11,5,11,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,48,60,OchCCat025,OchCCat031,4,12,5,12,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,49,61,OchCTum027,OchCTum033,5,1,6,1,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,50,62,OchCTum003,OchCCat084,5,2,6,2,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,51,63,OchCCat074,OchCCat090,5,3,6,3,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,52,64,OchCTum044,OchCTum013,5,4,6,4,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,53,65,OchCCat091,OchCTum042,5,5,6,5,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,54,66,OchCCat085,OchCCat094,5,6,6,6,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,55,67,OchCTum006,OchCTum023,5,7,6,7,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,56,68,OchCCat092,OchCTum037,5,8,6,8,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,57,69,OchCCat024,OchCCat016,5,9,6,9,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,58,70,OchCTum001,OchCCat006,5,10,6,10,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,59,71,OchCCat011,OchCCat037,5,11,6,11,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,60,72,OchCCat031,OchCCat065,5,12,6,12,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,61,73,OchCTum033,OchCCat013,6,1,7,1,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,62,74,OchCCat084,OchCTum035,6,2,7,2,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,63,75,OchCCat090,OchCTum029,6,3,7,3,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,64,76,OchCTum013,OchCCat014,6,4,7,4,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,65,77,OchCTum042,OchCCat059,6,5,7,5,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,66,78,OchCCat094,OchCCat072,6,6,7,6,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,67,79,OchCTum023,OchCCat076,6,7,7,7,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,68,80,OchCTum037,OchCTum040,6,8,7,8,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,69,81,OchCCat016,OchCCat019,6,9,7,9,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,70,82,OchCCat006,OchCCat007,6,10,7,10,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,71,83,OchCCat037,OchCTum049,6,11,7,11,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,72,84,OchCCat065,OchCTum004,6,12,7,12,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,73,85,OchCCat013,OchCTum009,7,1,8,1,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,74,86,OchCTum035,OchCTum045,7,2,8,2,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,75,87,OchCTum029,OchCCat071,7,3,8,3,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,76,88,OchCCat014,OchCCat015,7,4,8,4,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,77,89,OchCCat059,OchCCat083,7,5,8,5,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,78,90,OchCCat072,OchCCat096,7,6,8,6,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,79,91,OchCCat076,OchCTum014,7,7,8,7,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,80,92,OchCTum040,OchCCat008,7,8,8,8,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,81,93,OchCCat019,OchCCat003,7,9,8,9,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,82,94,OchCCat007,OchCCat068,7,10,8,10,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,83,95,OchCTum049,OchCCat038,7,11,8,11,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,84,96,OchCTum004,OchCCat001,7,12,8,12,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,1,2,OchCCat088,OchCTum020,1,1,1,2,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,2,3,OchCTum020,OchCTum015,1,2,1,3,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,3,4,OchCTum015,OchCTum022,1,3,1,4,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,4,5,OchCTum022,OchCCat022,1,4,1,5,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,5,6,OchCCat022,OchCCat005,1,5,1,6,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,6,7,OchCCat005,OchCCat036,1,6,1,7,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,7,8,OchCCat036,OchCCat004,1,7,1,8,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,8,9,OchCCat004,OchCCat079,1,8,1,9,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,9,10,OchCCat079,OchCTum039,1,9,1,10,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,10,11,OchCTum039,OchCCat029,1,10,1,11,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,11,12,OchCCat029,OchCCat035,1,11,1,12,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,13,14,OchCTum025,OchCTum043,2,1,2,2,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,14,15,OchCTum043,OchCCat012,2,2,2,3,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,15,16,OchCCat012,OchCTum028,2,3,2,4,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,16,17,OchCTum028,OchCCat028,2,4,2,5,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,17,18,OchCCat028,OchCCat095,2,5,2,6,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,18,19,OchCCat095,OchCCat069,2,6,2,7,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,19,20,OchCCat069,OchCCat021,2,7,2,8,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,20,21,OchCCat021,OchCCat018,2,8,2,9,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,21,22,OchCCat018,OchCTum048,2,9,2,10,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,22,23,OchCTum048,OchCCat017,2,10,2,11,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,23,24,OchCCat017,OchCCat077,2,11,2,12,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,25,26,OchCCat086,OchCTum021,3,1,3,2,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,26,27,OchCTum021,OchCTum047,3,2,3,3,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,27,28,OchCTum047,OchCTum008,3,3,3,4,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,28,29,OchCTum008,OchCTum036,3,4,3,5,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,29,30,OchCTum036,OchCTum007,3,5,3,6,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,30,31,OchCTum007,OchCTum005,3,6,3,7,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,31,32,OchCTum005,OchCCat051,3,7,3,8,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,32,33,OchCCat051,OchCCat082,3,8,3,9,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,33,34,OchCCat082,OchCCat023,3,9,3,10,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,34,35,OchCCat023,OchCCat066,3,10,3,11,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,35,36,OchCCat066,OchCCat075,3,11,3,12,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,37,38,OchCTum018,OchCCat081,4,1,4,2,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,38,39,OchCCat081,OchCTum032,4,2,4,3,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,39,40,OchCTum032,OchCCat002,4,3,4,4,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,40,41,OchCCat002,OchCTum041,4,4,4,5,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,41,42,OchCTum041,OchCCat009,4,5,4,6,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,42,43,OchCCat009,OchCCat047,4,6,4,7,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,43,44,OchCCat047,OchCCat063,4,7,4,8,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,44,45,OchCCat063,OchCTum017,4,8,4,9,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,45,46,OchCTum017,OchCCat020,4,9,4,10,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,46,47,OchCCat020,OchCCat010,4,10,4,11,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,47,48,OchCCat010,OchCCat025,4,11,4,12,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,49,50,OchCTum027,OchCTum003,5,1,5,2,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,50,51,OchCTum003,OchCCat074,5,2,5,3,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,51,52,OchCCat074,OchCTum044,5,3,5,4,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,52,53,OchCTum044,OchCCat091,5,4,5,5,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,53,54,OchCCat091,OchCCat085,5,5,5,6,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,54,55,OchCCat085,OchCTum006,5,6,5,7,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,55,56,OchCTum006,OchCCat092,5,7,5,8,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,56,57,OchCCat092,OchCCat024,5,8,5,9,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,57,58,OchCCat024,OchCTum001,5,9,5,10,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,58,59,OchCTum001,OchCCat011,5,10,5,11,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,59,60,OchCCat011,OchCCat031,5,11,5,12,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,61,62,OchCTum033,OchCCat084,6,1,6,2,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,62,63,OchCCat084,OchCCat090,6,2,6,3,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,63,64,OchCCat090,OchCTum013,6,3,6,4,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,64,65,OchCTum013,OchCTum042,6,4,6,5,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,65,66,OchCTum042,OchCCat094,6,5,6,6,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,66,67,OchCCat094,OchCTum023,6,6,6,7,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,67,68,OchCTum023,OchCTum037,6,7,6,8,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,68,69,OchCTum037,OchCCat016,6,8,6,9,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,69,70,OchCCat016,OchCCat006,6,9,6,10,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,70,71,OchCCat006,OchCCat037,6,10,6,11,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,71,72,OchCCat037,OchCCat065,6,11,6,12,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,73,74,OchCCat013,OchCTum035,7,1,7,2,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,74,75,OchCTum035,OchCTum029,7,2,7,3,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,75,76,OchCTum029,OchCCat014,7,3,7,4,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,76,77,OchCCat014,OchCCat059,7,4,7,5,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,77,78,OchCCat059,OchCCat072,7,5,7,6,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,78,79,OchCCat072,OchCCat076,7,6,7,7,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,79,80,OchCCat076,OchCTum040,7,7,7,8,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,80,81,OchCTum040,OchCCat019,7,8,7,9,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,81,82,OchCCat019,OchCCat007,7,9,7,10,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,82,83,OchCCat007,OchCTum049,7,10,7,11,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,83,84,OchCTum049,OchCTum004,7,11,7,12,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,85,86,OchCTum009,OchCTum045,8,1,8,2,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,86,87,OchCTum045,OchCCat071,8,2,8,3,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,87,88,OchCCat071,OchCCat015,8,3,8,4,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,88,89,OchCCat015,OchCCat083,8,4,8,5,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,89,90,OchCCat083,OchCCat096,8,5,8,6,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,90,91,OchCCat096,OchCTum014,8,6,8,7,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,91,92,OchCTum014,OchCCat008,8,7,8,8,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,92,93,OchCCat008,OchCCat003,8,8,8,9,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,93,94,OchCCat003,OchCCat068,8,9,8,10,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,94,95,OchCCat068,OchCCat038,8,10,8,11,NA
-Och-C_DilutionPlate,Och-C_DilutionPlate,95,96,OchCCat038,OchCCat001,8,11,8,12,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,1,9,OchACat012,OchACat033,1,1,2,1,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,2,10,OchATum035,OchACat036,1,2,2,2,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,3,11,OchACat041,OchATum003,1,3,2,3,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,4,12,OchACat011,OchACat021,1,4,2,4,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,5,13,OchACat031,OchACat026,1,5,2,5,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,6,14,OchATum017,OchACat014,1,6,2,6,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,7,15,OchCTum038,OchCCat070,1,7,2,7,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,8,16,OchCCat087,OchCTum019,1,8,2,8,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,9,17,OchACat033,OchATum036,2,1,3,1,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,10,18,OchACat036,OchACat013,2,2,3,2,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,11,19,OchATum003,OchACat025,2,3,3,3,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,12,20,OchACat021,OchATum031,2,4,3,4,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,13,21,OchACat026,OchATum013,2,5,3,5,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,14,22,OchACat014,OchACat037,2,6,3,6,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,15,23,OchCCat070,OchCCat080,2,7,3,7,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,16,24,OchCTum019,OchCTum031,2,8,3,8,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,17,25,OchATum036,OchATum006,3,1,4,1,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,18,26,OchACat013,OchATum014,3,2,4,2,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,19,27,OchACat025,OchATum012,3,3,4,3,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,20,28,OchATum031,OchACat027,3,4,4,4,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,21,29,OchATum013,OchACat040,3,5,4,5,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,22,30,OchACat037,OchATum016,3,6,4,6,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,23,31,OchCCat080,OchCTum026,3,7,4,7,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,25,32,OchATum006,OchATum027,4,1,5,1,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,26,33,OchATum014,OchATum019,4,2,5,2,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,27,34,OchATum012,OchACat030,4,3,5,3,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,28,35,OchACat027,OchACat034,4,4,5,4,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,29,36,OchACat040,OchATum005,4,5,5,5,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,30,37,OchATum016,OchCTum051,4,6,5,6,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,31,38,OchCTum026,OchCTum002,4,7,5,7,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,32,39,OchATum027,OchACat018,5,1,6,1,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,33,40,OchATum019,OchATum024,5,2,6,2,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,34,41,OchACat030,OchATum007,5,3,6,3,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,35,42,OchACat034,OchATum009,5,4,6,4,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,36,43,OchATum005,OchACat023,5,5,6,5,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,37,44,OchCTum051,OchCTum016,5,6,6,6,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,38,45,OchCTum002,OchCTum010,5,7,6,7,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,39,46,OchACat018,OchATum021,6,1,7,1,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,40,47,OchATum024,OchACat032,6,2,7,2,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,41,48,OchATum007,OchACat019,6,3,7,3,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,42,49,OchATum009,OchACat017,6,4,7,4,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,43,50,OchACat023,OchATum020,6,5,7,5,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,44,51,OchCTum016,OchCTum011,6,6,7,6,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,45,52,OchCTum010,OchCTum034,6,7,7,7,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,46,53,OchATum021,OchATum011,7,1,8,1,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,47,54,OchACat032,OchATum034,7,2,8,2,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,48,55,OchACat019,OchATum022,7,3,8,3,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,49,56,OchACat017,OchACat006,7,4,8,4,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,50,57,OchATum020,OchACat016,7,5,8,5,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,51,58,OchCTum011,OchCTum012,7,6,8,6,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,52,59,OchCTum034,OchCTum030,7,7,8,7,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,1,2,OchACat012,OchATum035,1,1,1,2,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,2,3,OchATum035,OchACat041,1,2,1,3,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,3,4,OchACat041,OchACat011,1,3,1,4,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,4,5,OchACat011,OchACat031,1,4,1,5,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,5,6,OchACat031,OchATum017,1,5,1,6,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,6,7,OchATum017,OchCTum038,1,6,1,7,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,7,8,OchCTum038,OchCCat087,1,7,1,8,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,9,10,OchACat033,OchACat036,2,1,2,2,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,10,11,OchACat036,OchATum003,2,2,2,3,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,11,12,OchATum003,OchACat021,2,3,2,4,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,12,13,OchACat021,OchACat026,2,4,2,5,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,13,14,OchACat026,OchACat014,2,5,2,6,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,14,15,OchACat014,OchCCat070,2,6,2,7,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,15,16,OchCCat070,OchCTum019,2,7,2,8,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,17,18,OchATum036,OchACat013,3,1,3,2,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,18,19,OchACat013,OchACat025,3,2,3,3,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,19,20,OchACat025,OchATum031,3,3,3,4,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,20,21,OchATum031,OchATum013,3,4,3,5,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,21,22,OchATum013,OchACat037,3,5,3,6,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,22,23,OchACat037,OchCCat080,3,6,3,7,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,23,24,OchCCat080,OchCTum031,3,7,3,8,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,25,26,OchATum006,OchATum014,4,1,4,2,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,26,27,OchATum014,OchATum012,4,2,4,3,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,27,28,OchATum012,OchACat027,4,3,4,4,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,28,29,OchACat027,OchACat040,4,4,4,5,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,29,30,OchACat040,OchATum016,4,5,4,6,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,30,31,OchATum016,OchCTum026,4,6,4,7,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,32,33,OchATum027,OchATum019,5,1,5,2,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,33,34,OchATum019,OchACat030,5,2,5,3,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,34,35,OchACat030,OchACat034,5,3,5,4,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,35,36,OchACat034,OchATum005,5,4,5,5,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,36,37,OchATum005,OchCTum051,5,5,5,6,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,37,38,OchCTum051,OchCTum002,5,6,5,7,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,39,40,OchACat018,OchATum024,6,1,6,2,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,40,41,OchATum024,OchATum007,6,2,6,3,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,41,42,OchATum007,OchATum009,6,3,6,4,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,42,43,OchATum009,OchACat023,6,4,6,5,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,43,44,OchACat023,OchCTum016,6,5,6,6,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,44,45,OchCTum016,OchCTum010,6,6,6,7,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,46,47,OchATum021,OchACat032,7,1,7,2,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,47,48,OchACat032,OchACat019,7,2,7,3,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,48,49,OchACat019,OchACat017,7,3,7,4,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,49,50,OchACat017,OchATum020,7,4,7,5,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,50,51,OchATum020,OchCTum011,7,5,7,6,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,51,52,OchCTum011,OchCTum034,7,6,7,7,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,53,54,OchATum011,OchATum034,8,1,8,2,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,54,55,OchATum034,OchATum022,8,2,8,3,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,55,56,OchATum022,OchACat006,8,3,8,4,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,56,57,OchACat006,OchACat016,8,4,8,5,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,57,58,OchACat016,OchCTum012,8,5,8,6,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,58,59,OchCTum012,OchCTum030,8,6,8,7,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,1,13,OchACan001,OchACan013,1,1,2,1,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,2,14,OchACan002,OchACan014,1,2,2,2,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,3,15,OchACan003,OchACan016,1,3,2,3,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,4,16,OchACan004,OchACan017,1,4,2,4,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,5,17,OchACan005,OchACan018,1,5,2,5,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,6,18,OchACan006,OchACan019,1,6,2,6,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,7,19,OchACan007,OchACan020,1,7,2,7,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,8,20,OchACan008,OchACan021,1,8,2,8,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,9,21,OchACan009,OchACan022,1,9,2,9,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,10,22,OchACan010,OchACan023,1,10,2,10,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,13,23,OchACan013,OchCBur013,2,1,3,1,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,14,24,OchACan014,OchCBur038,2,2,3,2,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,15,25,OchACan016,OchCBur016,2,3,3,3,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,16,26,OchACan017,OchCBur029,2,4,3,4,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,17,27,OchACan018,OchCBur079,2,5,3,5,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,18,28,OchACan019,OchCBur069,2,6,3,6,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,19,29,OchACan020,OchCBur047,2,7,3,7,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,20,30,OchACan021,OchCBur025,2,8,3,8,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,21,31,OchACan022,OchCBur062,2,9,3,9,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,22,32,OchACan023,OchCBur028,2,10,3,10,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,23,35,OchCBur013,OchCBur022,3,1,4,1,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,24,36,OchCBur038,OchCBur059,3,2,4,2,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,25,37,OchCBur016,OchCBur037,3,3,4,3,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,26,38,OchCBur029,OchCBur074,3,4,4,4,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,27,39,OchCBur079,OchCBur040,3,5,4,5,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,28,40,OchCBur069,OchCBur053,3,6,4,6,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,29,41,OchCBur047,OchCBur034,3,7,4,7,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,30,42,OchCBur025,OchCBur071,3,8,4,8,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,31,43,OchCBur062,OchCBur049,3,9,4,9,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,32,44,OchCBur028,OchCBur086,3,10,4,10,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,33,45,OchCBur041,OchCBur052,3,11,4,11,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,34,46,OchCBur032,OchCBur065,3,12,4,12,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,35,47,OchCBur022,OchCBur056,4,1,5,1,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,36,48,OchCBur059,OchCBur058,4,2,5,2,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,37,49,OchCBur037,OchCBur083,4,3,5,3,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,38,50,OchCBur074,OchCBur061,4,4,5,4,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,39,51,OchCBur040,OchCBur015,4,5,5,5,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,40,52,OchCBur053,OchCBur064,4,6,5,6,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,41,53,OchCBur034,OchCBur077,4,7,5,7,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,42,54,OchCBur071,OchCBur080,4,8,5,8,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,43,55,OchCBur049,OchCBur070,4,9,5,9,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,44,56,OchCBur086,OchCBur073,4,10,5,10,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,45,57,OchCBur052,OchCBur051,4,11,5,11,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,46,58,OchCBur065,OchCBur076,4,12,5,12,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,47,59,OchCBur056,OchCBur089,5,1,6,1,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,48,60,OchCBur058,OchCBur021,5,2,6,2,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,49,61,OchCBur083,OchCBur082,5,3,6,3,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,50,62,OchCBur061,OchCBur060,5,4,6,4,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,51,63,OchCBur015,OchCBur063,5,5,6,5,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,52,64,OchCBur064,OchCBur088,5,6,6,6,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,53,65,OchCBur077,OchCBur018,5,7,6,7,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,54,66,OchCBur080,OchCBur055,5,8,6,8,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,55,67,OchCBur070,OchCBur045,5,9,6,9,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,56,68,OchCBur073,OchCBur023,5,10,6,10,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,57,69,OchCBur051,OchCBur072,5,11,6,11,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,58,70,OchCBur076,OchCBur087,5,12,6,12,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,59,71,OchCBur089,OchCBur017,6,1,7,1,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,60,72,OchCBur021,OchCBur030,6,2,7,2,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,61,73,OchCBur082,OchCBur057,6,3,7,3,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,62,74,OchCBur060,OchCBur035,6,4,7,4,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,63,75,OchCBur063,OchCBur084,6,5,7,5,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,1,2,OchACan001,OchACan002,1,1,1,2,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,2,3,OchACan002,OchACan003,1,2,1,3,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,3,4,OchACan003,OchACan004,1,3,1,4,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,4,5,OchACan004,OchACan005,1,4,1,5,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,5,6,OchACan005,OchACan006,1,5,1,6,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,6,7,OchACan006,OchACan007,1,6,1,7,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,7,8,OchACan007,OchACan008,1,7,1,8,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,8,9,OchACan008,OchACan009,1,8,1,9,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,9,10,OchACan009,OchACan010,1,9,1,10,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,10,11,OchACan010,OchACan011,1,10,1,11,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,11,12,OchACan011,OchACan012,1,11,1,12,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,13,14,OchACan013,OchACan014,2,1,2,2,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,14,15,OchACan014,OchACan016,2,2,2,3,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,15,16,OchACan016,OchACan017,2,3,2,4,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,16,17,OchACan017,OchACan018,2,4,2,5,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,17,18,OchACan018,OchACan019,2,5,2,6,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,18,19,OchACan019,OchACan020,2,6,2,7,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,19,20,OchACan020,OchACan021,2,7,2,8,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,20,21,OchACan021,OchACan022,2,8,2,9,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,21,22,OchACan022,OchACan023,2,9,2,10,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,23,24,OchCBur013,OchCBur038,3,1,3,2,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,24,25,OchCBur038,OchCBur016,3,2,3,3,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,25,26,OchCBur016,OchCBur029,3,3,3,4,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,26,27,OchCBur029,OchCBur079,3,4,3,5,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,27,28,OchCBur079,OchCBur069,3,5,3,6,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,28,29,OchCBur069,OchCBur047,3,6,3,7,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,29,30,OchCBur047,OchCBur025,3,7,3,8,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,30,31,OchCBur025,OchCBur062,3,8,3,9,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,31,32,OchCBur062,OchCBur028,3,9,3,10,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,32,33,OchCBur028,OchCBur041,3,10,3,11,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,33,34,OchCBur041,OchCBur032,3,11,3,12,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,35,36,OchCBur022,OchCBur059,4,1,4,2,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,36,37,OchCBur059,OchCBur037,4,2,4,3,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,37,38,OchCBur037,OchCBur074,4,3,4,4,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,38,39,OchCBur074,OchCBur040,4,4,4,5,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,39,40,OchCBur040,OchCBur053,4,5,4,6,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,40,41,OchCBur053,OchCBur034,4,6,4,7,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,41,42,OchCBur034,OchCBur071,4,7,4,8,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,42,43,OchCBur071,OchCBur049,4,8,4,9,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,43,44,OchCBur049,OchCBur086,4,9,4,10,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,44,45,OchCBur086,OchCBur052,4,10,4,11,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,45,46,OchCBur052,OchCBur065,4,11,4,12,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,47,48,OchCBur056,OchCBur058,5,1,5,2,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,48,49,OchCBur058,OchCBur083,5,2,5,3,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,49,50,OchCBur083,OchCBur061,5,3,5,4,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,50,51,OchCBur061,OchCBur015,5,4,5,5,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,51,52,OchCBur015,OchCBur064,5,5,5,6,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,52,53,OchCBur064,OchCBur077,5,6,5,7,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,53,54,OchCBur077,OchCBur080,5,7,5,8,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,54,55,OchCBur080,OchCBur070,5,8,5,9,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,55,56,OchCBur070,OchCBur073,5,9,5,10,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,56,57,OchCBur073,OchCBur051,5,10,5,11,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,57,58,OchCBur051,OchCBur076,5,11,5,12,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,59,60,OchCBur089,OchCBur021,6,1,6,2,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,60,61,OchCBur021,OchCBur082,6,2,6,3,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,61,62,OchCBur082,OchCBur060,6,3,6,4,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,62,63,OchCBur060,OchCBur063,6,4,6,5,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,63,64,OchCBur063,OchCBur088,6,5,6,6,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,64,65,OchCBur088,OchCBur018,6,6,6,7,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,65,66,OchCBur018,OchCBur055,6,7,6,8,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,66,67,OchCBur055,OchCBur045,6,8,6,9,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,67,68,OchCBur045,OchCBur023,6,9,6,10,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,68,69,OchCBur023,OchCBur072,6,10,6,11,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,69,70,OchCBur072,OchCBur087,6,11,6,12,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,71,72,OchCBur017,OchCBur030,7,1,7,2,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,72,73,OchCBur030,OchCBur057,7,2,7,3,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,73,74,OchCBur057,OchCBur035,7,3,7,4,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,74,75,OchCBur035,OchCBur084,7,4,7,5,NA
+Och-C_DilutionPlate,Och-C_DilutionPlate,1,13,CCAT088,CTUM025,1,1,2,1,0.07392
+Och-C_DilutionPlate,Och-C_DilutionPlate,2,14,CTUM020,CTUM043,1,2,2,2,0.052709
+Och-C_DilutionPlate,Och-C_DilutionPlate,3,15,CTUM015,CCAT012,1,3,2,3,0.0482935
+Och-C_DilutionPlate,Och-C_DilutionPlate,4,16,CTUM022,CTUM028,1,4,2,4,0.1023245
+Och-C_DilutionPlate,Och-C_DilutionPlate,5,17,CCAT022,CCAT028,1,5,2,5,0.0146205
+Och-C_DilutionPlate,Och-C_DilutionPlate,6,18,CCAT005,CCAT095,1,6,2,6,0.088547
+Och-C_DilutionPlate,Och-C_DilutionPlate,7,19,CCAT036,CCAT069,1,7,2,7,0.214549
+Och-C_DilutionPlate,Och-C_DilutionPlate,8,20,CCAT004,CCAT021,1,8,2,8,0.109508
+Och-C_DilutionPlate,Och-C_DilutionPlate,9,21,CCAT079,CCAT018,1,9,2,9,0.030546
+Och-C_DilutionPlate,Och-C_DilutionPlate,10,22,CTUM039,CTUM048,1,10,2,10,7.435e-4
+Och-C_DilutionPlate,Och-C_DilutionPlate,11,23,CCAT029,CCAT017,1,11,2,11,0.281185
+Och-C_DilutionPlate,Och-C_DilutionPlate,12,24,CCAT035,CCAT077,1,12,2,12,0.16776249999999998
+Och-C_DilutionPlate,Och-C_DilutionPlate,13,25,CTUM025,CCAT086,2,1,3,1,0.097713
+Och-C_DilutionPlate,Och-C_DilutionPlate,14,26,CTUM043,CTUM021,2,2,3,2,0.050076
+Och-C_DilutionPlate,Och-C_DilutionPlate,15,27,CCAT012,CTUM047,2,3,3,3,0.050557
+Och-C_DilutionPlate,Och-C_DilutionPlate,16,28,CTUM028,CTUM008,2,4,3,4,0.117103
+Och-C_DilutionPlate,Och-C_DilutionPlate,17,29,CCAT028,CTUM036,2,5,3,5,0.0047405
+Och-C_DilutionPlate,Och-C_DilutionPlate,18,30,CCAT095,CTUM007,2,6,3,6,7.435e-4
+Och-C_DilutionPlate,Och-C_DilutionPlate,19,31,CCAT069,CTUM005,2,7,3,7,7.469999999999999e-4
+Och-C_DilutionPlate,Och-C_DilutionPlate,20,32,CCAT021,CCAT051,2,8,3,8,0.174282
+Och-C_DilutionPlate,Och-C_DilutionPlate,21,33,CCAT018,CCAT082,2,9,3,9,0.111325
+Och-C_DilutionPlate,Och-C_DilutionPlate,22,34,CTUM048,CCAT023,2,10,3,10,7.340000000000001e-4
+Och-C_DilutionPlate,Och-C_DilutionPlate,23,35,CCAT017,CCAT066,2,11,3,11,0.233258
+Och-C_DilutionPlate,Och-C_DilutionPlate,24,36,CCAT077,CCAT075,2,12,3,12,0.27438199999999996
+Och-C_DilutionPlate,Och-C_DilutionPlate,25,37,CCAT086,CTUM018,3,1,4,1,0.10732
+Och-C_DilutionPlate,Och-C_DilutionPlate,26,38,CTUM021,CCAT081,3,2,4,2,0.075818
+Och-C_DilutionPlate,Och-C_DilutionPlate,27,39,CTUM047,CTUM032,3,3,4,3,0.03724749999999999
+Och-C_DilutionPlate,Och-C_DilutionPlate,28,40,CTUM008,CCAT002,3,4,4,4,0.0474835
+Och-C_DilutionPlate,Och-C_DilutionPlate,29,41,CTUM036,CTUM041,3,5,4,5,0.108822
+Och-C_DilutionPlate,Och-C_DilutionPlate,30,42,CTUM007,CCAT009,3,6,4,6,7.474999999999999e-4
+Och-C_DilutionPlate,Och-C_DilutionPlate,31,43,CTUM005,CCAT047,3,7,4,7,0.019822
+Och-C_DilutionPlate,Och-C_DilutionPlate,32,44,CCAT051,CCAT063,3,8,4,8,0.204564
+Och-C_DilutionPlate,Och-C_DilutionPlate,33,45,CCAT082,CTUM017,3,9,4,9,0.12435
+Och-C_DilutionPlate,Och-C_DilutionPlate,34,46,CCAT023,CCAT020,3,10,4,10,0.161211
+Och-C_DilutionPlate,Och-C_DilutionPlate,35,47,CCAT066,CCAT010,3,11,4,11,0.12634
+Och-C_DilutionPlate,Och-C_DilutionPlate,36,48,CCAT075,CCAT025,3,12,4,12,0.271771
+Och-C_DilutionPlate,Och-C_DilutionPlate,37,49,CTUM018,CTUM027,4,1,5,1,0.1100525
+Och-C_DilutionPlate,Och-C_DilutionPlate,38,50,CCAT081,CTUM003,4,2,5,2,0.120843
+Och-C_DilutionPlate,Och-C_DilutionPlate,39,51,CTUM032,CCAT074,4,3,5,3,0.0993415
+Och-C_DilutionPlate,Och-C_DilutionPlate,40,52,CCAT002,CTUM044,4,4,5,4,7.235e-4
+Och-C_DilutionPlate,Och-C_DilutionPlate,41,53,CTUM041,CCAT091,4,5,5,5,0.106619
+Och-C_DilutionPlate,Och-C_DilutionPlate,42,54,CCAT009,CCAT085,4,6,5,6,0.0777
+Och-C_DilutionPlate,Och-C_DilutionPlate,43,55,CCAT047,CTUM006,4,7,5,7,0.016309
+Och-C_DilutionPlate,Och-C_DilutionPlate,44,56,CCAT063,CCAT092,4,8,5,8,0.218633
+Och-C_DilutionPlate,Och-C_DilutionPlate,45,57,CTUM017,CCAT024,4,9,5,9,0.048268
+Och-C_DilutionPlate,Och-C_DilutionPlate,46,58,CCAT020,CTUM001,4,10,5,10,0.05851899999999999
+Och-C_DilutionPlate,Och-C_DilutionPlate,47,59,CCAT010,CCAT011,4,11,5,11,0.145394
+Och-C_DilutionPlate,Och-C_DilutionPlate,48,60,CCAT025,CCAT031,4,12,5,12,0.105443
+Och-C_DilutionPlate,Och-C_DilutionPlate,49,61,CTUM027,CTUM033,5,1,6,1,0.07593599999999999
+Och-C_DilutionPlate,Och-C_DilutionPlate,50,62,CTUM003,CCAT084,5,2,6,2,0.030445
+Och-C_DilutionPlate,Och-C_DilutionPlate,51,63,CCAT074,CCAT090,5,3,6,3,0.098753
+Och-C_DilutionPlate,Och-C_DilutionPlate,52,64,CTUM044,CTUM013,5,4,6,4,0.042727
+Och-C_DilutionPlate,Och-C_DilutionPlate,53,65,CCAT091,CTUM042,5,5,6,5,0.046443
+Och-C_DilutionPlate,Och-C_DilutionPlate,54,66,CCAT085,CCAT094,5,6,6,6,0.064284
+Och-C_DilutionPlate,Och-C_DilutionPlate,55,67,CTUM006,CTUM023,5,7,6,7,0.108599
+Och-C_DilutionPlate,Och-C_DilutionPlate,56,68,CCAT092,CTUM037,5,8,6,8,0.0124345
+Och-C_DilutionPlate,Och-C_DilutionPlate,57,69,CCAT024,CCAT016,5,9,6,9,7.485e-4
+Och-C_DilutionPlate,Och-C_DilutionPlate,58,70,CTUM001,CCAT006,5,10,6,10,0.077997
+Och-C_DilutionPlate,Och-C_DilutionPlate,59,71,CCAT011,CCAT037,5,11,6,11,0.304556
+Och-C_DilutionPlate,Och-C_DilutionPlate,60,72,CCAT031,CCAT065,5,12,6,12,0.107493
+Och-C_DilutionPlate,Och-C_DilutionPlate,61,73,CTUM033,CCAT013,6,1,7,1,7.375e-4
+Och-C_DilutionPlate,Och-C_DilutionPlate,62,74,CCAT084,CTUM035,6,2,7,2,7.3e-4
+Och-C_DilutionPlate,Och-C_DilutionPlate,63,75,CCAT090,CTUM029,6,3,7,3,0.033525
+Och-C_DilutionPlate,Och-C_DilutionPlate,64,76,CTUM013,CCAT014,6,4,7,4,0.051281
+Och-C_DilutionPlate,Och-C_DilutionPlate,65,77,CTUM042,CCAT059,6,5,7,5,0.0150935
+Och-C_DilutionPlate,Och-C_DilutionPlate,66,78,CCAT094,CCAT072,6,6,7,6,0.25312
+Och-C_DilutionPlate,Och-C_DilutionPlate,67,79,CTUM023,CCAT076,6,7,7,7,0.0951155
+Och-C_DilutionPlate,Och-C_DilutionPlate,68,80,CTUM037,CTUM040,6,8,7,8,0.14615150000000002
+Och-C_DilutionPlate,Och-C_DilutionPlate,69,81,CCAT016,CCAT019,6,9,7,9,7.48e-4
+Och-C_DilutionPlate,Och-C_DilutionPlate,70,82,CCAT006,CCAT007,6,10,7,10,0.15972
+Och-C_DilutionPlate,Och-C_DilutionPlate,71,83,CCAT037,CTUM049,6,11,7,11,7.465e-4
+Och-C_DilutionPlate,Och-C_DilutionPlate,72,84,CCAT065,CTUM004,6,12,7,12,0.0273765
+Och-C_DilutionPlate,Och-C_DilutionPlate,73,85,CCAT013,CTUM009,7,1,8,1,7.405000000000001e-4
+Och-C_DilutionPlate,Och-C_DilutionPlate,74,86,CTUM035,CTUM045,7,2,8,2,0.044825
+Och-C_DilutionPlate,Och-C_DilutionPlate,75,87,CTUM029,CCAT071,7,3,8,3,0.105694
+Och-C_DilutionPlate,Och-C_DilutionPlate,76,88,CCAT014,CCAT015,7,4,8,4,0.031782
+Och-C_DilutionPlate,Och-C_DilutionPlate,77,89,CCAT059,CCAT083,7,5,8,5,0.206483
+Och-C_DilutionPlate,Och-C_DilutionPlate,78,90,CCAT072,CCAT096,7,6,8,6,0.076635
+Och-C_DilutionPlate,Och-C_DilutionPlate,79,91,CCAT076,CTUM014,7,7,8,7,0.100819
+Och-C_DilutionPlate,Och-C_DilutionPlate,80,92,CTUM040,CCAT008,7,8,8,8,7.29e-4
+Och-C_DilutionPlate,Och-C_DilutionPlate,81,93,CCAT019,CCAT003,7,9,8,9,0.2923495
+Och-C_DilutionPlate,Och-C_DilutionPlate,82,94,CCAT007,CCAT068,7,10,8,10,0.0072625
+Och-C_DilutionPlate,Och-C_DilutionPlate,83,95,CTUM049,CCAT038,7,11,8,11,7.474999999999999e-4
+Och-C_DilutionPlate,Och-C_DilutionPlate,84,96,CTUM004,CCAT001,7,12,8,12,0.038641
+Och-C_DilutionPlate,Och-C_DilutionPlate,1,2,CCAT088,CTUM020,1,1,1,2,0.0742255
+Och-C_DilutionPlate,Och-C_DilutionPlate,2,3,CTUM020,CTUM015,1,2,1,3,0.008681
+Och-C_DilutionPlate,Och-C_DilutionPlate,3,4,CTUM015,CTUM022,1,3,1,4,0.115082
+Och-C_DilutionPlate,Och-C_DilutionPlate,4,5,CTUM022,CCAT022,1,4,1,5,0.07934050000000001
+Och-C_DilutionPlate,Och-C_DilutionPlate,5,6,CCAT022,CCAT005,1,5,1,6,0.086924
+Och-C_DilutionPlate,Och-C_DilutionPlate,6,7,CCAT005,CCAT036,1,6,1,7,0.1056455
+Och-C_DilutionPlate,Och-C_DilutionPlate,7,8,CCAT036,CCAT004,1,7,1,8,0.098989
+Och-C_DilutionPlate,Och-C_DilutionPlate,8,9,CCAT004,CCAT079,1,8,1,9,0.122542
+Och-C_DilutionPlate,Och-C_DilutionPlate,9,10,CCAT079,CTUM039,1,9,1,10,0.123376
+Och-C_DilutionPlate,Och-C_DilutionPlate,10,11,CTUM039,CCAT029,1,10,1,11,0.080288
+Och-C_DilutionPlate,Och-C_DilutionPlate,11,12,CCAT029,CCAT035,1,11,1,12,0.148635
+Och-C_DilutionPlate,Och-C_DilutionPlate,13,14,CTUM025,CTUM043,2,1,2,2,0.04870749999999999
+Och-C_DilutionPlate,Och-C_DilutionPlate,14,15,CTUM043,CCAT012,2,2,2,3,0.098386
+Och-C_DilutionPlate,Och-C_DilutionPlate,15,16,CCAT012,CTUM028,2,3,2,4,0.106977
+Och-C_DilutionPlate,Och-C_DilutionPlate,16,17,CTUM028,CCAT028,2,4,2,5,7.435e-4
+Och-C_DilutionPlate,Och-C_DilutionPlate,17,18,CCAT028,CCAT095,2,5,2,6,0.268194
+Och-C_DilutionPlate,Och-C_DilutionPlate,18,19,CCAT095,CCAT069,2,6,2,7,0.202795
+Och-C_DilutionPlate,Och-C_DilutionPlate,19,20,CCAT069,CCAT021,2,7,2,8,0.187029
+Och-C_DilutionPlate,Och-C_DilutionPlate,20,21,CCAT021,CCAT018,2,8,2,9,0.013441
+Och-C_DilutionPlate,Och-C_DilutionPlate,21,22,CCAT018,CTUM048,2,9,2,10,0.057969
+Och-C_DilutionPlate,Och-C_DilutionPlate,22,23,CTUM048,CCAT017,2,10,2,11,0.0126715
+Och-C_DilutionPlate,Och-C_DilutionPlate,23,24,CCAT017,CCAT077,2,11,2,12,0.247137
+Och-C_DilutionPlate,Och-C_DilutionPlate,25,26,CCAT086,CTUM021,3,1,3,2,0.094965
+Och-C_DilutionPlate,Och-C_DilutionPlate,26,27,CTUM021,CTUM047,3,2,3,3,7.43e-4
+Och-C_DilutionPlate,Och-C_DilutionPlate,27,28,CTUM047,CTUM008,3,3,3,4,0.041778
+Och-C_DilutionPlate,Och-C_DilutionPlate,28,29,CTUM008,CTUM036,3,4,3,5,0.0436305
+Och-C_DilutionPlate,Och-C_DilutionPlate,29,30,CTUM036,CTUM007,3,5,3,6,0.080886
+Och-C_DilutionPlate,Och-C_DilutionPlate,30,31,CTUM007,CTUM005,3,6,3,7,0.119011
+Och-C_DilutionPlate,Och-C_DilutionPlate,31,32,CTUM005,CCAT051,3,7,3,8,7.440000000000001e-4
+Och-C_DilutionPlate,Och-C_DilutionPlate,32,33,CCAT051,CCAT082,3,8,3,9,0.078402
+Och-C_DilutionPlate,Och-C_DilutionPlate,33,34,CCAT082,CCAT023,3,9,3,10,0.078186
+Och-C_DilutionPlate,Och-C_DilutionPlate,34,35,CCAT023,CCAT066,3,10,3,11,0.200464
+Och-C_DilutionPlate,Och-C_DilutionPlate,35,36,CCAT066,CCAT075,3,11,3,12,0.219861
+Och-C_DilutionPlate,Och-C_DilutionPlate,37,38,CTUM018,CCAT081,4,1,4,2,0.111634
+Och-C_DilutionPlate,Och-C_DilutionPlate,38,39,CCAT081,CTUM032,4,2,4,3,0.108252
+Och-C_DilutionPlate,Och-C_DilutionPlate,39,40,CTUM032,CCAT002,4,3,4,4,0.070273
+Och-C_DilutionPlate,Och-C_DilutionPlate,40,41,CCAT002,CTUM041,4,4,4,5,0.0091205
+Och-C_DilutionPlate,Och-C_DilutionPlate,41,42,CTUM041,CCAT009,4,5,4,6,7.455000000000001e-4
+Och-C_DilutionPlate,Och-C_DilutionPlate,42,43,CCAT009,CCAT047,4,6,4,7,0.145624
+Och-C_DilutionPlate,Och-C_DilutionPlate,43,44,CCAT047,CCAT063,4,7,4,8,0.166795
+Och-C_DilutionPlate,Och-C_DilutionPlate,44,45,CCAT063,CTUM017,4,8,4,9,0.035802
+Och-C_DilutionPlate,Och-C_DilutionPlate,45,46,CTUM017,CCAT020,4,9,4,10,0.079558
+Och-C_DilutionPlate,Och-C_DilutionPlate,46,47,CCAT020,CCAT010,4,10,4,11,0.1427495
+Och-C_DilutionPlate,Och-C_DilutionPlate,47,48,CCAT010,CCAT025,4,11,4,12,0.108646
+Och-C_DilutionPlate,Och-C_DilutionPlate,49,50,CTUM027,CTUM003,5,1,5,2,0.11217
+Och-C_DilutionPlate,Och-C_DilutionPlate,50,51,CTUM003,CCAT074,5,2,5,3,0.121784
+Och-C_DilutionPlate,Och-C_DilutionPlate,51,52,CCAT074,CTUM044,5,3,5,4,0.005097
+Och-C_DilutionPlate,Och-C_DilutionPlate,52,53,CTUM044,CCAT091,5,4,5,5,0.0456975
+Och-C_DilutionPlate,Och-C_DilutionPlate,53,54,CCAT091,CCAT085,5,5,5,6,0.08978
+Och-C_DilutionPlate,Och-C_DilutionPlate,54,55,CCAT085,CTUM006,5,6,5,7,0.066068
+Och-C_DilutionPlate,Och-C_DilutionPlate,55,56,CTUM006,CCAT092,5,7,5,8,7.485e-4
+Och-C_DilutionPlate,Och-C_DilutionPlate,56,57,CCAT092,CCAT024,5,8,5,9,0.218544
+Och-C_DilutionPlate,Och-C_DilutionPlate,57,58,CCAT024,CTUM001,5,9,5,10,0.032045
+Och-C_DilutionPlate,Och-C_DilutionPlate,58,59,CTUM001,CCAT011,5,10,5,11,0.0137775
+Och-C_DilutionPlate,Och-C_DilutionPlate,59,60,CCAT011,CCAT031,5,11,5,12,0.1037175
+Och-C_DilutionPlate,Och-C_DilutionPlate,61,62,CTUM033,CCAT084,6,1,6,2,7.355e-4
+Och-C_DilutionPlate,Och-C_DilutionPlate,62,63,CCAT084,CCAT090,6,2,6,3,0.197983
+Och-C_DilutionPlate,Och-C_DilutionPlate,63,64,CCAT090,CTUM013,6,3,6,4,0.032009
+Och-C_DilutionPlate,Och-C_DilutionPlate,64,65,CTUM013,CTUM042,6,4,6,5,0.0536035
+Och-C_DilutionPlate,Och-C_DilutionPlate,65,66,CTUM042,CCAT094,6,5,6,6,0.01689
+Och-C_DilutionPlate,Och-C_DilutionPlate,66,67,CCAT094,CTUM023,6,6,6,7,7.44e-4
+Och-C_DilutionPlate,Och-C_DilutionPlate,67,68,CTUM023,CTUM037,6,7,6,8,0.108675
+Och-C_DilutionPlate,Och-C_DilutionPlate,68,69,CTUM037,CCAT016,6,8,6,9,0.0683525
+Och-C_DilutionPlate,Och-C_DilutionPlate,69,70,CCAT016,CCAT006,6,9,6,10,0.053717
+Och-C_DilutionPlate,Och-C_DilutionPlate,70,71,CCAT006,CCAT037,6,10,6,11,0.124902
+Och-C_DilutionPlate,Och-C_DilutionPlate,71,72,CCAT037,CCAT065,6,11,6,12,0.353601
+Och-C_DilutionPlate,Och-C_DilutionPlate,73,74,CCAT013,CTUM035,7,1,7,2,7.295e-4
+Och-C_DilutionPlate,Och-C_DilutionPlate,74,75,CTUM035,CTUM029,7,2,7,3,0.038027
+Och-C_DilutionPlate,Och-C_DilutionPlate,75,76,CTUM029,CCAT014,7,3,7,4,0.0410745
+Och-C_DilutionPlate,Och-C_DilutionPlate,76,77,CCAT014,CCAT059,7,4,7,5,0.153476
+Och-C_DilutionPlate,Och-C_DilutionPlate,77,78,CCAT059,CCAT072,7,5,7,6,0.246374
+Och-C_DilutionPlate,Och-C_DilutionPlate,78,79,CCAT072,CCAT076,7,6,7,7,0.0017095
+Och-C_DilutionPlate,Och-C_DilutionPlate,79,80,CCAT076,CTUM040,7,7,7,8,0.0478495
+Och-C_DilutionPlate,Och-C_DilutionPlate,80,81,CTUM040,CCAT019,7,8,7,9,0.005121
+Och-C_DilutionPlate,Och-C_DilutionPlate,81,82,CCAT019,CCAT007,7,9,7,10,0.206203
+Och-C_DilutionPlate,Och-C_DilutionPlate,82,83,CCAT007,CTUM049,7,10,7,11,7.440000000000001e-4
+Och-C_DilutionPlate,Och-C_DilutionPlate,83,84,CTUM049,CTUM004,7,11,7,12,0.10281
+Och-C_DilutionPlate,Och-C_DilutionPlate,85,86,CTUM009,CTUM045,8,1,8,2,0.06335650000000001
+Och-C_DilutionPlate,Och-C_DilutionPlate,86,87,CTUM045,CCAT071,8,2,8,3,0.11672
+Och-C_DilutionPlate,Och-C_DilutionPlate,87,88,CCAT071,CCAT015,8,3,8,4,0.122165
+Och-C_DilutionPlate,Och-C_DilutionPlate,88,89,CCAT015,CCAT083,8,4,8,5,0.012003
+Och-C_DilutionPlate,Och-C_DilutionPlate,89,90,CCAT083,CCAT096,8,5,8,6,0.111763
+Och-C_DilutionPlate,Och-C_DilutionPlate,90,91,CCAT096,CTUM014,8,6,8,7,0.0468575
+Och-C_DilutionPlate,Och-C_DilutionPlate,91,92,CTUM014,CCAT008,8,7,8,8,7.435e-4
+Och-C_DilutionPlate,Och-C_DilutionPlate,92,93,CCAT008,CCAT003,8,8,8,9,0.225242
+Och-C_DilutionPlate,Och-C_DilutionPlate,93,94,CCAT003,CCAT068,8,9,8,10,7.475e-4
+Och-C_DilutionPlate,Och-C_DilutionPlate,94,95,CCAT068,CCAT038,8,10,8,11,0.011877
+Och-C_DilutionPlate,Och-C_DilutionPlate,95,96,CCAT038,CCAT001,8,11,8,12,0.252107
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,1,9,ACAT012,ACAT033,1,1,2,1,0.0454055
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,2,10,ATUM035,ACAT036,1,2,2,2,0.040471
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,3,11,ACAT041,ATUM003,1,3,2,3,0.02241899999999999
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,4,12,ACAT011,ACAT021,1,4,2,4,0.059136
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,5,13,ACAT031,ACAT026,1,5,2,5,0.085219
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,6,14,ATUM017,ACAT014,1,6,2,6,5.225e-4
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,7,15,CTUM038,CCAT070,1,7,2,7,0.075285
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,8,16,CCAT087,CTUM019,1,8,2,8,0.0930835
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,9,17,ACAT033,ATUM036,2,1,3,1,0.03708099999999999
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,10,18,ACAT036,ACAT013,2,2,3,2,0.032535
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,11,19,ATUM003,ACAT025,2,3,3,3,0.0169705
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,12,20,ACAT021,ATUM031,2,4,3,4,0.0048325
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,13,21,ACAT026,ATUM013,2,5,3,5,3.945e-4
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,14,22,ACAT014,ACAT037,2,6,3,6,0.06895
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,15,23,CCAT070,CCAT080,2,7,3,7,0.146611
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,16,24,CTUM019,CTUM031,2,8,3,8,0.11103
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,17,25,ATUM036,ATUM006,3,1,4,1,0.065246
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,18,26,ACAT013,ATUM014,3,2,4,2,7.455000000000001e-4
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,19,27,ACAT025,ATUM012,3,3,4,3,0.0012065
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,20,28,ATUM031,ACAT027,3,4,4,4,2.49e-4
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,21,29,ATUM013,ACAT040,3,5,4,5,0.0016375
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,22,30,ACAT037,ATUM016,3,6,4,6,0
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,23,31,CCAT080,CTUM026,3,7,4,7,0.103195
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,25,32,ATUM006,ATUM027,4,1,5,1,7.48e-4
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,26,33,ATUM014,ATUM019,4,2,5,2,0.01035
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,27,34,ATUM012,ACAT030,4,3,5,3,2.49e-4
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,28,35,ACAT027,ACAT034,4,4,5,4,0.066824
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,29,36,ACAT040,ATUM005,4,5,5,5,0
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,30,37,ATUM016,CTUM051,4,6,5,6,0
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,31,38,CTUM026,CTUM002,4,7,5,7,0.1131905
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,32,39,ATUM027,ACAT018,5,1,6,1,0.106987
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,33,40,ATUM019,ATUM024,5,2,6,2,0.031464
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,34,41,ACAT030,ATUM007,5,3,6,3,2.485e-4
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,35,42,ACAT034,ATUM009,5,4,6,4,2.495e-4
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,36,43,ATUM005,ACAT023,5,5,6,5,0
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,37,44,CTUM051,CTUM016,5,6,6,6,0.0618865
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,38,45,CTUM002,CTUM010,5,7,6,7,0.1097245
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,39,46,ACAT018,ATUM021,6,1,7,1,0.042188
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,40,47,ATUM024,ACAT032,6,2,7,2,0.0589535
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,41,48,ATUM007,ACAT019,6,3,7,3,2.495e-4
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,42,49,ATUM009,ACAT017,6,4,7,4,2.49e-4
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,43,50,ACAT023,ATUM020,6,5,7,5,0.038973
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,44,51,CTUM016,CTUM011,6,6,7,6,0.113419
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,45,52,CTUM010,CTUM034,6,7,7,7,0.1161205
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,46,53,ATUM021,ATUM011,7,1,8,1,2.495e-4
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,47,54,ACAT032,ATUM034,7,2,8,2,0.0235685
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,48,55,ACAT019,ATUM022,7,3,8,3,0.057611
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,49,56,ACAT017,ACAT006,7,4,8,4,0.053314
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,50,57,ATUM020,ACAT016,7,5,8,5,0.0498525
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,51,58,CTUM011,CTUM012,7,6,8,6,0.110133
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,52,59,CTUM034,CTUM030,7,7,8,7,0.0614185
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,1,2,ACAT012,ATUM035,1,1,1,2,0.02456299999999999
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,2,3,ATUM035,ACAT041,1,2,1,3,0.024008
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,3,4,ACAT041,ACAT011,1,3,1,4,0.054839
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,4,5,ACAT011,ACAT031,1,4,1,5,0.054503
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,5,6,ACAT031,ATUM017,1,5,1,6,0.001039
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,6,7,ATUM017,CTUM038,1,6,1,7,0.0124985
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,7,8,CTUM038,CCAT087,1,7,1,8,0.064884
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,9,10,ACAT033,ACAT036,2,1,2,2,0.045036
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,10,11,ACAT036,ATUM003,2,2,2,3,0.0323585
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,11,12,ATUM003,ACAT021,2,3,2,4,0.012865
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,12,13,ACAT021,ACAT026,2,4,2,5,0.040804
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,13,14,ACAT026,ACAT014,2,5,2,6,0.078254
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,14,15,ACAT014,CCAT070,2,6,2,7,0.00486
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,15,16,CCAT070,CTUM019,2,7,2,8,0.073528
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,17,18,ATUM036,ACAT013,3,1,3,2,0.026421
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,18,19,ACAT013,ACAT025,3,2,3,3,0.068046
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,19,20,ACAT025,ATUM031,3,3,3,4,2.49e-4
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,20,21,ATUM031,ATUM013,3,4,3,5,0.047627
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,21,22,ATUM013,ACAT037,3,5,3,6,2.49e-4
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,22,23,ACAT037,CCAT080,3,6,3,7,7.459999999999999e-4
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,23,24,CCAT080,CTUM031,3,7,3,8,0.0978215
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,25,26,ATUM006,ATUM014,4,1,4,2,0.044088
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,26,27,ATUM014,ATUM012,4,2,4,3,0.025033
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,27,28,ATUM012,ACAT027,4,3,4,4,0.001074
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,28,29,ACAT027,ACAT040,4,4,4,5,0.050782
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,29,30,ACAT040,ATUM016,4,5,4,6,0
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,30,31,ATUM016,CTUM026,4,6,4,7,0
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,32,33,ATUM027,ATUM019,5,1,5,2,0.044865
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,33,34,ATUM019,ACAT030,5,2,5,3,0.012993
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,34,35,ACAT030,ACAT034,5,3,5,4,0.077287
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,35,36,ACAT034,ATUM005,5,4,5,5,0
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,36,37,ATUM005,CTUM051,5,5,5,6,0
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,37,38,CTUM051,CTUM002,5,6,5,7,0.0436155
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,39,40,ACAT018,ATUM024,6,1,6,2,0.0353485
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,40,41,ATUM024,ATUM007,6,2,6,3,0.0240815
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,41,42,ATUM007,ATUM009,6,3,6,4,0.042298
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,42,43,ATUM009,ACAT023,6,4,6,5,2.495e-4
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,43,44,ACAT023,CTUM016,6,5,6,6,7.475e-4
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,44,45,CTUM016,CTUM010,6,6,6,7,0.1096835
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,46,47,ATUM021,ACAT032,7,1,7,2,0.0464735
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,47,48,ACAT032,ACAT019,7,2,7,3,0.055538
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,48,49,ACAT019,ACAT017,7,3,7,4,0.052199
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,49,50,ACAT017,ATUM020,7,4,7,5,0.060736
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,50,51,ATUM020,CTUM011,7,5,7,6,0.020737
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,51,52,CTUM011,CTUM034,7,6,7,7,0.1199615
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,53,54,ATUM011,ATUM034,8,1,8,2,0.006709
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,54,55,ATUM034,ATUM022,8,2,8,3,0.015027
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,55,56,ATUM022,ACAT006,8,3,8,4,0.050978
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,56,57,ACAT006,ACAT016,8,4,8,5,0.096106
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,57,58,ACAT016,CTUM012,8,5,8,6,7.459999999999999e-4
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,58,59,CTUM012,CTUM030,8,6,8,7,0.0891895
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,1,13,ACAN001,ACAN013,1,1,2,1,0.1496405
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,2,14,ACAN002,ACAN014,1,2,2,2,0.155449
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,3,15,ACAN003,ACAN016,1,3,2,3,0.1465215
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,4,16,ACAN004,ACAN017,1,4,2,4,0.131038
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,5,17,ACAN005,ACAN018,1,5,2,5,0.1323985
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,6,18,ACAN006,ACAN019,1,6,2,6,0.1310495
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,7,19,ACAN007,ACAN020,1,7,2,7,0.1488005
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,8,20,ACAN008,ACAN021,1,8,2,8,0.146391
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,9,21,ACAN009,ACAN022,1,9,2,9,0
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,10,22,ACAN010,ACAN023,1,10,2,10,0
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,13,23,ACAN013,CBUR013,2,1,3,1,0
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,14,24,ACAN014,CBUR038,2,2,3,2,0
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,15,25,ACAN016,CBUR016,2,3,3,3,0
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,16,26,ACAN017,CBUR029,2,4,3,4,0
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,17,27,ACAN018,CBUR079,2,5,3,5,0
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,18,28,ACAN019,CBUR069,2,6,3,6,0
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,19,29,ACAN020,CBUR047,2,7,3,7,0
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,20,30,ACAN021,CBUR025,2,8,3,8,0
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,21,31,ACAN022,CBUR062,2,9,3,9,2.485e-4
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,22,32,ACAN023,CBUR028,2,10,3,10,0
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,23,35,CBUR013,CBUR022,3,1,4,1,0.18744449999999999
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,24,36,CBUR038,CBUR059,3,2,4,2,0.188015
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,25,37,CBUR016,CBUR037,3,3,4,3,0.194274
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,26,38,CBUR029,CBUR074,3,4,4,4,0.196252
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,27,39,CBUR079,CBUR040,3,5,4,5,0.188601
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,28,40,CBUR069,CBUR053,3,6,4,6,0.175595
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,29,41,CBUR047,CBUR034,3,7,4,7,0.17524949999999995
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,30,42,CBUR025,CBUR071,3,8,4,8,0.170225
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,31,43,CBUR062,CBUR049,3,9,4,9,0.17996500000000001
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,32,44,CBUR028,CBUR086,3,10,4,10,0.186961
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,33,45,CBUR041,CBUR052,3,11,4,11,0.179749
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,34,46,CBUR032,CBUR065,3,12,4,12,0.175446
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,35,47,CBUR022,CBUR056,4,1,5,1,0.184589
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,36,48,CBUR059,CBUR058,4,2,5,2,0.179079
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,37,49,CBUR037,CBUR083,4,3,5,3,0.1775
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,38,50,CBUR074,CBUR061,4,4,5,4,0.189669
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,39,51,CBUR040,CBUR015,4,5,5,5,0.19742
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,40,52,CBUR053,CBUR064,4,6,5,6,0.181656
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,41,53,CBUR034,CBUR077,4,7,5,7,0.177583
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,42,54,CBUR071,CBUR080,4,8,5,8,0.167319
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,43,55,CBUR049,CBUR070,4,9,5,9,0.191903
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,44,56,CBUR086,CBUR073,4,10,5,10,0.178831
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,45,57,CBUR052,CBUR051,4,11,5,11,0.19417
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,46,58,CBUR065,CBUR076,4,12,5,12,0.175526
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,47,59,CBUR056,CBUR089,5,1,6,1,0.1771055
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,48,60,CBUR058,CBUR021,5,2,6,2,0.182205
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,49,61,CBUR083,CBUR082,5,3,6,3,0.171171
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,50,62,CBUR061,CBUR060,5,4,6,4,0.194702
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,51,63,CBUR015,CBUR063,5,5,6,5,0.197943
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,52,64,CBUR064,CBUR088,5,6,6,6,0.188599
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,53,65,CBUR077,CBUR018,5,7,6,7,0.1755195
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,54,66,CBUR080,CBUR055,5,8,6,8,0.1893545
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,55,67,CBUR070,CBUR045,5,9,6,9,0.164906
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,56,68,CBUR073,CBUR023,5,10,6,10,0.183554
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,57,69,CBUR051,CBUR072,5,11,6,11,0.188213
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,58,70,CBUR076,CBUR087,5,12,6,12,0.182994
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,59,71,CBUR089,CBUR017,6,1,7,1,0.190113
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,60,72,CBUR021,CBUR030,6,2,7,2,0.18548
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,61,73,CBUR082,CBUR057,6,3,7,3,0.1866685
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,62,74,CBUR060,CBUR035,6,4,7,4,0.194299
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,63,75,CBUR063,CBUR084,6,5,7,5,0.1916815
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,1,2,ACAN001,ACAN002,1,1,1,2,0.1509375
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,2,3,ACAN002,ACAN003,1,2,1,3,0.1485775
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,3,4,ACAN003,ACAN004,1,3,1,4,0.1465175
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,4,5,ACAN004,ACAN005,1,4,1,5,0.144208
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,5,6,ACAN005,ACAN006,1,5,1,6,0.136818
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,6,7,ACAN006,ACAN007,1,6,1,7,0.1472205
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,7,8,ACAN007,ACAN008,1,7,1,8,0.1642555
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,8,9,ACAN008,ACAN009,1,8,1,9,0.140719
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,9,10,ACAN009,ACAN010,1,9,1,10,0.066698
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,10,11,ACAN010,ACAN011,1,10,1,11,0.066608
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,11,12,ACAN011,ACAN012,1,11,1,12,0.124187
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,13,14,ACAN013,ACAN014,2,1,2,2,0.1547305
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,14,15,ACAN014,ACAN016,2,2,2,3,0.153982
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,15,16,ACAN016,ACAN017,2,3,2,4,0.1396585
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,16,17,ACAN017,ACAN018,2,4,2,5,0.146686
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,17,18,ACAN018,ACAN019,2,5,2,6,0.146776
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,18,19,ACAN019,ACAN020,2,6,2,7,0.135565
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,19,20,ACAN020,ACAN021,2,7,2,8,0.14017649999999998
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,20,21,ACAN021,ACAN022,2,8,2,9,0
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,21,22,ACAN022,ACAN023,2,9,2,10,0.084804
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,23,24,CBUR013,CBUR038,3,1,3,2,0.197435
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,24,25,CBUR038,CBUR016,3,2,3,3,0.197509
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,25,26,CBUR016,CBUR029,3,3,3,4,0.199272
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,26,27,CBUR029,CBUR079,3,4,3,5,0.192187
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,27,28,CBUR079,CBUR069,3,5,3,6,0.183992
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,28,29,CBUR069,CBUR047,3,6,3,7,0.1813305
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,29,30,CBUR047,CBUR025,3,7,3,8,0.183724
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,30,31,CBUR025,CBUR062,3,8,3,9,0.183058
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,31,32,CBUR062,CBUR028,3,9,3,10,0.183206
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,32,33,CBUR028,CBUR041,3,10,3,11,0.183426
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,33,34,CBUR041,CBUR032,3,11,3,12,0.182343
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,35,36,CBUR022,CBUR059,4,1,4,2,0.186946
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,36,37,CBUR059,CBUR037,4,2,4,3,0.189178
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,37,38,CBUR037,CBUR074,4,3,4,4,0.1972685
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,38,39,CBUR074,CBUR040,4,4,4,5,0.196794
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,39,40,CBUR040,CBUR053,4,5,4,6,0.182669
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,40,41,CBUR053,CBUR034,4,6,4,7,0.1805135
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,41,42,CBUR034,CBUR071,4,7,4,8,0.173466
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,42,43,CBUR071,CBUR049,4,8,4,9,0.159297
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,43,44,CBUR049,CBUR086,4,9,4,10,0.188488
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,44,45,CBUR086,CBUR052,4,10,4,11,0.186446
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,45,46,CBUR052,CBUR065,4,11,4,12,0.176393
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,47,48,CBUR056,CBUR058,5,1,5,2,0.18204
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,48,49,CBUR058,CBUR083,5,2,5,3,0.17727299999999999
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,49,50,CBUR083,CBUR061,5,3,5,4,0.171376
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,50,51,CBUR061,CBUR015,5,4,5,5,0.190902
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,51,52,CBUR015,CBUR064,5,5,5,6,0.191742
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,52,53,CBUR064,CBUR077,5,6,5,7,0.17778449999999998
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,53,54,CBUR077,CBUR080,5,7,5,8,0.174711
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,54,55,CBUR080,CBUR070,5,8,5,9,0.194388
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,55,56,CBUR070,CBUR073,5,9,5,10,0.181629
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,56,57,CBUR073,CBUR051,5,10,5,11,0.184404
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,57,58,CBUR051,CBUR076,5,11,5,12,0.186546
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,59,60,CBUR089,CBUR021,6,1,6,2,0.180934
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,60,61,CBUR021,CBUR082,6,2,6,3,0.186362
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,61,62,CBUR082,CBUR060,6,3,6,4,0.192042
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,62,63,CBUR060,CBUR063,6,4,6,5,0.195246
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,63,64,CBUR063,CBUR088,6,5,6,6,0.196937
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,64,65,CBUR088,CBUR018,6,6,6,7,0.194883
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,65,66,CBUR018,CBUR055,6,7,6,8,0.199235
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,66,67,CBUR055,CBUR045,6,8,6,9,0.163361
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,67,68,CBUR045,CBUR023,6,9,6,10,0.171096
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,68,69,CBUR023,CBUR072,6,10,6,11,0.190093
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,69,70,CBUR072,CBUR087,6,11,6,12,0.186988
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,71,72,CBUR017,CBUR030,7,1,7,2,0.1993065
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,72,73,CBUR030,CBUR057,7,2,7,3,0.193023
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,73,74,CBUR057,CBUR035,7,3,7,4,0.192772
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,74,75,CBUR035,CBUR084,7,4,7,5,0.199425

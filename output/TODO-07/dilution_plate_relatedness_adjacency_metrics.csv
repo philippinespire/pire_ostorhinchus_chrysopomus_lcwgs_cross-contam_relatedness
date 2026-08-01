@@ -1,4 +1,4 @@
 plate_key,plateid,n_wells,n_unique_individuals,n_neighbor_pairs,n_neighbor_pairs_with_data,neighbor_relatedness_mean,neighbor_relatedness_median,neighbor_relatedness_max,prop_neighbor_relatedness_ge_0_125,prop_neighbor_relatedness_ge_0_25
-Och-C_DilutionPlate,Och-C_DilutionPlate,96,96,172,0,NA,NA,NA,NA,NA
-Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,59,59,102,0,NA,NA,NA,NA,NA
-Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,75,75,129,0,NA,NA,NA,NA,NA
+Och-C_DilutionPlate,Och-C_DilutionPlate,96,96,172,172,0.08842541279069767,0.0778485,0.353601,0.20930232558139536,0.05232558139534884
+Och-Mixed_Dilution Plate,Och-Mixed_Dilution Plate,59,59,102,102,0.04051169117647059,0.03802699999999999,0.146611,0.00980392156862745,0
+Och-TL2-DilutionPlate,Och-TL2-DilutionPlate,75,75,129,129,0.15626072093023255,0.17996500000000001,0.199425,0.8682170542635659,0

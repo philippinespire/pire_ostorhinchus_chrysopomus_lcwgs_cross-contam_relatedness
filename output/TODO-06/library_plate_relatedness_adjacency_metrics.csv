@@ -1,7 +1,7 @@
 plate_key,plateid,n_wells,n_unique_individuals,n_neighbor_pairs,n_neighbor_pairs_with_data,neighbor_relatedness_mean,neighbor_relatedness_median,neighbor_relatedness_max,prop_neighbor_relatedness_ge_0_125,prop_neighbor_relatedness_ge_0_25
-Och-ACan_LCWGS-libraries,Och-ACan_LCWGS-libraries,24,24,34,0,NA,NA,NA,NA,NA
-Och-A_RedoLibraries,Och-A_RedoLibraries,77,77,135,0,NA,NA,NA,NA,NA
-Och-CBur_LCWGS-libraries,Och-CBur_LCWGS-libraries,64,64,112,0,NA,NA,NA,NA,NA
-PIRE-A_LibrariesforCapture_Jan2023-2,PIRE-A_LibrariesforCapture_Jan2023-2,77,77,136,0,NA,NA,NA,NA,NA
-PIRE-C_Libraries-Apr2023-1,PIRE-C_Libraries-Apr2023-1,64,64,112,0,NA,NA,NA,NA,NA
-PIRE-C_LibrariesforCapture_Jan2023-2,PIRE-C_LibrariesforCapture_Jan2023-2,51,51,87,0,NA,NA,NA,NA,NA
+Och-ACan_LCWGS-libraries,Och-ACan_LCWGS-libraries,24,24,34,34,0.11309188235294118,0.14073475000000002,0.166622,0.6470588235294118,0
+Och-A_RedoLibraries,Och-A_RedoLibraries,77,77,135,135,0.0470846037037037,0.044851,0.151627,0.02962962962962963,0
+Och-CBur_LCWGS-libraries,Och-CBur_LCWGS-libraries,64,64,112,112,0.1528674732142857,0.185527,0.208277,0.7767857142857143,0
+PIRE-A_LibrariesforCapture_Jan2023-2,PIRE-A_LibrariesforCapture_Jan2023-2,77,77,136,136,0.04205916176470588,0.041949,0.147804,0.014705882352941176,0
+PIRE-C_Libraries-Apr2023-1,PIRE-C_Libraries-Apr2023-1,64,64,112,108,0.13639405092592594,0.13214425000000002,0.381784,0.5462962962962963,0.1388888888888889
+PIRE-C_LibrariesforCapture_Jan2023-2,PIRE-C_LibrariesforCapture_Jan2023-2,51,51,87,84,0.09399804761904762,0.10859225,0.152148,0.10714285714285714,0

@@ -22,6 +22,18 @@ relatedness_threshold_high <- 0.25
 
 cross_join <- function(x, y) merge(x, y, by = NULL)
 
+# Canonical individual key used by relatedness_master_metadata.csv and
+# ngsremix_relatedness_pairs.csv. Excel IDs include an extra leading "Och-".
+normalize_individual_key <- function(x) {
+  x %>%
+    as.character() %>%
+    str_trim() %>%
+    str_to_upper() %>%
+    str_replace_all("[^A-Z0-9]", "") %>%
+    str_remove("^OCH") %>%
+    na_if("")
+}
+
 #### LOAD INPUTS ####
 library_raw <- read_excel(
   "data/Och_SSLibrariesforCapture_metadata.xlsx"
@@ -66,8 +78,8 @@ if (length(missing_relatedness) > 0) {
 #### BUILD UNDIRECTED RELATEDNESS LOOKUP ####
 relatedness_pairs <- relatedness_raw %>%
   transmute(
-    key1 = as.character(individual_key1),
-    key2 = as.character(individual_key2),
+    key1 = normalize_individual_key(individual_key1),
+    key2 = normalize_individual_key(individual_key2),
     relatedness = as.numeric(relatedness)
   ) %>%
   filter(
@@ -104,7 +116,7 @@ library_key <- library_raw %>%
     plateid = as.character(`Library Plate`),
     plate_row = str_to_upper(str_trim(as.character(`Library plate row`))),
     plate_col = str_trim(as.character(`Library plate col`)),
-    individual_key = str_replace_all(as.character(Individual_ID), "[-_]", "")
+    individual_key = normalize_individual_key(Individual_ID)
   ) %>%
   mutate(
     plate_row_num = case_when(
@@ -117,6 +129,36 @@ library_key <- library_raw %>%
   )
 
 plate_wells_all <- library_key
+
+relatedness_individual_keys <- unique(c(
+  relatedness_pairs$pair_a,
+  relatedness_pairs$pair_b
+))
+
+plate_individual_keys <- unique(
+  library_key$individual_key[
+    !is.na(library_key$individual_key) &
+      !is.na(library_key$plateid) &
+      library_key$plateid != ""
+  ]
+)
+
+n_plate_keys_matched <- sum(
+  plate_individual_keys %in% relatedness_individual_keys
+)
+
+message(
+  "Library-plate IDs matched to relatedness data: ",
+  n_plate_keys_matched,
+  " of ",
+  length(plate_individual_keys)
+)
+
+if (n_plate_keys_matched == 0) {
+  stop(
+    "No library-plate individual IDs match the relatedness IDs after normalization."
+  )
+}
 
 #### DIAGNOSTICS ####
 missing_plate_coords <- plate_wells_all %>%
