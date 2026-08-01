@@ -39,7 +39,10 @@ clean_text <- function(x) {
 
 normalize_individual_key <- function(x) {
   x <- clean_text(x)
-  normalized <- str_to_upper(str_replace_all(x, "[^A-Za-z0-9]", ""))
+  normalized <- x %>%
+    str_to_upper() %>%
+    str_replace_all("[^A-Z0-9]", "") %>%
+    str_remove("^OCH")
   na_if(normalized, "")
 }
 
@@ -92,7 +95,7 @@ read_required_csv <- function(path, required_columns, data_label) {
       "\nRun the corresponding TODO script before TODO-12."
     )
   }
-
+  
   data <- readr::read_csv(path, show_col_types = FALSE)
   check_required_columns(data, required_columns, data_label)
   data
@@ -122,7 +125,7 @@ ids_from_delimited_column <- function(data, column_name) {
   ) {
     return(tibble(individual_key = character()))
   }
-
+  
   data %>%
     transmute(individual_id_list = .data[[column_name]]) %>%
     filter(!is.na(individual_id_list)) %>%
@@ -254,13 +257,13 @@ individual_base <- relatedness_metadata %>%
 
 #### LOAD AND SUMMARIZE EACH RELATEDNESS-BASED LAB SOURCE ####
 build_lab_source_evidence <- function(
-  source,
-  summary_path,
-  pairs_path,
-  group_column
+    source,
+    summary_path,
+    pairs_path,
+    group_column
 ) {
   source_name <- source
-
+  
   summary_data <- read_required_csv(
     summary_path,
     c(
@@ -272,7 +275,7 @@ build_lab_source_evidence <- function(
     ),
     paste(source_name, "permutation summary")
   )
-
+  
   pairs_data <- read_required_csv(
     pairs_path,
     c(
@@ -283,7 +286,7 @@ build_lab_source_evidence <- function(
     ),
     paste(source_name, "observed pair table")
   )
-
+  
   group_results <- summary_data %>%
     transmute(
       group_key = clean_text(.data[[group_column]]),
@@ -306,7 +309,7 @@ build_lab_source_evidence <- function(
         min_enrichment_p <= p_value_threshold,
       .groups = "drop"
     )
-
+  
   pair_data <- pairs_data %>%
     transmute(
       source = source_name,
@@ -321,7 +324,7 @@ build_lab_source_evidence <- function(
       !is.na(individual_key2)
     ) %>%
     left_join(group_results, by = "group_key")
-
+  
   individual_results <- pair_data %>%
     select(
       source,
@@ -358,7 +361,7 @@ build_lab_source_evidence <- function(
       ),
       .groups = "drop"
     )
-
+  
   output_names <- paste0(
     source_name,
     c(
@@ -371,9 +374,9 @@ build_lab_source_evidence <- function(
       "_n_pairs_ge_0_25"
     )
   )
-
+  
   names(individual_results)[-1] <- output_names
-
+  
   list(
     individual = individual_results,
     groups = group_results %>%
@@ -767,13 +770,13 @@ individual_evidence <- individual_evidence_base %>%
       evidence_count >= 2L |
       (
         evidence_count >= 1L &
-        high_relatedness_pair_flag
+          high_relatedness_pair_flag
       ),
     candidate_priority = case_when(
       candidate_flag &
         (
           evidence_count >= 3L |
-          very_high_relatedness_pair_flag
+            very_high_relatedness_pair_flag
         ) ~ "high",
       candidate_flag ~ "moderate",
       evidence_count >= 1L ~ "review",
