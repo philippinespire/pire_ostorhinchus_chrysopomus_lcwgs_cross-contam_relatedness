@@ -25,8 +25,14 @@ input_dir_04 <- file.path(
   "output",
   "TODO-04-location-era-stratified"
 )
-input_dir_05 <- file.path("output", "TODO-05")
-input_dir_06 <- file.path("output", "TODO-06")
+input_dir_05 <- file.path(
+  "output",
+  "TODO-05-location-era-stratified"
+)
+input_dir_06 <- file.path(
+  "output",
+  "TODO-06-location-era-stratified"
+)
 input_dir_07 <- file.path("output", "TODO-07")
 input_dir_08 <- file.path("output", "TODO-08")
 input_dir_09 <- file.path("output", "TODO-09")
@@ -104,7 +110,7 @@ read_required_csv <- function(path, required_columns, data_label) {
       "\nRun the corresponding TODO script before TODO-12."
     )
   }
-
+  
   data <- readr::read_csv(path, show_col_types = FALSE)
   check_required_columns(data, required_columns, data_label)
   data
@@ -134,7 +140,7 @@ ids_from_delimited_column <- function(data, column_name) {
   ) {
     return(tibble(individual_key = character()))
   }
-
+  
   data %>%
     transmute(individual_id_list = .data[[column_name]]) %>%
     filter(!is.na(individual_id_list)) %>%
@@ -148,24 +154,24 @@ ids_from_delimited_column <- function(data, column_name) {
 
 make_group_key <- function(data, group_columns) {
   missing_columns <- setdiff(group_columns, names(data))
-
+  
   if (length(missing_columns) > 0) {
     stop(
       "Cannot construct group key; missing column(s): ",
       paste(missing_columns, collapse = ", ")
     )
   }
-
+  
   cleaned_columns <- data %>%
     transmute(
       across(all_of(group_columns), clean_text)
     )
-
+  
   group_key <- do.call(
     paste,
     c(cleaned_columns, sep = "||")
   )
-
+  
   missing_component <- apply(
     is.na(cleaned_columns),
     1,
@@ -195,11 +201,11 @@ lab_sources <- tibble(
     ),
     file.path(
       input_dir_05,
-      "extraction_plate_relatedness_permutation_summary.csv"
+      "extraction_plate_location_era_permutation_summary.csv"
     ),
     file.path(
       input_dir_06,
-      "library_plate_relatedness_permutation_summary.csv"
+      "library_plate_location_era_permutation_summary.csv"
     ),
     file.path(
       input_dir_07,
@@ -217,11 +223,11 @@ lab_sources <- tibble(
     ),
     file.path(
       input_dir_05,
-      "extraction_plate_observed_neighbor_pairs.csv"
+      "extraction_plate_location_era_observed_neighbor_pairs.csv"
     ),
     file.path(
       input_dir_06,
-      "library_plate_observed_neighbor_pairs.csv"
+      "library_plate_location_era_observed_neighbor_pairs.csv"
     ),
     file.path(
       input_dir_07,
@@ -231,8 +237,8 @@ lab_sources <- tibble(
   group_columns = list(
     c("batch_id", "location_era"),
     c("batch_id", "location_era"),
-    "plate_key",
-    "plate_key",
+    c("plate_key", "location_era"),
+    c("plate_key", "location_era"),
     "plate_key"
   )
 )
@@ -317,13 +323,13 @@ individual_base <- relatedness_metadata %>%
 
 #### LOAD AND SUMMARIZE EACH RELATEDNESS-BASED LAB SOURCE ####
 build_lab_source_evidence <- function(
-  source,
-  summary_path,
-  pairs_path,
-  group_columns
+    source,
+    summary_path,
+    pairs_path,
+    group_columns
 ) {
   source_name <- source
-
+  
   summary_data <- read_required_csv(
     summary_path,
     c(
@@ -335,7 +341,7 @@ build_lab_source_evidence <- function(
     ),
     paste(source_name, "permutation summary")
   )
-
+  
   pairs_data <- read_required_csv(
     pairs_path,
     c(
@@ -346,15 +352,15 @@ build_lab_source_evidence <- function(
     ),
     paste(source_name, "observed pair table")
   )
-
+  
   if (!"enrichment_q_value" %in% names(summary_data)) {
     summary_data$enrichment_q_value <- NA_real_
   }
-
+  
   if (!"enrichment_fdr_flag" %in% names(summary_data)) {
     summary_data$enrichment_fdr_flag <- NA
   }
-
+  
   summary_analysis <- summary_data %>%
     mutate(
       group_key = make_group_key(., group_columns),
@@ -382,7 +388,7 @@ build_lab_source_evidence <- function(
       )
     ) %>%
     ungroup()
-
+  
   group_results <- summary_analysis %>%
     group_by(group_key) %>%
     summarise(
@@ -403,7 +409,7 @@ build_lab_source_evidence <- function(
       ),
       .groups = "drop"
     )
-
+  
   pair_data <- pairs_data %>%
     transmute(
       source = source_name,
@@ -418,7 +424,7 @@ build_lab_source_evidence <- function(
       !is.na(individual_key2)
     ) %>%
     left_join(group_results, by = "group_key")
-
+  
   individual_results <- pair_data %>%
     select(
       source,
@@ -458,7 +464,7 @@ build_lab_source_evidence <- function(
       ),
       .groups = "drop"
     )
-
+  
   output_names <- paste0(
     source_name,
     c(
@@ -472,9 +478,9 @@ build_lab_source_evidence <- function(
       "_n_pairs_ge_0_25"
     )
   )
-
+  
   names(individual_results)[-1] <- output_names
-
+  
   list(
     individual = individual_results,
     groups = group_results %>%
@@ -911,13 +917,13 @@ individual_evidence <- individual_evidence_base %>%
       evidence_count >= 2L |
       (
         evidence_count >= 1L &
-        high_relatedness_pair_flag
+          high_relatedness_pair_flag
       ),
     candidate_priority = case_when(
       candidate_flag &
         (
           evidence_count >= 3L |
-          very_high_relatedness_pair_flag
+            very_high_relatedness_pair_flag
         ) ~ "high",
       candidate_flag ~ "moderate",
       evidence_count >= 1L ~ "review",
