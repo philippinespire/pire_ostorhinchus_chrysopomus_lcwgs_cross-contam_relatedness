@@ -1,0 +1,9 @@
+plate_key,plateid,elution,era,location,location_era,n_stratum_wells,n_unique_individuals
+Mix-A_005|1,Mix-A_005,1,historical,CAN,historical|CAN,24,24
+Mix-C_005|1,Mix-C_005,1,contemporary,TUM,contemporary|TUM,8,8
+Mix-C_008|1,Mix-C_008,1,contemporary,TUM,contemporary|TUM,42,42
+Mix-C_010|1,Mix-C_010,1,contemporary,CAT,contemporary|CAT,22,22
+Och-A_001|1,Och-A_001,1,historical,CAT,historical|CAT,41,41
+Och-A_001|1,Och-A_001,1,historical,TUM,historical|TUM,36,36
+Och-C_001|1,Och-C_001,1,contemporary,BUR,contemporary|BUR,64,64
+Och-C_002|1,Och-C_002,1,contemporary,CAT,contemporary|CAT,41,41

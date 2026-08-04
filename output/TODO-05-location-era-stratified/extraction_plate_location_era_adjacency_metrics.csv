@@ -1,0 +1,9 @@
+plate_key,plateid,elution,era,location,location_era,n_wells,n_stratum_wells,n_neighbor_pairs,n_neighbor_pairs_with_data,neighbor_relatedness_mean,neighbor_relatedness_median,neighbor_relatedness_max,prop_neighbor_relatedness_ge_0_125,prop_neighbor_relatedness_ge_0_25
+Mix-A_005|1,Mix-A_005,1,historical,CAN,historical|CAN,24,24,34,34,0.11309188235294118,0.14073475000000002,0.166622,0.6470588235294118,0
+Mix-C_005|1,Mix-C_005,1,contemporary,TUM,contemporary|TUM,8,8,6,6,0.12204050000000001,0.120879,0.13036550000000002,0.16666666666666666,0
+Mix-C_008|1,Mix-C_008,1,contemporary,TUM,contemporary|TUM,42,42,66,66,0.0874245303030303,0.10100125,0.1590315,0.09090909090909091,0
+Mix-C_010|1,Mix-C_010,1,contemporary,CAT,contemporary|CAT,22,22,30,30,0.11866578333333333,0.140308,0.210442,0.6,0
+Och-A_001|1,Och-A_001,1,historical,CAT,historical|CAT,77,41,66,66,0.059765037878787876,0.0535885,0.151627,0.06060606060606061,0
+Och-A_001|1,Och-A_001,1,historical,TUM,historical|TUM,77,36,56,56,0.03853061607142857,0.03586475,0.12023,0,0
+Och-C_001|1,Och-C_001,1,contemporary,BUR,contemporary|BUR,64,64,93,93,0.14862394623655914,0.183449,0.208277,0.7634408602150538,0
+Och-C_002|1,Och-C_002,1,contemporary,CAT,contemporary|CAT,41,41,46,46,0.1286540652173913,0.1207495,0.381784,0.4782608695652174,0.10869565217391304

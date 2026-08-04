@@ -1,0 +1,9 @@
+plate_key,plateid,era,location,location_era,n_wells,n_stratum_wells,n_neighbor_pairs,n_neighbor_pairs_with_data,neighbor_relatedness_mean,neighbor_relatedness_median,neighbor_relatedness_max,prop_neighbor_relatedness_ge_0_125,prop_neighbor_relatedness_ge_0_25
+Och-ACan_LCWGS-libraries,Och-ACan_LCWGS-libraries,historical,CAN,historical|CAN,24,24,34,34,0.11309188235294118,0.14073475000000002,0.166622,0.6470588235294118,0
+Och-A_RedoLibraries,Och-A_RedoLibraries,historical,CAT,historical|CAT,77,41,66,66,0.059765037878787876,0.0535885,0.151627,0.06060606060606061,0
+Och-A_RedoLibraries,Och-A_RedoLibraries,historical,TUM,historical|TUM,77,36,56,56,0.03853061607142857,0.03586475,0.12023,0,0
+Och-CBur_LCWGS-libraries,Och-CBur_LCWGS-libraries,contemporary,BUR,contemporary|BUR,64,64,112,112,0.1528674732142857,0.185527,0.208277,0.7767857142857143,0
+PIRE-A_LibrariesforCapture_Jan2023-2,PIRE-A_LibrariesforCapture_Jan2023-2,historical,CAT,historical|CAT,77,41,68,68,0.05102164705882353,0.0480775,0.147804,0.029411764705882353,0
+PIRE-A_LibrariesforCapture_Jan2023-2,PIRE-A_LibrariesforCapture_Jan2023-2,historical,TUM,historical|TUM,77,36,59,59,0.034944237288135595,0.0274545,0.122116,0,0
+PIRE-C_Libraries-Apr2023-1,PIRE-C_Libraries-Apr2023-1,contemporary,CAT,contemporary|CAT,63,63,108,108,0.13639405092592594,0.13214425000000002,0.381784,0.5462962962962963,0.1388888888888889
+PIRE-C_LibrariesforCapture_Jan2023-2,PIRE-C_LibrariesforCapture_Jan2023-2,contemporary,TUM,contemporary|TUM,50,50,84,84,0.09399804761904762,0.10859225,0.152148,0.10714285714285714,0

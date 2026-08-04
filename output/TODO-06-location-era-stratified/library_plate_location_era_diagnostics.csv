@@ -1,0 +1,5 @@
+diagnostic,count,examples
+missing_plate_coordinates,0,
+duplicate_plate_wells,0,
+missing_era_or_location,0,
+plate_individuals_missing_from_relatedness,0,

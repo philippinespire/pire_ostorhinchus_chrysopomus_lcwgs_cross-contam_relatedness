@@ -1,0 +1,9 @@
+plate_key,plateid,era,location,location_era,n_stratum_wells,n_unique_individuals
+Och-ACan_LCWGS-libraries,Och-ACan_LCWGS-libraries,historical,CAN,historical|CAN,24,24
+Och-A_RedoLibraries,Och-A_RedoLibraries,historical,CAT,historical|CAT,41,41
+Och-A_RedoLibraries,Och-A_RedoLibraries,historical,TUM,historical|TUM,36,36
+Och-CBur_LCWGS-libraries,Och-CBur_LCWGS-libraries,contemporary,BUR,contemporary|BUR,64,64
+PIRE-A_LibrariesforCapture_Jan2023-2,PIRE-A_LibrariesforCapture_Jan2023-2,historical,CAT,historical|CAT,41,41
+PIRE-A_LibrariesforCapture_Jan2023-2,PIRE-A_LibrariesforCapture_Jan2023-2,historical,TUM,historical|TUM,36,36
+PIRE-C_Libraries-Apr2023-1,PIRE-C_Libraries-Apr2023-1,contemporary,CAT,contemporary|CAT,63,63
+PIRE-C_LibrariesforCapture_Jan2023-2,PIRE-C_LibrariesforCapture_Jan2023-2,contemporary,TUM,contemporary|TUM,50,50
