@@ -13,7 +13,7 @@ Elevated relatedness near a laboratory or informatic boundary is evidence for fo
 
 ## Preferred analysis
 
-The preferred tissue-subsampling and extraction-order analyses constrain comparisons and permutations by location and era. This reduces the chance that naturally elevated within-population relatedness is mistaken for a laboratory-processing effect. The stratified scripts also report Benjamini–Hochberg false-discovery-rate corrections.
+The preferred tissue-subsampling, extraction-order, extraction-plate, and library-plate analyses constrain comparisons and permutations by location and era. This reduces the chance that naturally elevated within-population relatedness is mistaken for a laboratory-processing effect. The stratified scripts also report Benjamini–Hochberg false-discovery-rate corrections.
 
 Run the workflow from the repository root:
 
@@ -22,8 +22,8 @@ source("scripts/01_build_relatedness_metadata_table.R")
 source("scripts/02_calculate_relatedness_metrics.R")
 source("scripts/03_tissue_subsampling_relatedness_location_era_stratified.R")
 source("scripts/04_extraction_order_relatedness_location_era_stratified.R")
-source("scripts/05_extraction_plate_adjacency_relatedness.R")
-source("scripts/06_library_plate_relatedness_adjacency.R")
+source("scripts/05_extraction_plate_relatedness_location_era_stratified.R")
+source("scripts/06_library_plate_relatedness_location_era_stratified.R")
 source("scripts/07_dilution_plate_relatedness_adjacency.R")
 source("scripts/08_index_integrity_checks_updated_for_relatedness.R")
 source("scripts/09_seq_name_integrity_checks_updated_for_relatedness.R")
@@ -32,7 +32,7 @@ source("scripts/11_generode_symlink_checks_updated_for_relatedness.R")
 source("scripts/12_contamination_evidence_summary_location_era_integrated.R")
 ```
 
-The original pooled task 03, 04, and 12 scripts remain available as sensitivity analyses.
+The original pooled task 03–06 and task 12 scripts remain available as sensitivity analyses. The current integrated task 12 synthesis uses stratified task 03 and 04 evidence but still reads the pooled task 05 and 06 outputs; integrating the new stratified plate evidence is a remaining analysis step.
 
 ## Primary stratified results
 
@@ -40,8 +40,10 @@ The original pooled task 03, 04, and 12 scripts remain available as sensitivity 
 |---|---|
 | Tissue subsampling | `2022-02-14 | Hunter_Martin | contemporary | TUM`; `2022-09-22 | John_Schaefer | historical | CAN` |
 | Extraction order | `2022-10-05 | Chandy_Jablonski | historical | CAN`; `2022-11-09 | John_Schaefer | historical | TUM` |
+| Extraction plate | 6 of 8 plate/location/era strata |
+| Library plate | 6 of 8 plate/location/era strata |
 
-The integrated task 12 synthesis includes 278 individuals, prioritizes 272 candidates, and labels 161 as high priority. Because library-plate evidence applies to all 278 individuals, this near-universal candidate rate indicates limited screening specificity and must not be interpreted as contamination prevalence.
+The current integrated task 12 synthesis includes 278 individuals, prioritizes 272 candidates, and labels 161 as high priority. Because that synthesis still uses pooled plate evidence and library-plate evidence applies to all 278 individuals, the near-universal candidate rate indicates limited screening specificity and must not be interpreted as contamination prevalence.
 
 See `RESULTS.md` for full findings and limitations.
 
@@ -55,6 +57,14 @@ See `RESULTS.md` for full findings and limitations.
 
 ![Extraction effects by location and era](output/TODO-04-location-era-stratified/tube_stuffer_effect_by_location_era.png)
 
+### Extraction-plate effect by location and era
+
+![Extraction-plate observed and permuted relatedness](output/TODO-05-location-era-stratified/extraction_plate_location_era_observed_vs_permuted.png)
+
+### Library-plate effect by location and era
+
+![Library-plate observed and permuted relatedness](output/TODO-06-location-era-stratified/library_plate_location_era_observed_vs_permuted.png)
+
 ## Workflow status
 
 | Task | Analysis | Status |
@@ -62,11 +72,11 @@ See `RESULTS.md` for full findings and limitations.
 | 01–02 | Build metadata and pairwise relatedness | Complete |
 | 03 | Tissue-subsampling order | Preferred stratified and pooled sensitivity analyses complete |
 | 04 | Extraction order | Preferred stratified and pooled sensitivity analyses complete |
-| 05 | Extraction-plate adjacency | Complete; duplicate-well records require review |
-| 06 | Library-plate adjacency | Complete; 609 of 616 neighboring pairs had relatedness data |
+| 05 | Extraction-plate adjacency | Preferred stratified and pooled sensitivity analyses complete; duplicate-well records require review |
+| 06 | Library-plate adjacency | Preferred stratified and pooled sensitivity analyses complete; all 587 stratified neighboring pairs had relatedness data |
 | 07 | Dilution-plate adjacency | Complete; all 403 neighboring pairs had relatedness data |
 | 08–11 | Identifier and file-integrity checks | Complete |
-| 12 | Evidence synthesis | Preferred location/era-integrated and pooled sensitivity analyses complete |
+| 12 | Evidence synthesis | Location/era-integrated for tasks 03–04; stratified task 05–06 integration remains |
 
 ## Repository structure
 
@@ -84,5 +94,5 @@ See `RESULTS.md` for full findings and limitations.
 - FDR correction reduces but does not eliminate the need to interpret effect sizes, design assumptions, and correlated tests.
 - Candidate flags combine screening signals and do not classify an individual as contaminated.
 - Plate-level evidence currently propagates broadly across individuals, limiting task 12 specificity.
-- Task 05 reports 77 duplicate extraction-plate well records that require review.
+- Stratified task 05 reports 77 duplicate extraction-plate well records and 1,065 metadata records without usable plate coordinates; both require review.
 - Task 07 reports 127 metadata records with missing or unparsed dilution-plate coordinates.

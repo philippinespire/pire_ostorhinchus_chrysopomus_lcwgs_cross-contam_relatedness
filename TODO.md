@@ -25,19 +25,21 @@ Determine whether unexpectedly elevated pairwise relatedness is associated with 
 - [x] Run extraction-order tests within location/era strata and calculate FDR-adjusted results.
 - [x] Integrate stratified task 03 and 04 evidence into a location/era-aware task 12 synthesis.
 - [x] Produce person-by-location/era effect summaries and stratified figures.
+- [x] Run extraction-plate tests within location/era strata and calculate FDR-adjusted results.
+- [x] Run library-plate tests within location/era strata and calculate FDR-adjusted results.
 
-Task 06 now has relatedness for 609 of 616 neighboring pairs, and task 07 has relatedness for all 403 neighboring pairs.
+Stratified task 06 has relatedness for all 587 reconstructed within-stratum neighboring pairs, and task 07 has relatedness for all 403 neighboring pairs.
 
 ## Recommended follow-up
 
-- [ ] Investigate the seven unmatched task 06 neighboring pairs.
 - [ ] Review the 127 task 07 metadata records with missing or unparsed dilution-plate coordinates.
-- [ ] Determine why task 05 contains 77 duplicate extraction-plate well records and whether they reflect valid repeated records or join duplication.
+- [ ] Determine why stratified task 05 contains 77 duplicate extraction-plate well records and 1,065 records without usable plate coordinates, and document which records enter the reconstructed plate analysis.
 - [ ] Manually review the four decode conflicts involving `OcA0102311B` and `OchACat039`.
 - [ ] Select primary metrics for tasks 03–07 and add a documented multiple-testing correction.
 - [ ] Reassess task 12 candidate rules: 272 of 278 individuals are currently prioritized, so the screen has little specificity.
 - [ ] Decide whether plate-level significance should flag every individual on a plate or require pair-level/local supporting evidence.
 - [ ] Treat the location/era-integrated synthesis as primary and document the pooled synthesis as a sensitivity analysis in future updates.
+- [ ] Update task 12 to read the stratified task 05 and 06 outputs, revise the plate-evidence rules if needed, and regenerate the integrated synthesis.
 - [ ] Harmonize scripts 01–02 with the canonical `output/relatedness/` paths.
 - [ ] Separate active relatedness scripts from legacy admixture scripts and standardize filenames.
 - [ ] Record R and package versions, set shared random seeds, and add an end-to-end workflow driver.

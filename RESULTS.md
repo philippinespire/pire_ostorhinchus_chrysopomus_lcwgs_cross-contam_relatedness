@@ -26,11 +26,26 @@ FDR-significant batch strata were:
 
 Both effects also remained significant in the pooled tube-stuffer-by-location/era summaries.
 
-## Plate-adjacency analyses
+## Primary plate-adjacency analyses
 
-- Extraction plates: five of seven plates had an FDR-significant enrichment result. Diagnostics report 77 duplicate well records.
-- Library plates: all six plate groups had an FDR-significant enrichment result. Relatedness was available for 609 of 616 observed pairs.
-- Dilution plates: all three plate groups had an FDR-significant enrichment result. All 403 observed pairs had relatedness data, although 127 metadata records lacked parseable dilution-plate coordinates outside the reconstructed set.
+| Analysis | Location/era strata tested | Strata with at least one FDR-significant enrichment |
+|---|---:|---:|
+| Extraction plate | 8 | 6 |
+| Library plate | 8 | 6 |
+
+### Extraction plates
+
+FDR-significant results occurred in `Mix-A_005 | historical | CAN` (mean and median), `Mix-C_005 | contemporary | TUM` (mean and median), `Mix-C_008 | contemporary | TUM` (median), `Mix-C_010 | contemporary | CAT` (median), `Och-A_001 | historical | CAT` (mean and median), and `Och-A_001 | historical | TUM` (mean and median). Neither `Och-C_001 | contemporary | BUR` nor `Och-C_002 | contemporary | CAT` was FDR significant.
+
+The extraction-plate diagnostics report no missing era/location assignments or plate individuals missing from the relatedness data. They also report 77 duplicate well records and 1,065 metadata records without usable plate coordinates, so the reconstructed plate subset and duplicate-well handling require review.
+
+### Library plates
+
+FDR-significant results occurred in `Och-ACan_LCWGS-libraries | historical | CAN`, `Och-A_RedoLibraries | historical | CAT`, `Och-A_RedoLibraries | historical | TUM`, `Och-CBur_LCWGS-libraries | contemporary | BUR`, `PIRE-C_Libraries-Apr2023-1 | contemporary | CAT`, and `PIRE-C_LibrariesforCapture_Jan2023-2 | contemporary | TUM`. The historical CAT and TUM strata from `PIRE-A_LibrariesforCapture_Jan2023-2` were not FDR significant.
+
+All 587 reconstructed within-stratum neighboring pairs had relatedness data. Diagnostics report no missing plate coordinates, duplicate wells, missing era/location assignments, or plate individuals missing from the relatedness data.
+
+The pooled task 05 and 06 analyses are retained as sensitivity analyses. The dilution-plate analysis remains pooled: all three plate groups had an FDR-significant enrichment result and all 403 observed pairs had relatedness data, although 127 metadata records lacked parseable dilution-plate coordinates outside the reconstructed set.
 
 Plate results remain exploratory because multiple correlated metrics are evaluated and significant plate-level evidence can be propagated to many individuals.
 
@@ -41,7 +56,9 @@ Plate results remain exploratory because multiple correlated metrics are evaluat
 - Four decode mapping discrepancies involve `OcA0102311B` and `OchACat039` naming variants.
 - All 416 historical and 642 modern GenErode symlink records matched their parsed FASTQ target identifiers.
 
-## Preferred integrated synthesis
+## Current integrated synthesis
+
+Task 12 was rerun after the new analyses were added. Its headline counts were unchanged, but the script currently reads the stratified task 03 and 04 outputs and the pooled task 05 and 06 outputs. The table below therefore does not yet represent a fully location/era-stratified synthesis of all four laboratory-processing analyses.
 
 | Summary | Individuals |
 |---|---:|
@@ -54,14 +71,14 @@ Plate results remain exploratory because multiple correlated metrics are evaluat
 
 Evidence-source counts include 278 individuals with library-plate evidence, 230 with dilution-plate evidence, 173 with extraction-plate evidence, 65 with tissue-subsampling evidence, 27 with extraction-order evidence, 50 with laboratory-note evidence, and 3 with decode-mismatch evidence.
 
-FDR-significant group-stratum counts in the integrated synthesis are:
+FDR-significant group counts currently read by the integrated synthesis are:
 
 | Source | Tested | FDR significant |
 |---|---:|---:|
 | Tissue subsampling | 12 | 2 |
 | Extraction order | 16 | 2 |
-| Extraction plate | 7 | 5 |
-| Library plate | 6 | 6 |
+| Extraction plate (pooled input) | 7 | 5 |
+| Library plate (pooled input) | 6 | 6 |
 | Dilution plate | 3 | 3 |
 
 ## Sensitivity comparison
@@ -73,12 +90,13 @@ Relative to the pooled synthesis, location/era integration changes evidence attr
 - High-priority candidates decrease from 172 to 161.
 - Total candidates remain 272 because plate-level evidence is widespread.
 
-The stratified results are preferred because they better separate processing effects from expected location/era structure.
+The stratified results are preferred because they better separate processing effects from expected location/era structure. Task 12 should be rerun after its task 05 and 06 input paths and evidence rules are updated to use the stratified plate outputs.
 
 ## Limitations
 
 - Candidate rules remain exploratory and prioritize 97.8% of individuals, providing little specificity.
 - Plate-level significance is propagated broadly and should be replaced or supplemented with local pair-level evidence.
 - Task 05 contains unresolved duplicate-well records.
+- The current task 12 synthesis does not yet incorporate the stratified task 05 and 06 evidence.
 - Era and location can be derived from specimen identifiers when explicit metadata are unavailable; derivation assumptions must be preserved and validated.
 - Relationship-reference values are not diagnostic thresholds for contamination.

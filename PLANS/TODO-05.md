@@ -1,6 +1,6 @@
 # Task 05 plan — extraction-plate adjacency
 
-Status: complete. Implemented in `scripts/05_extraction_plate_adjacency_relatedness.R`.
+Status: complete pooled sensitivity analysis. Implemented in `scripts/05_extraction_plate_adjacency_relatedness.R`; the preferred extension is documented in `PLANS/TODO-05-location-era-stratified.md`.
 
 ## Goal
 

@@ -1,6 +1,6 @@
 # Task 06 plan — library-plate adjacency
 
-Status: complete and evaluable after specimen-key correction. Implemented in `scripts/06_library_plate_relatedness_adjacency.R`.
+Status: complete pooled sensitivity analysis after specimen-key correction. Implemented in `scripts/06_library_plate_relatedness_adjacency.R`; the preferred extension is documented in `PLANS/TODO-06-location-era-stratified.md`.
 
 ## Goal
 

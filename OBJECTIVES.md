@@ -28,9 +28,9 @@ The analysis therefore asks whether relatedness is unusually concentrated at spe
 
 ## Location and era stratification
 
-Naturally elevated relatedness within a sampling location or era can be mistaken for a laboratory-processing effect if all specimens are analyzed together. The preferred tissue-subsampling and extraction-order analyses therefore require observed adjacent pairs to share the same location and era and constrain permutations within those strata.
+Naturally elevated relatedness within a sampling location or era can be mistaken for a laboratory-processing effect if all specimens are analyzed together. The preferred tissue-subsampling, extraction-order, extraction-plate, and library-plate analyses therefore require observed adjacent pairs to share the same location and era and constrain permutations within those strata.
 
-When explicit metadata are unavailable, location and era may be derived from recognized specimen codes. Derived assignments must be retained in diagnostics and checked against source metadata. Stratified analyses report false-discovery-rate-adjusted results in addition to raw permutation p-values.
+When explicit metadata are unavailable, location and era may be derived from recognized specimen codes. Derived assignments must be retained in diagnostics and checked against source metadata. Stratified analyses report false-discovery-rate-adjusted results in addition to raw permutation p-values. Pooled versions are retained as sensitivity analyses so that the effect of stratification remains visible.
 
 ## Candidate source: tissue subsampling
 

@@ -1,6 +1,6 @@
 # Scripts
 
-Run scripts from the repository root. The location/era-stratified variants are preferred for tasks 03, 04, and 12; pooled variants are retained for sensitivity analyses.
+Run scripts from the repository root. The location/era-stratified variants are preferred for tasks 03–06; pooled variants are retained for sensitivity analyses. Task 12 currently integrates stratified tasks 03–04 and pooled tasks 05–06.
 
 ## Workflow
 
@@ -10,8 +10,8 @@ Run scripts from the repository root. The location/era-stratified variants are p
 | 02 | `02_calculate_relatedness_metrics.R` | — | `output/relatedness/ngsremix_relatedness_pairs.csv` |
 | 03 | `03_tissue_subsampling_relatedness_location_era_stratified.R` | `03_tissue_subsampling_relatedness_tests.R` | `output/TODO-03-location-era-stratified/`; `output/TODO-03/` |
 | 04 | `04_extraction_order_relatedness_location_era_stratified.R` | `04_extraction_order_relatedness_tests.R` | `output/TODO-04-location-era-stratified/`; `output/TODO-04/` |
-| 05 | `05_extraction_plate_adjacency_relatedness.R` | — | `output/TODO-05/` |
-| 06 | `06_library_plate_relatedness_adjacency.R` | — | `output/TODO-06/` |
+| 05 | `05_extraction_plate_relatedness_location_era_stratified.R` | `05_extraction_plate_adjacency_relatedness.R` | `output/TODO-05-location-era-stratified/`; `output/TODO-05/` |
+| 06 | `06_library_plate_relatedness_location_era_stratified.R` | `06_library_plate_relatedness_adjacency.R` | `output/TODO-06-location-era-stratified/`; `output/TODO-06/` |
 | 07 | `07_dilution_plate_relatedness_adjacency.R` | — | `output/TODO-07/` |
 | 08 | `08_index_integrity_checks_updated_for_relatedness.R` | — | `output/TODO-08/` |
 | 09 | `09_seq_name_integrity_checks_updated_for_relatedness.R` | — | `output/TODO-09/` |
@@ -26,13 +26,15 @@ Run scripts from the repository root. The location/era-stratified variants are p
 - Permutations preserve processing batch, era, and location.
 - Batch-stratum enrichment p-values receive Benjamini–Hochberg FDR correction.
 - Person-by-location/era summary tables aggregate evidence across batches while retaining the stratum.
-- The integrated task 12 uses the stratified task 03 and 04 outputs plus tasks 05–11.
+- Plate analyses preserve plate identity while testing neighboring wells within location/era strata.
+- The integrated task 12 currently uses stratified task 03 and 04 outputs plus pooled tasks 05–07 and tasks 08–11.
 
 ## Execution notes
 
 - Scripts 01–02 currently reference generated filenames directly under `output/`, while stored files and downstream scripts use `output/relatedness/`.
-- Task 05 reports 77 duplicate well records that require review.
-- Task 06 has relatedness for 609 of 616 neighboring pairs; task 07 has all 403.
+- Stratified task 05 reports 77 duplicate well records and 1,065 records without usable plate coordinates; both require review.
+- Stratified task 06 has relatedness for all 587 reconstructed neighboring pairs; task 07 has all 403.
+- Update task 12 to read the stratified task 05 and 06 outputs before describing its plate evidence as location/era integrated.
 - Task 12 prioritizes 272 of 278 individuals because plate evidence is widespread. Treat this as a specificity warning, not a contamination prevalence estimate.
 - Set and document shared random seeds for reproducible permutations.
 

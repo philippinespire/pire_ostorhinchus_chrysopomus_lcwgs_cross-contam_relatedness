@@ -15,8 +15,10 @@ All files in this directory are generated analysis products. Each output directo
 
 ## Plate analyses
 
-- `TODO-05/`: extraction-plate adjacency.
-- `TODO-06/`: library-plate adjacency.
+- `TODO-05-location-era-stratified/`: preferred extraction-plate adjacency analysis within location/era strata with FDR correction.
+- `TODO-05/`: pooled extraction-plate sensitivity analysis.
+- `TODO-06-location-era-stratified/`: preferred library-plate adjacency analysis within location/era strata with FDR correction.
+- `TODO-06/`: pooled library-plate sensitivity analysis.
 - `TODO-07/`: dilution-plate adjacency.
 
 ## Integrity checks
@@ -31,4 +33,4 @@ All files in this directory are generated analysis products. Each output directo
 - `TODO-12-location-era-integrated/`: preferred synthesis using stratified task 03 and 04 results and FDR-aware source summaries.
 - `TODO-12/`: pooled sensitivity synthesis.
 
-The preferred integrated synthesis prioritizes 272 of 278 individuals. This near-universal rate indicates limited screening specificity and is not an estimate of contamination prevalence.
+The current integrated synthesis prioritizes 272 of 278 individuals. This near-universal rate indicates limited screening specificity and is not an estimate of contamination prevalence. Task 12 currently uses stratified task 03–04 evidence but pooled task 05–06 evidence; fully stratified plate integration remains a follow-up step.
