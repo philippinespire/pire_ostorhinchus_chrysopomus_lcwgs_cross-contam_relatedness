@@ -1,6 +1,6 @@
 # Scripts
 
-Run scripts from the repository root. The location/era-stratified variants are preferred for tasks 03–06; pooled variants are retained for sensitivity analyses. Task 12 currently integrates stratified tasks 03–04 and pooled tasks 05–06.
+Run scripts from the repository root. The location/era-stratified variants are preferred for tasks 03–06; pooled variants are retained for sensitivity analyses. Task 12 integrates the stratified task 03–06 results.
 
 ## Workflow
 
@@ -27,14 +27,13 @@ Run scripts from the repository root. The location/era-stratified variants are p
 - Batch-stratum enrichment p-values receive Benjamini–Hochberg FDR correction.
 - Person-by-location/era summary tables aggregate evidence across batches while retaining the stratum.
 - Plate analyses preserve plate identity while testing neighboring wells within location/era strata.
-- The integrated task 12 currently uses stratified task 03 and 04 outputs plus pooled tasks 05–07 and tasks 08–11.
+- The integrated task 12 uses stratified task 03–06 outputs plus pooled task 07 and tasks 08–11.
 
 ## Execution notes
 
 - Scripts 01–02 currently reference generated filenames directly under `output/`, while stored files and downstream scripts use `output/relatedness/`.
 - Stratified task 05 reports 77 duplicate well records and 1,065 records without usable plate coordinates; both require review.
 - Stratified task 06 has relatedness for all 587 reconstructed neighboring pairs; task 07 has all 403.
-- Update task 12 to read the stratified task 05 and 06 outputs before describing its plate evidence as location/era integrated.
 - Task 12 prioritizes 272 of 278 individuals because plate evidence is widespread. Treat this as a specificity warning, not a contamination prevalence estimate.
 - Set and document shared random seeds for reproducible permutations.
 

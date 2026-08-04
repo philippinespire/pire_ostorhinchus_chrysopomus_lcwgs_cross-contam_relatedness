@@ -56,9 +56,9 @@ Plate results remain exploratory because multiple correlated metrics are evaluat
 - Four decode mapping discrepancies involve `OcA0102311B` and `OchACat039` naming variants.
 - All 416 historical and 642 modern GenErode symlink records matched their parsed FASTQ target identifiers.
 
-## Current integrated synthesis
+## Preferred integrated synthesis
 
-Task 12 was rerun after the new analyses were added. Its headline counts were unchanged, but the script currently reads the stratified task 03 and 04 outputs and the pooled task 05 and 06 outputs. The table below therefore does not yet represent a fully location/era-stratified synthesis of all four laboratory-processing analyses.
+Task 12 integrates the location/era-stratified task 03–06 results with the pooled dilution-plate analysis and tasks 08–11. Its headline candidate counts remained unchanged after the stratified plate results were incorporated.
 
 | Summary | Individuals |
 |---|---:|
@@ -71,14 +71,14 @@ Task 12 was rerun after the new analyses were added. Its headline counts were un
 
 Evidence-source counts include 278 individuals with library-plate evidence, 230 with dilution-plate evidence, 173 with extraction-plate evidence, 65 with tissue-subsampling evidence, 27 with extraction-order evidence, 50 with laboratory-note evidence, and 3 with decode-mismatch evidence.
 
-FDR-significant group counts currently read by the integrated synthesis are:
+FDR-significant group-stratum counts in the integrated synthesis are:
 
 | Source | Tested | FDR significant |
 |---|---:|---:|
 | Tissue subsampling | 12 | 2 |
 | Extraction order | 16 | 2 |
-| Extraction plate (pooled input) | 7 | 5 |
-| Library plate (pooled input) | 6 | 6 |
+| Extraction plate | 8 | 6 |
+| Library plate | 8 | 6 |
 | Dilution plate | 3 | 3 |
 
 ## Sensitivity comparison
@@ -90,13 +90,12 @@ Relative to the pooled synthesis, location/era integration changes evidence attr
 - High-priority candidates decrease from 172 to 161.
 - Total candidates remain 272 because plate-level evidence is widespread.
 
-The stratified results are preferred because they better separate processing effects from expected location/era structure. Task 12 should be rerun after its task 05 and 06 input paths and evidence rules are updated to use the stratified plate outputs.
+The stratified results are preferred because they better separate processing effects from expected location/era structure. Incorporating the stratified plate analyses changed the extraction-plate source summary from five significant pooled plates among seven tested groups to six significant plate/location/era strata among eight tested; the library-plate summary is now six significant strata among eight tested.
 
 ## Limitations
 
 - Candidate rules remain exploratory and prioritize 97.8% of individuals, providing little specificity.
 - Plate-level significance is propagated broadly and should be replaced or supplemented with local pair-level evidence.
 - Task 05 contains unresolved duplicate-well records.
-- The current task 12 synthesis does not yet incorporate the stratified task 05 and 06 evidence.
 - Era and location can be derived from specimen identifiers when explicit metadata are unavailable; derivation assumptions must be preserved and validated.
 - Relationship-reference values are not diagnostic thresholds for contamination.

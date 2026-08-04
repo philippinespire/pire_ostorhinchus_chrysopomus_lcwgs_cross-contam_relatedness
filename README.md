@@ -32,7 +32,7 @@ source("scripts/11_generode_symlink_checks_updated_for_relatedness.R")
 source("scripts/12_contamination_evidence_summary_location_era_integrated.R")
 ```
 
-The original pooled task 03–06 and task 12 scripts remain available as sensitivity analyses. The current integrated task 12 synthesis uses stratified task 03 and 04 evidence but still reads the pooled task 05 and 06 outputs; integrating the new stratified plate evidence is a remaining analysis step.
+The original pooled task 03–06 and task 12 scripts remain available as sensitivity analyses. The preferred integrated task 12 synthesis uses the location/era-stratified task 03–06 evidence together with task 07 and the integrity checks from tasks 08–11.
 
 ## Primary stratified results
 
@@ -43,7 +43,7 @@ The original pooled task 03–06 and task 12 scripts remain available as sensiti
 | Extraction plate | 6 of 8 plate/location/era strata |
 | Library plate | 6 of 8 plate/location/era strata |
 
-The current integrated task 12 synthesis includes 278 individuals, prioritizes 272 candidates, and labels 161 as high priority. Because that synthesis still uses pooled plate evidence and library-plate evidence applies to all 278 individuals, the near-universal candidate rate indicates limited screening specificity and must not be interpreted as contamination prevalence.
+The integrated task 12 synthesis includes 278 individuals, prioritizes 272 candidates, and labels 161 as high priority. Because library-plate evidence applies to all 278 individuals, this near-universal candidate rate indicates limited screening specificity and must not be interpreted as contamination prevalence.
 
 See `RESULTS.md` for full findings and limitations.
 
@@ -76,7 +76,7 @@ See `RESULTS.md` for full findings and limitations.
 | 06 | Library-plate adjacency | Preferred stratified and pooled sensitivity analyses complete; all 587 stratified neighboring pairs had relatedness data |
 | 07 | Dilution-plate adjacency | Complete; all 403 neighboring pairs had relatedness data |
 | 08–11 | Identifier and file-integrity checks | Complete |
-| 12 | Evidence synthesis | Location/era-integrated for tasks 03–04; stratified task 05–06 integration remains |
+| 12 | Evidence synthesis | Preferred location/era-integrated and pooled sensitivity analyses complete |
 
 ## Repository structure
 

@@ -30,7 +30,7 @@ All files in this directory are generated analysis products. Each output directo
 
 ## Evidence synthesis
 
-- `TODO-12-location-era-integrated/`: preferred synthesis using stratified task 03 and 04 results and FDR-aware source summaries.
+- `TODO-12-location-era-integrated/`: preferred synthesis using stratified task 03–06 results and FDR-aware source summaries.
 - `TODO-12/`: pooled sensitivity synthesis.
 
-The current integrated synthesis prioritizes 272 of 278 individuals. This near-universal rate indicates limited screening specificity and is not an estimate of contamination prevalence. Task 12 currently uses stratified task 03–04 evidence but pooled task 05–06 evidence; fully stratified plate integration remains a follow-up step.
+The integrated synthesis prioritizes 272 of 278 individuals. This near-universal rate indicates limited screening specificity and is not an estimate of contamination prevalence.
