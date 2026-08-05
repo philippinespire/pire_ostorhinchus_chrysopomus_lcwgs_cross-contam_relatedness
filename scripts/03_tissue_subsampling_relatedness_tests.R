@@ -17,7 +17,7 @@ output_dir <- file.path("output", "TODO-03")
 relatedness_dir <- file.path("output", "relatedness")
 dir.create(output_dir, showWarnings = FALSE, recursive = TRUE)
 
-n_permutations <- 1000
+n_permutations <- 10000
 
 # Thresholds are descriptive only:
 # 0.125 is approximately the expected relatedness of first cousins.

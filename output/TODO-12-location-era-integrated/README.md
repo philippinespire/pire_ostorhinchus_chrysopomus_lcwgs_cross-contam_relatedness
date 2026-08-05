@@ -20,12 +20,12 @@ FDR-significant group-stratum counts:
 | Source | Tested | FDR significant |
 |---|---:|---:|
 | Tissue subsampling | 12 | 2 |
-| Extraction order | 16 | 2 |
+| Extraction order | 16 | 1 |
 | Extraction plate | 8 | 6 |
 | Library plate | 8 | 6 |
 | Dilution plate | 3 | 3 |
 
-Compared with the pooled synthesis, tissue-subsampling evidence decreases from 74 to 65 individuals, extraction-order evidence decreases from 74 to 27, and high-priority candidates decrease from 172 to 161.
+Compared with the pooled synthesis, tissue-subsampling evidence decreases from 83 to 65 individuals, extraction-order evidence decreases from 74 to 15, and high-priority candidates decrease from 175 to 161.
 
 ## Interpretation
 

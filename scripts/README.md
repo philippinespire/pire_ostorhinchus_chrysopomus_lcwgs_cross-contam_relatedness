@@ -25,6 +25,7 @@ Run scripts from the repository root. The location/era-stratified variants are p
 - Observed adjacent pairs must belong to the same era and location.
 - Task 03 establishes adjacency from all 350 tissues in `data/och_extractions_only.xlsx` before restricting to sequenced individuals, so omitted tissues cannot be bridged.
 - Permutations preserve processing batch, era, and location.
+- All active task 03–07 analyses use 10,000 permutations and the shared random seed `123`.
 - Batch-stratum enrichment p-values receive Benjamini–Hochberg FDR correction.
 - Person-by-location/era summary tables aggregate evidence across batches while retaining the stratum.
 - Plate analyses preserve plate identity while testing neighboring wells within location/era strata.
@@ -37,7 +38,7 @@ Run scripts from the repository root. The location/era-stratified variants are p
 - Stratified task 06 has relatedness for all 587 reconstructed neighboring pairs; task 07 has all 403.
 - Corrected task 03 retains 241 physical sequenced adjacencies and prevents 24 post-filter bridges.
 - Task 12 prioritizes 272 of 278 individuals because plate evidence is widespread. Treat this as a specificity warning, not a contamination prevalence estimate.
-- Set and document shared random seeds for reproducible permutations.
+- The 10,000-permutation outputs were regenerated with the documented shared seed `123`.
 
 ## Historical scripts
 

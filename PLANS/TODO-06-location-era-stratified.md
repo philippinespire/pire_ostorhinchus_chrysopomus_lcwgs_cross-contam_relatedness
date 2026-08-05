@@ -12,7 +12,7 @@ Test whether neighboring library-plate wells have greater pairwise relatedness t
 2. Assign era and location from metadata or recognized specimen codes.
 3. Construct four-neighbor pairs within each plate and location/era stratum.
 4. Attach pairwise relatedness and calculate mean, median, maximum, and threshold proportions.
-5. Permute specimen placement within each plate/location/era stratum.
+5. Run 10,000 specimen-placement permutations within each plate/location/era stratum using the fixed seed `123`.
 6. Calculate empirical enrichment p-values and Benjamini–Hochberg FDR-adjusted q-values.
 7. Export observed pairs, null distributions, diagnostics, summaries, and figures.
 

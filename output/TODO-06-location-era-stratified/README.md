@@ -1,6 +1,6 @@
 # Task 06 — library-plate adjacency by location and era
 
-This preferred analysis tests whether specimens in neighboring library-plate wells are more related than expected when placement is permuted within the same plate, era, and location. Benjamini–Hochberg q-values control the false discovery rate across tested strata for each metric.
+This preferred analysis tests whether specimens in neighboring library-plate wells are more related than expected across 10,000 placement permutations within the same plate, era, and location using the fixed seed `123`. Benjamini–Hochberg q-values control the false discovery rate across tested strata for each metric.
 
 ## Result summary
 

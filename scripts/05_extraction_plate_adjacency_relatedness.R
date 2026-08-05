@@ -15,7 +15,7 @@ output_dir <- file.path("output", "TODO-05")
 relatedness_dir <- file.path("output", "relatedness")
 dir.create(output_dir, showWarnings = FALSE, recursive = TRUE)
 
-n_permutations <- 1000
+n_permutations <- 10000
 relatedness_threshold_low <- 0.125
 relatedness_threshold_high <- 0.25
 

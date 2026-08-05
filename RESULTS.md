@@ -4,14 +4,16 @@
 
 These results screen for possible cross-contamination, sample duplication, or sample misassignment. They do not establish that any specimen is contaminated. Location/era-stratified analyses are treated as primary; pooled analyses are retained as sensitivity results.
 
+All active task 03–07 permutation analyses use 10,000 permutations with `set.seed(123)`. This improves empirical p-value resolution while leaving observed pairs and observed relatedness unchanged.
+
 ## Primary tissue-subsampling analysis
 
 The stratified analysis included all 278 individuals with no missing subsampling date, subsampler, era, location, or source-order assignments. Adjacency was reconstructed from all 350 tissues in `data/och_extractions_only.xlsx` before restricting to sequenced individuals. Seventy-two source tissues were not sequenced, and preserving their positions prevented 24 post-filter bridges. The corrected analysis retained 241 physically adjacent sequenced pairs. Comparisons and permutations were constrained within batch, era, and location.
 
 FDR-significant batch strata were:
 
-- `2022-02-14 | Hunter_Martin | contemporary | TUM`: mean and median adjacent relatedness (both `q = 0.02398`).
-- `2022-09-22 | John_Schaefer | historical | CAN`: mean adjacent relatedness (`q = 0.01199`).
+- `2022-02-14 | Hunter_Martin | contemporary | TUM`: mean (`q = 0.01440`) and median (`q = 0.01920`) adjacent relatedness.
+- `2022-09-22 | John_Schaefer | historical | CAN`: mean adjacent relatedness (`q = 0.01080`).
 
 In the pooled subsampler-by-location/era summary, `John_Schaefer | historical | CAN` remained FDR significant.
 
@@ -19,12 +21,9 @@ In the pooled subsampler-by-location/era summary, `John_Schaefer | historical | 
 
 The stratified analysis included all 278 individuals with no missing extraction date, tube stuffer, era, or location assignments.
 
-FDR-significant batch strata were:
+The only FDR-significant batch stratum was `2022-11-09 | John_Schaefer | historical | TUM` for mean adjacent relatedness (`q = 0.02720`). The effect also remained significant in the pooled tube-stuffer-by-location/era summary (`q = 0.02380`).
 
-- `2022-10-05 | Chandy_Jablonski | historical | CAN`: mean adjacent relatedness (`q = 0.04795`).
-- `2022-11-09 | John_Schaefer | historical | TUM`: mean adjacent relatedness (`q = 0.01598`).
-
-Both effects also remained significant in the pooled tube-stuffer-by-location/era summaries.
+The mean-relatedness result for `2022-10-05 | Chandy_Jablonski | historical | CAN` remained nominally significant (`p = 0.00970`) but no longer passed FDR correction (`q = 0.07759`; previously `q = 0.04795` with 1,000 permutations).
 
 ## Primary plate-adjacency analyses
 
@@ -35,7 +34,7 @@ Both effects also remained significant in the pooled tube-stuffer-by-location/er
 
 ### Extraction plates
 
-FDR-significant results occurred in `Mix-A_005 | historical | CAN` (mean and median), `Mix-C_005 | contemporary | TUM` (mean and median), `Mix-C_008 | contemporary | TUM` (median), `Mix-C_010 | contemporary | CAT` (median), `Och-A_001 | historical | CAT` (mean and median), and `Och-A_001 | historical | TUM` (mean and median). Neither `Och-C_001 | contemporary | BUR` nor `Och-C_002 | contemporary | CAT` was FDR significant.
+FDR-significant results occurred in `Mix-A_005 | historical | CAN` (mean and median), `Mix-C_005 | contemporary | TUM` (mean and median), `Mix-C_008 | contemporary | TUM` (median), `Mix-C_010 | contemporary | CAT` (median), `Och-A_001 | historical | CAT` (mean and median), and `Och-A_001 | historical | TUM` (median). Neither `Och-C_001 | contemporary | BUR` nor `Och-C_002 | contemporary | CAT` was FDR significant. The `Och-A_001 | historical | TUM` mean result remained nominally significant but its q-value increased from `0.04995` to `0.05639`.
 
 The extraction-plate diagnostics report no missing era/location assignments or plate individuals missing from the relatedness data. They also report 77 duplicate well records and 1,065 metadata records without usable plate coordinates, so the reconstructed plate subset and duplicate-well handling require review.
 
@@ -69,14 +68,14 @@ Task 12 integrates the location/era-stratified task 03–06 results with the poo
 | Prioritized candidates | 272 |
 | High-priority candidates | 161 |
 
-Evidence-source counts include 278 individuals with library-plate evidence, 230 with dilution-plate evidence, 173 with extraction-plate evidence, 65 with tissue-subsampling evidence, 27 with extraction-order evidence, 50 with laboratory-note evidence, and 3 with decode-mismatch evidence.
+Evidence-source counts include 278 individuals with library-plate evidence, 230 with dilution-plate evidence, 173 with extraction-plate evidence, 65 with tissue-subsampling evidence, 15 with extraction-order evidence, 50 with laboratory-note evidence, and 3 with decode-mismatch evidence.
 
 FDR-significant group-stratum counts in the integrated synthesis are:
 
 | Source | Tested | FDR significant |
 |---|---:|---:|
 | Tissue subsampling | 12 | 2 |
-| Extraction order | 16 | 2 |
+| Extraction order | 16 | 1 |
 | Extraction plate | 8 | 6 |
 | Library plate | 8 | 6 |
 | Dilution plate | 3 | 3 |
@@ -85,9 +84,9 @@ FDR-significant group-stratum counts in the integrated synthesis are:
 
 Relative to the pooled synthesis, location/era integration changes evidence attribution:
 
-- Tissue-subsampling evidence decreases from 74 to 65 individuals.
-- Extraction-order evidence decreases from 74 to 27.
-- High-priority candidates decrease from 172 to 161.
+- Tissue-subsampling evidence decreases from 83 to 65 individuals.
+- Extraction-order evidence decreases from 74 to 15.
+- High-priority candidates decrease from 175 to 161.
 - Total candidates remain 272 because plate-level evidence is widespread.
 
 The stratified results are preferred because they better separate processing effects from expected location/era structure. Incorporating the stratified plate analyses changed the extraction-plate source summary from five significant pooled plates among seven tested groups to six significant plate/location/era strata among eight tested; the library-plate summary is now six significant strata among eight tested.
