@@ -17,7 +17,7 @@ Test whether specimens adjacent in tissue-subsampling order have greater pairwis
 1. Reconstruct specimen-number order within date, subsampler, and population groups from the complete 350-tissue source table.
 2. Define physical adjacency before restricting to sequenced individuals, so an omitted tissue breaks adjacency rather than joining its neighbors.
 3. Retain only source-adjacent pairs whose endpoints both have relatedness data.
-4. Compare observed summaries with at least 1,000 within-event permutations.
+4. Compare observed summaries with 10,000 within-event permutations using the fixed seed `123`.
 5. Export observed pairs, metrics, null distributions, empirical p-values, and plots.
 
 Values near `0.125` and `0.25` may be displayed as approximate relationship references but are not contamination thresholds.

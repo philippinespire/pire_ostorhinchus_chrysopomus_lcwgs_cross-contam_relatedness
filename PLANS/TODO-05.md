@@ -18,7 +18,7 @@ Test whether specimens in neighboring extraction-plate wells have greater pairwi
 2. Validate plate coordinates and report duplicated or missing wells.
 3. Define four-neighbor adjacency within each plate.
 4. Attach pairwise relatedness to observed neighboring specimens.
-5. Shuffle specimen placement within each plate to form a permutation baseline.
+5. Run 10,000 specimen-placement permutations within each plate using the fixed seed `123`.
 6. Report per-plate observed statistics, empirical p-values, adjacent pairs, diagnostics, and heatmaps.
 
 ## Output location

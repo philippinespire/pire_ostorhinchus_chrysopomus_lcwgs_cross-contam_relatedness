@@ -1,11 +1,11 @@
 evidence_source,n_individuals
 any_evidence,278
-high_relatedness_pair,156
+high_relatedness_pair,155
 very_high_relatedness_pair,21
 candidate_individuals,272
-high_priority_candidates,172
+high_priority_candidates,175
 total_individuals,278
-tissue_subsampling,74
+tissue_subsampling,83
 extraction_order,74
 extraction_plate,173
 library_plate,278

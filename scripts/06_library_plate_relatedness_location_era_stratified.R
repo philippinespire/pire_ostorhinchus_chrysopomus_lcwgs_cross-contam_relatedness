@@ -27,7 +27,7 @@ dir.create(
   recursive = TRUE
 )
 
-n_permutations <- 1000
+n_permutations <- 10000
 p_value_threshold <- 0.05
 relatedness_threshold_low <- 0.125
 relatedness_threshold_high <- 0.25

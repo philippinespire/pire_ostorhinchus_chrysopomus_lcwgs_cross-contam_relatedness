@@ -16,7 +16,7 @@ Test whether specimens adjacent in DNA-extraction order have greater pairwise re
 1. Group samples by extraction date and tube stuffer.
 2. Reconstruct the documented extraction order.
 3. Look up relatedness for adjacent pairs.
-4. Compare observed summaries with at least 1,000 within-event permutations.
+4. Compare observed summaries with 10,000 within-event permutations using the fixed seed `123`.
 5. Export observed pairs, metrics, null distributions, empirical p-values, and plots.
 
 Values near `0.125` and `0.25` are descriptive relationship references, not contamination thresholds.

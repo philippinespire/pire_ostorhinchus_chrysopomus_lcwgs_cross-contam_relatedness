@@ -18,7 +18,7 @@ Test whether specimens in neighboring library-plate wells have greater pairwise 
 2. Reconcile library specimens to the sample keys used in the pairwise relatedness table.
 3. Diagnose invalid, missing, and duplicate wells.
 4. Define four-neighbor adjacency within each plate.
-5. Compare observed neighbor relatedness with within-plate permutations.
+5. Compare observed neighbor relatedness with 10,000 within-plate permutations using the fixed seed `123`.
 6. Export observed pairs, metrics, null distributions, empirical p-values, diagnostics, and plate maps.
 
 ## Output location

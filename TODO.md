@@ -29,6 +29,7 @@ Determine whether unexpectedly elevated pairwise relatedness is associated with 
 - [x] Run library-plate tests within location/era strata and calculate FDR-adjusted results.
 - [x] Integrate stratified task 05 and 06 evidence into task 12 and regenerate the synthesis.
 - [x] Correct task 03 adjacency so unsequenced tissues are not bridged; retain the complete-source order and export omission diagnostics.
+- [x] Standardize all active task 03–07 permutation tests at 10,000 permutations with fixed random seeds and regenerate downstream task 12 results.
 
 Stratified task 06 has relatedness for all 587 reconstructed within-stratum neighboring pairs, and task 07 has relatedness for all 403 neighboring pairs.
 
@@ -42,6 +43,6 @@ Stratified task 06 has relatedness for all 587 reconstructed within-stratum neig
 - [ ] Decide whether plate-level significance should flag every individual on a plate or require pair-level/local supporting evidence.
 - [ ] Harmonize scripts 01–02 with the canonical `output/relatedness/` paths.
 - [ ] Separate active relatedness scripts from legacy admixture scripts and standardize filenames.
-- [ ] Record R and package versions, set shared random seeds, and add an end-to-end workflow driver.
+- [ ] Record R and package versions and add an end-to-end workflow driver; active task 03–07 permutation scripts already use the shared seed `123`.
 
 Detailed task documentation is in `PLANS/TODO-01.md` through `PLANS/TODO-12.md`.
