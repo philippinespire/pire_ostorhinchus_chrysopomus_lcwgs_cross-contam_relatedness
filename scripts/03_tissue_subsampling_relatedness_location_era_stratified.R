@@ -5,6 +5,7 @@ if (dir.exists("r_libs")) {
 
 library(dplyr)
 library(readr)
+library(readxl)
 library(stringr)
 library(purrr)
 library(tidyr)
@@ -98,6 +99,10 @@ relatedness_path <- file.path(
   relatedness_dir,
   "ngsremix_relatedness_pairs.csv"
 )
+subsampling_source_path <- file.path(
+  "data",
+  "och_extractions_only.xlsx"
+)
 
 if (!file.exists(metadata_path)) {
   stop("Metadata file not found: ", metadata_path)
@@ -105,6 +110,10 @@ if (!file.exists(metadata_path)) {
 
 if (!file.exists(relatedness_path)) {
   stop("Relatedness file not found: ", relatedness_path)
+}
+
+if (!file.exists(subsampling_source_path)) {
+  stop("Subsampling source file not found: ", subsampling_source_path)
 }
 
 metadata_raw <- read_csv(
@@ -116,6 +125,8 @@ relatedness_raw <- read_csv(
   relatedness_path,
   show_col_types = FALSE
 )
+
+subsampling_source_raw <- read_excel(subsampling_source_path)
 
 metadata_required <- c(
   "sample",
@@ -131,10 +142,20 @@ relatedness_required <- c(
   "relatedness"
 )
 
+subsampling_source_required <- c(
+  "individual_id",
+  "date_subsampling",
+  "subsampler"
+)
+
 missing_metadata <- setdiff(metadata_required, names(metadata_raw))
 missing_relatedness <- setdiff(
   relatedness_required,
   names(relatedness_raw)
+)
+missing_subsampling_source <- setdiff(
+  subsampling_source_required,
+  names(subsampling_source_raw)
 )
 
 if (length(missing_metadata) > 0) {
@@ -148,6 +169,13 @@ if (length(missing_relatedness) > 0) {
   stop(
     "Relatedness data are missing required column(s): ",
     paste(missing_relatedness, collapse = ", ")
+  )
+}
+
+if (length(missing_subsampling_source) > 0) {
+  stop(
+    "Subsampling source is missing required column(s): ",
+    paste(missing_subsampling_source, collapse = ", ")
   )
 }
 
@@ -209,6 +237,246 @@ metadata_key <- metadata_raw %>%
   ) %>%
   distinct(individual_key, .keep_all = TRUE)
 
+#### RECONSTRUCT SUBSAMPLING ORDER BEFORE SEQUENCING FILTER ####
+# Issue #10: adjacency must be established from the complete tissue-processing
+# source, not after restricting to sequenced individuals. The issue reviewer
+# confirmed that specimen-number order is appropriate within a date,
+# subsampler, and population (era/location) group.
+subsampling_source <- subsampling_source_raw %>%
+  mutate(source_row = row_number()) %>%
+  transmute(
+    source_row,
+    individual_id = clean_text(individual_id),
+    individual_key = normalize_individual_key(individual_id),
+    date_subsampling = clean_text(date_subsampling),
+    subsampler = clean_text(subsampler)
+  ) %>%
+  mutate(
+    date_subsampling_date = as.Date(
+      str_sub(date_subsampling, 1, 10)
+    ),
+    individual_num = suppressWarnings(
+      as.integer(str_extract(individual_key, "[0-9]+$"))
+    ),
+    population_code = str_extract(
+      individual_key,
+      "^[AC][A-Z]+(?=[0-9])"
+    ),
+    era = case_when(
+      str_starts(population_code, "A") ~ "historical",
+      str_starts(population_code, "C") ~ "contemporary",
+      TRUE ~ NA_character_
+    ),
+    location = str_remove(population_code, "^[AC]"),
+    location_era = paste(era, location, sep = "|")
+  )
+
+duplicate_source_keys <- subsampling_source %>%
+  filter(!is.na(individual_key)) %>%
+  count(individual_key, name = "n_source_records") %>%
+  filter(n_source_records > 1)
+
+if (nrow(duplicate_source_keys) > 0) {
+  stop(
+    "Subsampling source contains duplicate individual IDs: ",
+    paste(head(duplicate_source_keys$individual_key, 10), collapse = ", ")
+  )
+}
+
+subsampling_order <- subsampling_source %>%
+  filter(
+    !is.na(individual_key),
+    !is.na(date_subsampling_date),
+    !is.na(subsampler),
+    !is.na(population_code),
+    !is.na(individual_num)
+  ) %>%
+  group_by(
+    date_subsampling_date,
+    subsampler,
+    population_code,
+    era,
+    location,
+    location_era
+  ) %>%
+  arrange(individual_num, individual_key, .by_group = TRUE) %>%
+  mutate(
+    subsampling_order = row_number(),
+    previous_source_individual = lag(individual_key),
+    next_source_individual = lead(individual_key),
+    order_source = paste0(
+      "specimen_number_within_date_subsampler_population;",
+      "data/och_extractions_only.xlsx"
+    ),
+    order_verified = TRUE
+  ) %>%
+  ungroup()
+
+source_physical_pairs <- subsampling_order %>%
+  group_by(
+    date_subsampling_date,
+    subsampler,
+    population_code,
+    era,
+    location,
+    location_era
+  ) %>%
+  arrange(subsampling_order, .by_group = TRUE) %>%
+  mutate(
+    individual_key2 = lead(individual_key),
+    subsampling_order2 = lead(subsampling_order),
+    source_row2 = lead(source_row)
+  ) %>%
+  ungroup() %>%
+  filter(!is.na(individual_key2)) %>%
+  transmute(
+    date_subsampling_date,
+    subsampler,
+    population_code,
+    era,
+    location,
+    location_era,
+    subsampling_order1 = subsampling_order,
+    subsampling_order2,
+    source_row1 = source_row,
+    source_row2,
+    individual_key1 = individual_key,
+    individual_key2,
+    pair_id = paste(
+      pmin(individual_key1, individual_key2),
+      pmax(individual_key1, individual_key2),
+      sep = "||"
+    )
+  )
+
+sequenced_physical_pairs <- source_physical_pairs %>%
+  filter(
+    individual_key1 %in% metadata_key$individual_key,
+    individual_key2 %in% metadata_key$individual_key
+  )
+
+omitted_tissues <- subsampling_order %>%
+  filter(!individual_key %in% metadata_key$individual_key) %>%
+  select(
+    date_subsampling_date,
+    subsampler,
+    population_code,
+    era,
+    location,
+    location_era,
+    subsampling_order,
+    source_row,
+    individual_key,
+    previous_source_individual,
+    next_source_individual,
+    order_source,
+    order_verified
+  )
+
+# Reproduce the former post-filter adjacency solely for diagnostics. These
+# pairs are not used in the corrected analysis.
+legacy_pairs <- metadata_key %>%
+  filter(
+    !is.na(date_subsampling_date),
+    !is.na(subsampler),
+    !is.na(era),
+    !is.na(location)
+  ) %>%
+  group_by(date_subsampling_date, subsampler) %>%
+  arrange(
+    individual_num,
+    individual_id,
+    individual_key,
+    .by_group = TRUE
+  ) %>%
+  mutate(
+    individual_key2 = lead(individual_key),
+    era2 = lead(era),
+    location2 = lead(location)
+  ) %>%
+  ungroup() %>%
+  filter(
+    !is.na(individual_key2),
+    era == era2,
+    location == location2
+  ) %>%
+  transmute(
+    date_subsampling_date,
+    subsampler,
+    era,
+    location,
+    location_era,
+    individual_key1 = individual_key,
+    individual_key2,
+    pair_id = paste(
+      pmin(individual_key1, individual_key2),
+      pmax(individual_key1, individual_key2),
+      sep = "||"
+    )
+  )
+
+prevented_bridged_pairs <- legacy_pairs %>%
+  anti_join(
+    sequenced_physical_pairs %>% select(pair_id),
+    by = "pair_id"
+  ) %>%
+  left_join(
+    subsampling_order %>%
+      select(
+        individual_key1 = individual_key,
+        population_code,
+        subsampling_order1 = subsampling_order,
+        source_row1 = source_row
+      ),
+    by = "individual_key1"
+  ) %>%
+  left_join(
+    subsampling_order %>%
+      select(
+        individual_key2 = individual_key,
+        subsampling_order2 = subsampling_order,
+        source_row2 = source_row
+      ),
+    by = "individual_key2"
+  ) %>%
+  mutate(
+    n_omitted_tissues_between =
+      abs(subsampling_order2 - subsampling_order1) - 1L,
+    omitted_individuals = pmap_chr(
+      list(
+        date_subsampling_date,
+        subsampler,
+        population_code,
+        pmin(subsampling_order1, subsampling_order2),
+        pmax(subsampling_order1, subsampling_order2)
+      ),
+      function(
+        date_value,
+        subsampler_value,
+        population_value,
+        order_min,
+        order_max
+      ) {
+        subsampling_order %>%
+          filter(
+            date_subsampling_date == date_value,
+            subsampler == subsampler_value,
+            population_code == population_value,
+            subsampling_order > order_min,
+            subsampling_order < order_max
+          ) %>%
+          pull(individual_key) %>%
+          paste(collapse = ";")
+      }
+    )
+  ) %>%
+  arrange(
+    date_subsampling_date,
+    subsampler,
+    population_code,
+    subsampling_order1
+  )
+
 metadata_diagnostics <- bind_rows(
   tibble(
     diagnostic = "individuals_in_metadata",
@@ -255,24 +523,91 @@ metadata_diagnostics <- bind_rows(
       ),
       collapse = ";"
     )
+  ),
+  tibble(
+    diagnostic = "tissues_in_complete_subsampling_source",
+    count = nrow(subsampling_order),
+    examples = ""
+  ),
+  tibble(
+    diagnostic = "source_physical_adjacent_pairs",
+    count = nrow(source_physical_pairs),
+    examples = ""
+  ),
+  tibble(
+    diagnostic = "sequenced_physical_adjacent_pairs_retained",
+    count = nrow(sequenced_physical_pairs),
+    examples = ""
+  ),
+  tibble(
+    diagnostic = "sequenced_individuals_missing_source_order",
+    count = sum(
+      !metadata_key$individual_key %in% subsampling_order$individual_key
+    ),
+    examples = paste(
+      head(
+        metadata_key$individual_key[
+          !metadata_key$individual_key %in%
+            subsampling_order$individual_key
+        ],
+        10
+      ),
+      collapse = ";"
+    )
+  ),
+  tibble(
+    diagnostic = "source_tissues_omitted_from_sequenced_analysis",
+    count = nrow(omitted_tissues),
+    examples = paste(
+      head(omitted_tissues$individual_key, 10),
+      collapse = ";"
+    )
+  ),
+  tibble(
+    diagnostic = "post_filter_bridged_pairs_prevented",
+    count = nrow(prevented_bridged_pairs),
+    examples = paste(
+      head(prevented_bridged_pairs$pair_id, 10),
+      collapse = ";"
+    )
   )
 )
 
 analysis_metadata <- metadata_key %>%
+  left_join(
+    subsampling_order %>%
+      select(
+        individual_key,
+        subsampling_order,
+        source_row,
+        order_source,
+        order_verified
+      ),
+    by = "individual_key"
+  ) %>%
+  mutate(
+    missing_order_reason = if_else(
+      is.na(subsampling_order),
+      "not_found_in_complete_subsampling_source",
+      NA_character_
+    )
+  ) %>%
   filter(
     !is.na(date_subsampling_date),
     !is.na(subsampler),
     !is.na(era),
-    !is.na(location)
+    !is.na(location),
+    !is.na(subsampling_order)
   ) %>%
   group_by(date_subsampling_date, subsampler) %>%
   arrange(
-    individual_num,
+    population_code,
+    subsampling_order,
     individual_id,
     individual_key,
     .by_group = TRUE
   ) %>%
-  mutate(processing_position = row_number()) %>%
+  mutate(processing_position = subsampling_order) %>%
   ungroup()
 
 #### BUILD UNDIRECTED RELATEDNESS LOOKUP ####
@@ -377,7 +712,7 @@ metrics_from_pair_index <- function(keys, pair_index) {
 #### STRATIFIED BATCH ANALYSIS ####
 analyze_subsampling_batch <- function(batch_df, batch_index) {
   batch_df <- batch_df %>%
-    arrange(processing_position)
+    arrange(population_code, processing_position)
   
   date_value <- batch_df$date_subsampling_date[1]
   subsampler_value <- batch_df$subsampler[1]
@@ -391,7 +726,13 @@ analyze_subsampling_batch <- function(batch_df, batch_index) {
     tibble(
       source_index = seq_len(nrow(batch_df) - 1L),
       neighbor_index = seq.int(2L, nrow(batch_df))
-    )
+    ) %>%
+      filter(
+        batch_df$population_code[source_index] ==
+          batch_df$population_code[neighbor_index],
+        batch_df$subsampling_order[neighbor_index] ==
+          batch_df$subsampling_order[source_index] + 1L
+      )
   } else {
     tibble(
       source_index = integer(),
@@ -455,8 +796,24 @@ analyze_subsampling_batch <- function(batch_df, batch_index) {
         era = stratum$era,
         location = stratum$location,
         location_era = stratum$location_era,
-        processing_position1 = pair_index$source_index,
-        processing_position2 = pair_index$neighbor_index,
+        processing_position1 = batch_df$subsampling_order[
+          pair_index$source_index
+        ],
+        processing_position2 = batch_df$subsampling_order[
+          pair_index$neighbor_index
+        ],
+        source_row1 = batch_df$source_row[
+          pair_index$source_index
+        ],
+        source_row2 = batch_df$source_row[
+          pair_index$neighbor_index
+        ],
+        order_source = batch_df$order_source[
+          pair_index$source_index
+        ],
+        order_verified =
+          batch_df$order_verified[pair_index$source_index] &
+          batch_df$order_verified[pair_index$neighbor_index],
         individual_key1 = batch_df$individual_key[
           pair_index$source_index
         ],
@@ -772,6 +1129,22 @@ write_csv(
   file.path(
     output_dir,
     "tissue_subsampling_location_era_diagnostics.csv"
+  )
+)
+
+write_csv(
+  omitted_tissues,
+  file.path(
+    output_dir,
+    "tissue_subsampling_location_era_omitted_tissues.csv"
+  )
+)
+
+write_csv(
+  prevented_bridged_pairs,
+  file.path(
+    output_dir,
+    "tissue_subsampling_location_era_prevented_bridged_pairs.csv"
   )
 )
 

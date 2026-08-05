@@ -1,8 +1,8 @@
 subsampler,era,location,location_era,n_batches,n_individuals,n_adjacent_pairs,n_adjacent_pairs_with_data,metric,observed_value,permutation_mean,permutation_sd,enrichment_p_value,two_sided_p_value,enrichment_q_value,enrichment_flag,enrichment_fdr_flag,observed_minus_permuted,sufficient_pairs
-David_Baker,contemporary,BUR,contemporary|BUR,1,35,34,34,adjacent_relatedness_mean,0.16680492647058823,0.16782920745588234,0.0024701220185259173,0.5954045954045954,0.7182817182817183,0.5954045954045954,FALSE,FALSE,-0.0010242809852941126,TRUE
-Gabe_Salomon,contemporary,BUR,contemporary|BUR,1,29,28,28,adjacent_relatedness_mean,0.115556875,0.11830832244642857,0.009453957618062217,0.5484515484515484,0.8251748251748252,0.5954045954045954,FALSE,FALSE,-0.002751447446428565,TRUE
-Gabe_Salomon,contemporary,CAT,contemporary|CAT,3,63,60,60,adjacent_relatedness_mean,NA,NA,NA,NA,NA,NA,FALSE,FALSE,NA,TRUE
-Hunter_Martin,contemporary,TUM,contemporary|TUM,2,50,48,48,adjacent_relatedness_mean,NA,NA,NA,NA,NA,NA,FALSE,FALSE,NA,TRUE
+David_Baker,contemporary,BUR,contemporary|BUR,1,35,30,30,adjacent_relatedness_mean,0.1641466,0.16787357463333333,0.0033145206888095316,0.8581418581418582,0.2857142857142857,0.8931068931068931,FALSE,FALSE,-0.0037269746333333242,TRUE
+Gabe_Salomon,contemporary,BUR,contemporary|BUR,1,29,21,21,adjacent_relatedness_mean,0.10123485714285715,0.11831219259523809,0.013566218624986439,0.8931068931068931,0.21878121878121878,0.8931068931068931,FALSE,FALSE,-0.017077335452380937,TRUE
+Gabe_Salomon,contemporary,CAT,contemporary|CAT,3,63,48,48,adjacent_relatedness_mean,NA,NA,NA,NA,NA,NA,FALSE,FALSE,NA,TRUE
+Hunter_Martin,contemporary,TUM,contemporary|TUM,2,50,47,47,adjacent_relatedness_mean,NA,NA,NA,NA,NA,NA,FALSE,FALSE,NA,TRUE
 John_Schaefer,historical,CAN,historical|CAN,1,24,23,23,adjacent_relatedness_mean,0.11806456521739131,0.09809537871739131,0.005206369360724486,9.99000999000999e-4,9.99000999000999e-4,0.003996003996003996,TRUE,TRUE,0.0199691865,TRUE
 John_Schaefer,historical,CAT,historical|CAT,2,41,39,39,adjacent_relatedness_mean,NA,NA,NA,NA,NA,NA,FALSE,FALSE,NA,TRUE
 David_Baker,historical,TUM,historical|TUM,1,12,11,11,adjacent_relatedness_mean,0.04590781818181819,0.036632410454545454,0.006595341556366572,0.08791208791208792,0.15984015984015984,0.17582417582417584,FALSE,FALSE,0.009275407727272734,TRUE

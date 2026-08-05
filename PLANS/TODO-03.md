@@ -10,12 +10,13 @@ Test whether specimens adjacent in tissue-subsampling order have greater pairwis
 
 - `output/relatedness/relatedness_master_metadata.csv`
 - `output/relatedness/ngsremix_relatedness_pairs.csv`
+- `data/och_extractions_only.xlsx`
 
 ## Method
 
-1. Group samples by subsampling date and subsampler.
-2. Reconstruct the documented order without inventing an order for missing identifiers.
-3. Look up relatedness for each adjacent pair.
+1. Reconstruct specimen-number order within date, subsampler, and population groups from the complete 350-tissue source table.
+2. Define physical adjacency before restricting to sequenced individuals, so an omitted tissue breaks adjacency rather than joining its neighbors.
+3. Retain only source-adjacent pairs whose endpoints both have relatedness data.
 4. Compare observed summaries with at least 1,000 within-event permutations.
 5. Export observed pairs, metrics, null distributions, empirical p-values, and plots.
 
@@ -29,4 +30,4 @@ Small groups, missing pair estimates, duplicate identifiers, and unmatched sampl
 
 ## Observed result
 
-At least two subsampling groups had unadjusted two-sided permutation p-values below 0.05 for a relatedness metric: `2022-02-14|Hunter_Martin` and `2022-09-22|John_Schaefer`. These are exploratory because multiple groups and metrics were tested.
+The corrected analysis retains 241 physically adjacent sequenced pairs and excludes 24 pairs that previously bridged one or more unsequenced tissues. At least two subsampling groups have unadjusted two-sided permutation p-values below 0.05 for a relatedness metric: `2022-02-14|Hunter_Martin` and `2022-09-22|John_Schaefer`. These are exploratory because multiple groups and metrics were tested.

@@ -10,12 +10,13 @@ Relatedness may differ naturally among locations and eras. Restricting adjacency
 
 - `output/relatedness/relatedness_master_metadata.csv`
 - `output/relatedness/ngsremix_relatedness_pairs.csv`
+- `data/och_extractions_only.xlsx`
 
 ## Method
 
-1. Use metadata era/location fields when available; otherwise derive them from recognized specimen codes.
-2. Group specimens by subsampling date and subsampler.
-3. Retain physically adjacent pairs only when both specimens share an era and location.
+1. Reconstruct specimen-number order within date, subsampler, and population groups from the complete 350-tissue source table.
+2. Define adjacency before restricting to sequenced individuals, so an omitted tissue breaks adjacency.
+3. Retain source-adjacent sequenced pairs only when both specimens share an era and location.
 4. Permute order within batch and location/era stratum.
 5. Calculate empirical enrichment and two-sided p-values.
 6. Apply Benjamini–Hochberg correction to enrichment p-values.
@@ -27,11 +28,11 @@ Relatedness may differ naturally among locations and eras. Restricting adjacency
 
 ## Result
 
-All 278 individuals had complete subsampling date, subsampler, era, and location assignments.
+All 278 individuals had complete subsampling date, subsampler, era, location, and source-order assignments. Of 350 tissues in the complete source, 72 were omitted from the sequenced analysis. Preserving those source positions excludes 24 post-filter bridges and retains 241 physical sequenced adjacencies.
 
 FDR-significant batch strata were:
 
-- `2022-02-14 | Hunter_Martin | contemporary | TUM`: mean (`q = 0.02997`) and median (`q = 0.02398`) adjacent relatedness.
+- `2022-02-14 | Hunter_Martin | contemporary | TUM`: mean and median adjacent relatedness (both `q = 0.02398`).
 - `2022-09-22 | John_Schaefer | historical | CAN`: mean adjacent relatedness (`q = 0.01199`).
 
 In the pooled subsampler-by-location/era summary, `John_Schaefer | historical | CAN` remained FDR significant.
