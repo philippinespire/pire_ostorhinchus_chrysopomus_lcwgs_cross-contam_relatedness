@@ -5,6 +5,7 @@ if (dir.exists("r_libs")) {
 
 library(dplyr)
 library(readr)
+library(readxl)
 library(stringr)
 library(purrr)
 library(tidyr)
@@ -24,6 +25,20 @@ n_permutations <- 1000
 relatedness_threshold_low <- 0.125
 relatedness_threshold_high <- 0.25
 
+clean_text <- function(x) {
+  x <- str_squish(as.character(x))
+  na_if(x, "")
+}
+
+normalize_individual_key <- function(x) {
+  x <- clean_text(x)
+  normalized <- x %>%
+    str_to_upper() %>%
+    str_replace_all("[^A-Z0-9]", "") %>%
+    str_remove("^OCH")
+  na_if(normalized, "")
+}
+
 #### LOAD INPUTS ####
 metadata_raw <- readr::read_csv(
   file.path(relatedness_dir, "relatedness_master_metadata.csv"),
@@ -33,6 +48,10 @@ metadata_raw <- readr::read_csv(
 relatedness_raw <- readr::read_csv(
   file.path(relatedness_dir, "ngsremix_relatedness_pairs.csv"),
   show_col_types = FALSE
+)
+
+subsampling_source_raw <- readxl::read_excel(
+  file.path("data", "och_extractions_only.xlsx")
 )
 
 #### CHECK REQUIRED COLUMNS ####
@@ -50,8 +69,18 @@ relatedness_required <- c(
   "relatedness"
 )
 
+subsampling_source_required <- c(
+  "individual_id",
+  "date_subsampling",
+  "subsampler"
+)
+
 missing_metadata <- setdiff(metadata_required, names(metadata_raw))
 missing_relatedness <- setdiff(relatedness_required, names(relatedness_raw))
+missing_subsampling_source <- setdiff(
+  subsampling_source_required,
+  names(subsampling_source_raw)
+)
 
 if (length(missing_metadata) > 0) {
   stop(
@@ -67,27 +96,95 @@ if (length(missing_relatedness) > 0) {
   )
 }
 
+if (length(missing_subsampling_source) > 0) {
+  stop(
+    "Subsampling source is missing required column(s): ",
+    paste(missing_subsampling_source, collapse = ", ")
+  )
+}
+
 #### BUILD CLEAN METADATA TABLE ####
 metadata_key <- metadata_raw %>%
   transmute(
-    sample,
-    individual_id,
-    individual_key = as.character(individual_key),
-    date_subsampling,
-    subsampler,
+    sample = clean_text(sample),
+    individual_id = clean_text(individual_id),
+    individual_key = normalize_individual_key(individual_key),
+    date_subsampling = clean_text(date_subsampling),
+    subsampler = clean_text(subsampler),
     date_subsampling_date = as.Date(str_sub(date_subsampling, 1, 10)),
     individual_num = suppressWarnings(
-      as.integer(str_extract(individual_id, "\\d+"))
+      as.integer(str_extract(individual_key, "[0-9]+$"))
+    ),
+    population_code = str_extract(
+      individual_key,
+      "^[AC][A-Z]+(?=[0-9])"
     )
   ) %>%
   filter(!is.na(individual_key), individual_key != "") %>%
   distinct(individual_key, .keep_all = TRUE)
 
+subsampling_order <- subsampling_source_raw %>%
+  mutate(source_row = row_number()) %>%
+  transmute(
+    source_row,
+    individual_key = normalize_individual_key(individual_id),
+    date_subsampling_date = as.Date(
+      str_sub(clean_text(date_subsampling), 1, 10)
+    ),
+    subsampler = clean_text(subsampler)
+  ) %>%
+  mutate(
+    individual_num = suppressWarnings(
+      as.integer(str_extract(individual_key, "[0-9]+$"))
+    ),
+    population_code = str_extract(
+      individual_key,
+      "^[AC][A-Z]+(?=[0-9])"
+    )
+  ) %>%
+  filter(
+    !is.na(individual_key),
+    !is.na(date_subsampling_date),
+    !is.na(subsampler),
+    !is.na(population_code),
+    !is.na(individual_num)
+  ) %>%
+  group_by(date_subsampling_date, subsampler, population_code) %>%
+  arrange(individual_num, individual_key, .by_group = TRUE) %>%
+  mutate(
+    subsampling_order = row_number(),
+    previous_source_individual = lag(individual_key),
+    next_source_individual = lead(individual_key),
+    order_source = paste0(
+      "specimen_number_within_date_subsampler_population;",
+      "data/och_extractions_only.xlsx"
+    ),
+    order_verified = TRUE
+  ) %>%
+  ungroup()
+
+if (anyDuplicated(subsampling_order$individual_key) > 0) {
+  stop("Subsampling source contains duplicate individual IDs.")
+}
+
+metadata_key <- metadata_key %>%
+  left_join(
+    subsampling_order %>%
+      select(
+        individual_key,
+        subsampling_order,
+        source_row,
+        order_source,
+        order_verified
+      ),
+    by = "individual_key"
+  )
+
 #### BUILD UNDIRECTED PAIR LOOKUP ####
 relatedness_pairs <- relatedness_raw %>%
   transmute(
-    key1 = as.character(individual_key1),
-    key2 = as.character(individual_key2),
+    key1 = normalize_individual_key(individual_key1),
+    key2 = normalize_individual_key(individual_key2),
     relatedness = as.numeric(relatedness)
   ) %>%
   filter(
@@ -120,10 +217,12 @@ get_pair_relatedness <- function(key_a, key_b) {
 
 #### GROUP SAMPLES BY SUBSAMPLING EVENT ####
 subsampling_grouped <- metadata_key %>%
+  filter(!is.na(subsampling_order)) %>%
   arrange(
     date_subsampling_date,
     subsampler,
-    individual_num,
+    population_code,
+    subsampling_order,
     individual_id,
     individual_key
   ) %>%
@@ -133,10 +232,8 @@ group_list <- group_split(subsampling_grouped)
 group_keys <- group_keys(subsampling_grouped)
 
 #### METRIC FUNCTIONS ####
-metrics_from_order <- function(ordered_keys) {
-  n_individuals <- length(ordered_keys)
-  
-  if (n_individuals < 2) {
+metrics_from_pair_index <- function(ordered_keys, pair_index) {
+  if (nrow(pair_index) == 0) {
     return(
       tibble(
         n_adjacent_pairs = 0L,
@@ -151,14 +248,14 @@ metrics_from_order <- function(ordered_keys) {
   }
   
   adjacent_values <- get_pair_relatedness(
-    head(ordered_keys, -1),
-    tail(ordered_keys, -1)
+    ordered_keys[pair_index$source_index],
+    ordered_keys[pair_index$neighbor_index]
   )
   
   values_with_data <- adjacent_values[!is.na(adjacent_values)]
   
   tibble(
-    n_adjacent_pairs = length(adjacent_values),
+    n_adjacent_pairs = nrow(pair_index),
     n_adjacent_pairs_with_data = length(values_with_data),
     adjacent_relatedness_mean = if (length(values_with_data) > 0) {
       mean(values_with_data)
@@ -235,6 +332,8 @@ results <- map2(
   seq_along(group_list),
   function(group_df, index) {
     key_row <- group_keys[index, ]
+    group_df <- group_df %>%
+      arrange(population_code, subsampling_order)
     
     group_id <- paste(
       coalesce(as.character(key_row$date_subsampling_date), "NA"),
@@ -243,13 +342,55 @@ results <- map2(
     )
     
     observed_order <- group_df$individual_key
-    observed_metrics <- metrics_from_order(observed_order)
-    
-    observed_adjacent_pairs <- if (length(observed_order) >= 2) {
+    physical_pair_index <- if (nrow(group_df) >= 2) {
       tibble(
-        pair_position = seq_len(length(observed_order) - 1),
-        individual_key1 = head(observed_order, -1),
-        individual_key2 = tail(observed_order, -1)
+        source_index = seq_len(nrow(group_df) - 1L),
+        neighbor_index = seq.int(2L, nrow(group_df))
+      ) %>%
+        filter(
+          group_df$population_code[source_index] ==
+            group_df$population_code[neighbor_index],
+          group_df$subsampling_order[neighbor_index] ==
+            group_df$subsampling_order[source_index] + 1L
+        )
+    } else {
+      tibble(
+        source_index = integer(),
+        neighbor_index = integer()
+      )
+    }
+    observed_metrics <- metrics_from_pair_index(
+      observed_order,
+      physical_pair_index
+    )
+    
+    observed_adjacent_pairs <- if (nrow(physical_pair_index) > 0) {
+      tibble(
+        pair_position = seq_len(nrow(physical_pair_index)),
+        processing_position1 = group_df$subsampling_order[
+          physical_pair_index$source_index
+        ],
+        processing_position2 = group_df$subsampling_order[
+          physical_pair_index$neighbor_index
+        ],
+        source_row1 = group_df$source_row[
+          physical_pair_index$source_index
+        ],
+        source_row2 = group_df$source_row[
+          physical_pair_index$neighbor_index
+        ],
+        order_source = group_df$order_source[
+          physical_pair_index$source_index
+        ],
+        order_verified =
+          group_df$order_verified[physical_pair_index$source_index] &
+          group_df$order_verified[physical_pair_index$neighbor_index],
+        individual_key1 = observed_order[
+          physical_pair_index$source_index
+        ],
+        individual_key2 = observed_order[
+          physical_pair_index$neighbor_index
+        ]
       ) %>%
         mutate(
           relatedness = get_pair_relatedness(
@@ -265,6 +406,12 @@ results <- map2(
           date_subsampling_date,
           subsampler,
           pair_position,
+          processing_position1,
+          processing_position2,
+          source_row1,
+          source_row2,
+          order_source,
+          order_verified,
           individual_key1,
           individual_key2,
           relatedness
@@ -275,6 +422,12 @@ results <- map2(
         date_subsampling_date = as.Date(character()),
         subsampler = character(),
         pair_position = integer(),
+        processing_position1 = integer(),
+        processing_position2 = integer(),
+        source_row1 = integer(),
+        source_row2 = integer(),
+        order_source = character(),
+        order_verified = logical(),
         individual_key1 = character(),
         individual_key2 = character(),
         relatedness = numeric()
@@ -297,7 +450,7 @@ results <- map2(
       )
     
     permutation_metrics <- if (
-      length(observed_order) >= 2 &&
+      nrow(physical_pair_index) > 0 &&
       n_permutations > 0
     ) {
       map_dfr(
@@ -305,7 +458,10 @@ results <- map2(
         function(permutation_index) {
           permuted_order <- sample(observed_order, replace = FALSE)
           
-          metrics_from_order(permuted_order) %>%
+          metrics_from_pair_index(
+            permuted_order,
+            physical_pair_index
+          ) %>%
             mutate(permutation = permutation_index)
         }
       )

@@ -28,6 +28,7 @@ Determine whether unexpectedly elevated pairwise relatedness is associated with 
 - [x] Run extraction-plate tests within location/era strata and calculate FDR-adjusted results.
 - [x] Run library-plate tests within location/era strata and calculate FDR-adjusted results.
 - [x] Integrate stratified task 05 and 06 evidence into task 12 and regenerate the synthesis.
+- [x] Correct task 03 adjacency so unsequenced tissues are not bridged; retain the complete-source order and export omission diagnostics.
 
 Stratified task 06 has relatedness for all 587 reconstructed within-stratum neighboring pairs, and task 07 has relatedness for all 403 neighboring pairs.
 

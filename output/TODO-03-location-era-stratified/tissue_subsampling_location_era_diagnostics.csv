@@ -3,3 +3,9 @@ individuals_in_metadata,278,
 missing_subsampling_date,0,
 missing_subsampler,0,
 missing_era_or_location,0,
+tissues_in_complete_subsampling_source,350,
+source_physical_adjacent_pairs,336,
+sequenced_physical_adjacent_pairs_retained,241,
+sequenced_individuals_missing_source_order,0,
+source_tissues_omitted_from_sequenced_analysis,72,CTUM046;CCAT026;CCAT027;CCAT030;CCAT032;CCAT033;CCAT034;CCAT039;CCAT040;CCAT041
+post_filter_bridged_pairs_prevented,24,CTUM045||CTUM047;CCAT025||CCAT028;CCAT029||CCAT031;CCAT031||CCAT035;CCAT038||CCAT047;CCAT047||CCAT051;CCAT051||CCAT059;CCAT063||CCAT065;CCAT066||CCAT068;CCAT072||CCAT074

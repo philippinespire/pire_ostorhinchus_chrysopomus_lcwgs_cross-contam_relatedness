@@ -10,7 +10,7 @@ The synthesis uses location/era-stratified evidence from tasks 03–06, the pool
 |---|---:|
 | Total | 278 |
 | At least one evidence flag | 278 |
-| Relatedness at or above 0.125 | 156 |
+| Relatedness at or above 0.125 | 155 |
 | Relatedness at or above 0.25 | 21 |
 | Prioritized candidates | 272 |
 | High-priority candidates | 161 |

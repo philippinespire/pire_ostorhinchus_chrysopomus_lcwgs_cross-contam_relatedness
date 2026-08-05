@@ -6,11 +6,11 @@ These results screen for possible cross-contamination, sample duplication, or sa
 
 ## Primary tissue-subsampling analysis
 
-The stratified analysis included all 278 individuals with no missing subsampling date, subsampler, era, or location assignments. Comparisons and permutations were constrained within batch, era, and location.
+The stratified analysis included all 278 individuals with no missing subsampling date, subsampler, era, location, or source-order assignments. Adjacency was reconstructed from all 350 tissues in `data/och_extractions_only.xlsx` before restricting to sequenced individuals. Seventy-two source tissues were not sequenced, and preserving their positions prevented 24 post-filter bridges. The corrected analysis retained 241 physically adjacent sequenced pairs. Comparisons and permutations were constrained within batch, era, and location.
 
 FDR-significant batch strata were:
 
-- `2022-02-14 | Hunter_Martin | contemporary | TUM`: mean (`q = 0.02997`) and median (`q = 0.02398`) adjacent relatedness.
+- `2022-02-14 | Hunter_Martin | contemporary | TUM`: mean and median adjacent relatedness (both `q = 0.02398`).
 - `2022-09-22 | John_Schaefer | historical | CAN`: mean adjacent relatedness (`q = 0.01199`).
 
 In the pooled subsampler-by-location/era summary, `John_Schaefer | historical | CAN` remained FDR significant.
@@ -64,7 +64,7 @@ Task 12 integrates the location/era-stratified task 03–06 results with the poo
 |---|---:|
 | Total | 278 |
 | At least one evidence flag | 278 |
-| Pairwise relatedness at or above 0.125 | 156 |
+| Pairwise relatedness at or above 0.125 | 155 |
 | Pairwise relatedness at or above 0.25 | 21 |
 | Prioritized candidates | 272 |
 | High-priority candidates | 161 |
@@ -97,5 +97,6 @@ The stratified results are preferred because they better separate processing eff
 - Candidate rules remain exploratory and prioritize 97.8% of individuals, providing little specificity.
 - Plate-level significance is propagated broadly and should be replaced or supplemented with local pair-level evidence.
 - Task 05 contains unresolved duplicate-well records.
+- Task 03 assumes specimen-number order within each date, subsampler, and population group, as confirmed in Issue #10; the complete source table is used so unsequenced tissues break adjacency.
 - Era and location can be derived from specimen identifiers when explicit metadata are unavailable; derivation assumptions must be preserved and validated.
 - Relationship-reference values are not diagnostic thresholds for contamination.

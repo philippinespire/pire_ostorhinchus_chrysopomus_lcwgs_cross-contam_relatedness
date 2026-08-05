@@ -96,3 +96,4 @@ See `RESULTS.md` for full findings and limitations.
 - Plate-level evidence currently propagates broadly across individuals, limiting task 12 specificity.
 - Stratified task 05 reports 77 duplicate extraction-plate well records and 1,065 metadata records without usable plate coordinates; both require review.
 - Task 07 reports 127 metadata records with missing or unparsed dilution-plate coordinates.
+- Task 03 reconstructs adjacency from the complete 350-tissue source before applying the sequencing filter; 24 previously bridged pairs are now excluded.
