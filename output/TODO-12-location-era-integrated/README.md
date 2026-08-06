@@ -25,11 +25,11 @@ FDR-significant group-stratum counts:
 | Library plate | 8 | 6 |
 | Dilution plate | 3 | 3 |
 
-Compared with the pooled synthesis, tissue-subsampling evidence decreases from 83 to 65 individuals, extraction-order evidence decreases from 74 to 15, and high-priority candidates decrease from 175 to 161.
+Compared with the pooled synthesis, tissue-subsampling evidence is 65 individuals in both, extraction-order evidence decreases from 74 to 15, and high-priority candidates decrease from 172 to 161.
 
 ## Interpretation
 
-This is preferred over the fully pooled task 12 synthesis because tissue, extraction-order, extraction-plate, and library-plate evidence is stratified by location and era and uses FDR-adjusted results. Candidate labels remain exploratory: 272 of 278 individuals are prioritized because plate evidence is widespread. This is an evidence inventory, not a contamination prevalence estimate.
+This is preferred over the fully pooled task 12 synthesis because tissue, extraction-order, extraction-plate, and library-plate evidence is stratified by location and era and uses FDR-adjusted results. Both syntheses now restrict tissue evidence to task 03's primary mean statistic. Candidate labels remain exploratory: 272 of 278 individuals are prioritized because plate evidence is widespread. This is an evidence inventory, not a contamination prevalence estimate.
 
 ## Tables
 

@@ -19,11 +19,7 @@ dir.create(output_dir, showWarnings = FALSE, recursive = TRUE)
 
 n_permutations <- 10000
 
-# Thresholds are descriptive only:
-# 0.125 is approximately the expected relatedness of first cousins.
-# 0.25 is approximately the expected relatedness of half-siblings.
-relatedness_threshold_low <- 0.125
-relatedness_threshold_high <- 0.25
+primary_metric <- "adjacent_relatedness_mean"
 
 clean_text <- function(x) {
   x <- str_squish(as.character(x))
@@ -240,9 +236,7 @@ metrics_from_pair_index <- function(ordered_keys, pair_index) {
         n_adjacent_pairs_with_data = 0L,
         adjacent_relatedness_mean = NA_real_,
         adjacent_relatedness_median = NA_real_,
-        adjacent_relatedness_max = NA_real_,
-        prop_adjacent_relatedness_ge_0_125 = NA_real_,
-        prop_adjacent_relatedness_ge_0_25 = NA_real_
+        adjacent_relatedness_max = NA_real_
       )
     )
   }
@@ -269,16 +263,6 @@ metrics_from_pair_index <- function(ordered_keys, pair_index) {
     },
     adjacent_relatedness_max = if (length(values_with_data) > 0) {
       max(values_with_data)
-    } else {
-      NA_real_
-    },
-    prop_adjacent_relatedness_ge_0_125 = if (length(values_with_data) > 0) {
-      mean(values_with_data >= relatedness_threshold_low)
-    } else {
-      NA_real_
-    },
-    prop_adjacent_relatedness_ge_0_25 = if (length(values_with_data) > 0) {
-      mean(values_with_data >= relatedness_threshold_high)
     } else {
       NA_real_
     }
@@ -472,8 +456,6 @@ results <- map2(
         adjacent_relatedness_mean = NA_real_,
         adjacent_relatedness_median = NA_real_,
         adjacent_relatedness_max = NA_real_,
-        prop_adjacent_relatedness_ge_0_125 = NA_real_,
-        prop_adjacent_relatedness_ge_0_25 = NA_real_,
         permutation = NA_integer_
       )
     }
@@ -488,9 +470,7 @@ results <- map2(
     metric_names <- c(
       "adjacent_relatedness_mean",
       "adjacent_relatedness_median",
-      "adjacent_relatedness_max",
-      "prop_adjacent_relatedness_ge_0_125",
-      "prop_adjacent_relatedness_ge_0_25"
+      "adjacent_relatedness_max"
     )
     
     permutation_summary_row <- map_dfr(
@@ -535,6 +515,33 @@ permutation_distributions <- map_dfr(
   results,
   "permutation_distribution"
 )
+
+permutation_summary <- permutation_summary %>%
+  mutate(
+    analysis_role = if_else(
+      metric == primary_metric,
+      "primary",
+      "sensitivity"
+    ),
+    observed_minus_permuted = observed_value - permutation_mean,
+    enrichment_q_value = NA_real_,
+    enrichment_flag = FALSE,
+    enrichment_fdr_flag = FALSE
+  )
+
+primary_rows <- which(
+  permutation_summary$metric == primary_metric &
+    !is.na(permutation_summary$enrichment_p_value)
+)
+
+permutation_summary$enrichment_q_value[primary_rows] <- p.adjust(
+  permutation_summary$enrichment_p_value[primary_rows],
+  method = "BH"
+)
+permutation_summary$enrichment_flag[primary_rows] <-
+  permutation_summary$enrichment_p_value[primary_rows] <= 0.05
+permutation_summary$enrichment_fdr_flag[primary_rows] <-
+  permutation_summary$enrichment_q_value[primary_rows] <= 0.05
 
 #### EXPORT OUTPUTS ####
 write_csv(
@@ -637,21 +644,11 @@ adjacent_pair_plot <- observed_adjacent_pairs %>%
       group = group_label
     )
   ) +
-  geom_hline(
-    yintercept = relatedness_threshold_low,
-    linetype = "dotted"
-  ) +
-  geom_hline(
-    yintercept = relatedness_threshold_high,
-    linetype = "dashed"
-  ) +
   geom_point(alpha = 0.7) +
   facet_wrap(~group_label, scales = "free_x") +
   labs(
     title = "Relatedness of Adjacent Tissue-Subsampling Pairs",
-    subtitle = paste0(
-      "Dotted line = 0.125; dashed line = 0.25"
-    ),
+    subtitle = "Continuous pairwise relatedness; no arbitrary thresholds",
     x = "Adjacent pair position",
     y = "NGSremix relatedness"
   ) +

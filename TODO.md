@@ -30,6 +30,7 @@ Determine whether unexpectedly elevated pairwise relatedness is associated with 
 - [x] Integrate stratified task 05 and 06 evidence into task 12 and regenerate the synthesis.
 - [x] Correct task 03 adjacency so unsequenced tissues are not bridged; retain the complete-source order and export omission diagnostics.
 - [x] Standardize all active task 03–07 permutation tests at 10,000 permutations with fixed random seeds and regenerate downstream task 12 results.
+- [x] Make mean lag-1 relatedness residual the primary task 03 statistic, apply BH across 12 testable batches, retain median/maximum as sensitivity summaries, and remove threshold-proportion tests and plot lines.
 
 Stratified task 06 has relatedness for all 587 reconstructed within-stratum neighboring pairs, and task 07 has relatedness for all 403 neighboring pairs.
 
@@ -38,7 +39,7 @@ Stratified task 06 has relatedness for all 587 reconstructed within-stratum neig
 - [ ] Review the 127 task 07 metadata records with missing or unparsed dilution-plate coordinates.
 - [ ] Determine why stratified task 05 contains 77 duplicate extraction-plate well records and 1,065 records without usable plate coordinates, and document which records enter the reconstructed plate analysis.
 - [ ] Manually review the four decode conflicts involving `OcA0102311B` and `OchACat039`.
-- [ ] Select primary metrics for tasks 03–07 and add a documented multiple-testing correction.
+- [ ] Select primary metrics for tasks 04–07 and add documented multiple-testing corrections; task 03 now has a predeclared primary mean statistic and BH correction.
 - [ ] Reassess task 12 candidate rules: 272 of 278 individuals are currently prioritized, so the screen has little specificity.
 - [ ] Decide whether plate-level significance should flag every individual on a plate or require pair-level/local supporting evidence.
 - [ ] Harmonize scripts 01–02 with the canonical `output/relatedness/` paths.

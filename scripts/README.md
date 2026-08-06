@@ -24,12 +24,13 @@ Run scripts from the repository root. The location/era-stratified variants are p
 - Era and location are taken from metadata when available and otherwise derived from recognized specimen codes.
 - Observed adjacent pairs must belong to the same era and location.
 - Task 03 establishes adjacency from all 350 tissues in `data/och_extractions_only.xlsx` before restricting to sequenced individuals, so omitted tissues cannot be bridged.
+- Task 03 treats observed minus permuted mean lag-1 relatedness as its primary effect, applies BH across the 12 testable batch-level mean tests, and labels median/maximum results as sensitivity summaries. It does not calculate threshold proportions.
 - Permutations preserve processing batch, era, and location.
 - All active task 03–07 analyses use 10,000 permutations and the shared random seed `123`.
 - Batch-stratum enrichment p-values receive Benjamini–Hochberg FDR correction.
 - Person-by-location/era summary tables aggregate evidence across batches while retaining the stratum.
 - Plate analyses preserve plate identity while testing neighboring wells within location/era strata.
-- The integrated task 12 uses stratified task 03–06 outputs plus pooled task 07 and tasks 08–11.
+- Both task 12 variants use only task 03's primary mean FDR result for tissue-subsampling evidence; the integrated task 12 otherwise uses stratified task 03–06 outputs plus pooled task 07 and tasks 08–11.
 
 ## Execution notes
 

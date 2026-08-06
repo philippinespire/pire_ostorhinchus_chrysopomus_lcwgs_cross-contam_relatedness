@@ -275,6 +275,15 @@ build_lab_source_evidence <- function(
     ),
     paste(source_name, "permutation summary")
   )
+
+  if (source_name == "tissue_subsampling") {
+    summary_data <- summary_data %>%
+      filter(metric == "adjacent_relatedness_mean")
+  }
+
+  if (!"enrichment_fdr_flag" %in% names(summary_data)) {
+    summary_data$enrichment_fdr_flag <- NA
+  }
   
   pairs_data <- read_required_csv(
     pairs_path,
@@ -293,7 +302,8 @@ build_lab_source_evidence <- function(
       metric = clean_text(metric),
       observed_value = as.numeric(observed_value),
       enrichment_p_value = as.numeric(enrichment_p_value),
-      two_sided_p_value = as.numeric(two_sided_p_value)
+      two_sided_p_value = as.numeric(two_sided_p_value),
+      enrichment_fdr_flag = as.logical(enrichment_fdr_flag)
     ) %>%
     filter(!is.na(group_key)) %>%
     group_by(group_key) %>%
@@ -304,9 +314,12 @@ build_lab_source_evidence <- function(
       ),
       min_enrichment_p = safe_min(enrichment_p_value),
       min_two_sided_p = safe_min(two_sided_p_value),
-      permutation_flag =
+      permutation_flag = if (source_name == "tissue_subsampling") {
+        any(enrichment_fdr_flag, na.rm = TRUE)
+      } else {
         !is.na(min_enrichment_p) &
-        min_enrichment_p <= p_value_threshold,
+          min_enrichment_p <= p_value_threshold
+      },
       .groups = "drop"
     )
   

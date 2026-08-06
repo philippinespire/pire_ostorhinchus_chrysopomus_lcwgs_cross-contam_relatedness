@@ -341,6 +341,11 @@ build_lab_source_evidence <- function(
     ),
     paste(source_name, "permutation summary")
   )
+
+  if (source_name == "tissue_subsampling") {
+    summary_data <- summary_data %>%
+      filter(metric == "adjacent_relatedness_mean")
+  }
   
   pairs_data <- read_required_csv(
     pairs_path,
