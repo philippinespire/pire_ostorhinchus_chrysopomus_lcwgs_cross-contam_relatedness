@@ -10,10 +10,12 @@ All active task 03–07 permutation analyses use 10,000 permutations with `set.s
 
 The stratified analysis included all 278 individuals with no missing subsampling date, subsampler, era, location, or source-order assignments. Adjacency was reconstructed from all 350 tissues in `data/och_extractions_only.xlsx` before restricting to sequenced individuals. Seventy-two source tissues were not sequenced, and preserving their positions prevented 24 post-filter bridges. The corrected analysis retained 241 physically adjacent sequenced pairs. Comparisons and permutations were constrained within batch, era, and location.
 
-FDR-significant batch strata were:
+Mean lag-1 relatedness residual was predeclared as the primary statistic, and BH correction was applied across the 12 testable batch-level mean tests. FDR-significant primary batch strata were:
 
-- `2022-02-14 | Hunter_Martin | contemporary | TUM`: mean (`q = 0.01440`) and median (`q = 0.01920`) adjacent relatedness.
-- `2022-09-22 | John_Schaefer | historical | CAN`: mean adjacent relatedness (`q = 0.01080`).
+- `2022-02-14 | Hunter_Martin | contemporary | TUM`: observed mean `0.09867`, permutation mean `0.08171`, residual `0.01697`, and `q = 0.01440`.
+- `2022-09-22 | John_Schaefer | historical | CAN`: observed mean `0.11806`, permutation mean `0.09817`, residual `0.01990`, and `q = 0.01080`.
+
+Median and maximum relatedness remain sensitivity summaries without FDR claims. For example, the `2022-02-14 | Hunter_Martin` median sensitivity result had an enrichment `p = 0.00160`, but no q-value is assigned. Proportions above `0.125` and `0.25` were removed from task 03 calculations, permutation outputs, and figures.
 
 In the pooled subsampler-by-location/era summary, `John_Schaefer | historical | CAN` remained FDR significant.
 
@@ -84,9 +86,9 @@ FDR-significant group-stratum counts in the integrated synthesis are:
 
 Relative to the pooled synthesis, location/era integration changes evidence attribution:
 
-- Tissue-subsampling evidence decreases from 83 to 65 individuals.
+- Tissue-subsampling evidence is 65 individuals in both syntheses after both use the primary FDR-controlled mean statistic.
 - Extraction-order evidence decreases from 74 to 15.
-- High-priority candidates decrease from 175 to 161.
+- High-priority candidates decrease from 172 to 161.
 - Total candidates remain 272 because plate-level evidence is widespread.
 
 The stratified results are preferred because they better separate processing effects from expected location/era structure. Incorporating the stratified plate analyses changed the extraction-plate source summary from five significant pooled plates among seven tested groups to six significant plate/location/era strata among eight tested; the library-plate summary is now six significant strata among eight tested.

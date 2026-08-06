@@ -17,6 +17,8 @@ The preferred tissue-subsampling, extraction-order, extraction-plate, and librar
 
 All active permutation analyses in tasks 03–07 use 10,000 permutations with a fixed random seed. Existing 100,000-permutation sensitivity analyses are not rerun by this workflow.
 
+For task 03, mean lag-1 relatedness residual is the predeclared primary statistic, with Benjamini–Hochberg correction across the 12 testable batches. Median and maximum relatedness are sensitivity summaries only. Proportions above `0.125` and `0.25` are not calculated or tested in task 03.
+
 Run the workflow from the repository root:
 
 ```r
@@ -92,7 +94,7 @@ See `RESULTS.md` for full findings and limitations.
 
 ## Interpretation cautions
 
-- The values `0.125` and `0.25` are descriptive relationship references, not contamination thresholds.
+- Task 03 does not calculate or test proportions above `0.125` or `0.25`; similarly named Task 12 fields are separate pair-level screening categories, not task 03 test statistics or contamination thresholds.
 - FDR correction reduces but does not eliminate the need to interpret effect sizes, design assumptions, and correlated tests.
 - Candidate flags combine screening signals and do not classify an individual as contaminated.
 - Plate-level evidence currently propagates broadly across individuals, limiting task 12 specificity.

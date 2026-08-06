@@ -26,7 +26,7 @@ Integrate the location/era-stratified task 03 and 04 results with plate analyses
 
 ## Result
 
-The integrated synthesis includes 278 individuals, prioritizes 272 candidates, and labels 161 as high priority. Compared with the pooled synthesis, tissue-subsampling evidence decreases from 83 to 65 individuals, extraction-order evidence decreases from 74 to 15, and high-priority candidates decrease from 175 to 161.
+The integrated synthesis includes 278 individuals, prioritizes 272 candidates, and labels 161 as high priority. Compared with the pooled synthesis, tissue-subsampling evidence is 65 individuals in both, extraction-order evidence decreases from 74 to 15, and high-priority candidates decrease from 172 to 161.
 
 The source summary reports 2 FDR-significant tissue strata, 1 extraction-order stratum, 6 extraction-plate strata, 6 library-plate strata, and 3 dilution plates.
 

@@ -22,8 +22,7 @@ dir.create(output_dir, showWarnings = FALSE, recursive = TRUE)
 
 n_permutations <- 10000
 p_value_threshold <- 0.05
-relatedness_threshold_low <- 0.125
-relatedness_threshold_high <- 0.25
+primary_metric <- "adjacent_relatedness_mean"
 
 #### HELPERS ####
 clean_text <- function(x) {
@@ -675,9 +674,7 @@ metrics_from_pair_index <- function(keys, pair_index) {
       n_adjacent_pairs_with_data = 0L,
       adjacent_relatedness_mean = NA_real_,
       adjacent_relatedness_median = NA_real_,
-      adjacent_relatedness_max = NA_real_,
-      prop_adjacent_relatedness_ge_0_125 = NA_real_,
-      prop_adjacent_relatedness_ge_0_25 = NA_real_
+      adjacent_relatedness_max = NA_real_
     ))
   }
   
@@ -699,12 +696,6 @@ metrics_from_pair_index <- function(keys, pair_index) {
     } else NA_real_,
     adjacent_relatedness_max = if (length(valid) > 0) {
       max(valid)
-    } else NA_real_,
-    prop_adjacent_relatedness_ge_0_125 = if (length(valid) > 0) {
-      mean(valid >= relatedness_threshold_low)
-    } else NA_real_,
-    prop_adjacent_relatedness_ge_0_25 = if (length(valid) > 0) {
-      mean(valid >= relatedness_threshold_high)
     } else NA_real_
   )
 }
@@ -886,18 +877,14 @@ analyze_subsampling_batch <- function(batch_df, batch_index) {
       n_adjacent_pairs_with_data = integer(),
       adjacent_relatedness_mean = numeric(),
       adjacent_relatedness_median = numeric(),
-      adjacent_relatedness_max = numeric(),
-      prop_adjacent_relatedness_ge_0_125 = numeric(),
-      prop_adjacent_relatedness_ge_0_25 = numeric()
+      adjacent_relatedness_max = numeric()
     )
   }
   
   metric_names <- c(
     "adjacent_relatedness_mean",
     "adjacent_relatedness_median",
-    "adjacent_relatedness_max",
-    "prop_adjacent_relatedness_ge_0_125",
-    "prop_adjacent_relatedness_ge_0_25"
+    "adjacent_relatedness_max"
   )
   
   permutation_summary <- pmap_dfr(
@@ -977,24 +964,35 @@ permutation_distributions <- map_dfr(
 
 #### FDR-ADJUSTED BATCH RESULTS ####
 permutation_summary <- permutation_summary %>%
-  group_by(metric) %>%
   mutate(
-    enrichment_q_value = p.adjust(
-      enrichment_p_value,
-      method = "BH"
+    analysis_role = if_else(
+      metric == primary_metric,
+      "primary",
+      "sensitivity"
     ),
-    enrichment_flag =
-      !is.na(enrichment_p_value) &
-      enrichment_p_value <= p_value_threshold,
-    enrichment_fdr_flag =
-      !is.na(enrichment_q_value) &
-      enrichment_q_value <= p_value_threshold
-  ) %>%
-  ungroup()
+    observed_minus_permuted = observed_value - permutation_mean,
+    enrichment_q_value = NA_real_,
+    enrichment_flag = FALSE,
+    enrichment_fdr_flag = FALSE
+  )
+
+primary_rows <- which(
+  permutation_summary$metric == primary_metric &
+    !is.na(permutation_summary$enrichment_p_value)
+)
+
+permutation_summary$enrichment_q_value[primary_rows] <- p.adjust(
+  permutation_summary$enrichment_p_value[primary_rows],
+  method = "BH"
+)
+permutation_summary$enrichment_flag[primary_rows] <-
+  permutation_summary$enrichment_p_value[primary_rows] <=
+  p_value_threshold
+permutation_summary$enrichment_fdr_flag[primary_rows] <-
+  permutation_summary$enrichment_q_value[primary_rows] <=
+  p_value_threshold
 
 #### POOLED SUBSAMPLER × ERA × LOCATION SUMMARY ####
-primary_metric <- "adjacent_relatedness_mean"
-
 observed_person_stratum <- adjacency_metrics %>%
   group_by(subsampler, era, location, location_era) %>%
   summarise(
@@ -1274,16 +1272,6 @@ pair_plot <- observed_adjacent_pairs %>%
       y = relatedness,
       color = stratum_label
     )
-  ) +
-  geom_hline(
-    yintercept = relatedness_threshold_low,
-    linetype = "dashed",
-    color = "orange3"
-  ) +
-  geom_hline(
-    yintercept = relatedness_threshold_high,
-    linetype = "dotted",
-    color = "red3"
   ) +
   geom_boxplot(outlier.shape = NA, alpha = 0.2) +
   geom_jitter(width = 0.15, alpha = 0.65) +
