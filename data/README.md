@@ -36,3 +36,5 @@ The preferred task 03, 04, and 12 analyses use era and location to reduce confou
 - The leading `A`/`C` component is mapped to era by the analysis scripts, while `CAN`, `CAT`, `TUM`, or `BUR` provides location.
 - Original identifiers and the resulting assignments should be retained so derived values can be audited.
 - Current stratified diagnostics report no missing era or location assignments among the 278 analyzed individuals.
+
+Task 13 converts the six K = 3 paired-ancestry probabilities in `ngsremix_fixed_k3.anccoef` to three marginal ancestry proportions. These values define dominant ancestry affiliation and continuous pairwise ancestry distance for the historical-versus-contemporary comparison.

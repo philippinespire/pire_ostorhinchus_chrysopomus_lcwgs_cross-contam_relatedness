@@ -6,6 +6,16 @@ These results screen for possible cross-contamination, sample duplication, or sa
 
 All active task 03–07 permutation analyses use 10,000 permutations with `set.seed(123)`. This improves empirical p-value resolution while leaving observed pairs and observed relatedness unchanged.
 
+## Historical versus contemporary relatedness
+
+Task 13 addresses whether contemporary collections have higher background relatedness after considering location and population affiliation. CAT and TUM contain both eras, but dominant NGSremix ancestry and era have limited overlap: all 63 contemporary CAT individuals are K1, all 41 historical CAT individuals are K2, and TUM K2 is the only location-by-ancestry group represented in both eras.
+
+The primary test therefore used 38 TUM K2 individuals: 13 contemporary and 25 historical. Contemporary mean within-era relatedness was `0.11342`, compared with `0.03816` historically. The raw difference was `0.07525`; after fitting and removing a quadratic effect of continuous pairwise ancestry distance, the contemporary-minus-historical difference was `0.06252`. It exceeded all 10,000 individual-label permutations, giving one-sided and two-sided empirical `p = 0.00010` with the plus-one correction.
+
+The broader CAT/TUM sensitivity model included 190 individuals and 9,011 within-location pairs. After location and quadratic ancestry-distance adjustment, its contemporary coefficient was `0.06437` (`p = 0.00010`). This result supports the direction of the primary finding but is model-dependent because the CAT era contrast requires extrapolation across non-overlapping ancestry affiliations.
+
+Descriptive unadjusted means were higher for contemporary collections at both shared locations: `0.11868` versus `0.05095` at CAT and `0.08392` versus `0.03226` at TUM. BUR and CAN contain only one era and were excluded from inferential contrasts.
+
 ## Primary tissue-subsampling analysis
 
 The stratified analysis included all 278 individuals with no missing subsampling date, subsampler, era, location, or source-order assignments. Adjacency was reconstructed from all 350 tissues in `data/och_extractions_only.xlsx` before restricting to sequenced individuals. Seventy-two source tissues were not sequenced, and preserving their positions prevented 24 post-filter bridges. The corrected analysis retained 241 physically adjacent sequenced pairs. Comparisons and permutations were constrained within batch, era, and location.
@@ -101,3 +111,4 @@ The stratified results are preferred because they better separate processing eff
 - Task 03 assumes specimen-number order within each date, subsampler, and population group, as confirmed in Issue #10; the complete source table is used so unsequenced tissues break adjacency.
 - Era and location can be derived from specimen identifiers when explicit metadata are unavailable; derivation assumptions must be preserved and validated.
 - Relationship-reference values are not diagnostic thresholds for contamination.
+- The task 13 primary result generalizes to the ancestry-overlapping TUM K2 group. A population-independent effect cannot be identified at CAT because dominant ancestry affiliation is completely separated by era.
