@@ -18,6 +18,7 @@ Run scripts from the repository root. The location/era-stratified variants are p
 | 10 | `10_decode_file_checks_updated_for_relatedness.R` | — | `output/TODO-10/` |
 | 11 | `11_generode_symlink_checks_updated_for_relatedness.R` | — | `output/TODO-11/` |
 | 12 | `12_contamination_evidence_summary_location_era_integrated.R` | `12_contamination_evidence_summary_updated_for_relatedness.R` | `output/TODO-12-location-era-integrated/`; `output/TODO-12/` |
+| 13 | `13_historical_vs_contemporary_relatedness.R` | — | `output/TODO-13/` |
 
 ## Stratified-analysis behavior
 
@@ -31,6 +32,14 @@ Run scripts from the repository root. The location/era-stratified variants are p
 - Person-by-location/era summary tables aggregate evidence across batches while retaining the stratum.
 - Plate analyses preserve plate identity while testing neighboring wells within location/era strata.
 - Both task 12 variants use only task 03's primary mean FDR result for tissue-subsampling evidence; the integrated task 12 otherwise uses stratified task 03–06 outputs plus pooled task 07 and tasks 08–11.
+
+## Historical-versus-contemporary behavior
+
+- Task 13 derives marginal K = 3 ancestry proportions from the NGSremix paired-ancestry coefficients.
+- The primary test is restricted to TUM K2, the only location-by-dominant-ancestry group containing both eras.
+- Relatedness is adjusted for continuous pairwise ancestry distance before individual era labels are permuted 10,000 times.
+- The CAT/TUM model is retained as sensitivity evidence because CAT ancestry affiliation and era do not overlap.
+- BUR and CAN are displayed descriptively and excluded from inferential era contrasts.
 
 ## Execution notes
 

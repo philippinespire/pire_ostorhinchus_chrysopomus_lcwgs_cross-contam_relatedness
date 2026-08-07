@@ -19,6 +19,8 @@ All active permutation analyses in tasks 03–07 use 10,000 permutations with a 
 
 For task 03, mean lag-1 relatedness residual is the predeclared primary statistic, with Benjamini–Hochberg correction across the 12 testable batches. Median and maximum relatedness are sensitivity summaries only. Proportions above `0.125` and `0.25` are not calculated or tested in task 03.
 
+Task 13 separately tests historical versus contemporary background relatedness. Its primary comparison is restricted to TUM K2, the only location-by-ancestry group represented in both eras, and permutes individual era labels rather than treating relatedness pairs as independent.
+
 Run the workflow from the repository root:
 
 ```r
@@ -34,6 +36,7 @@ source("scripts/09_seq_name_integrity_checks_updated_for_relatedness.R")
 source("scripts/10_decode_file_checks_updated_for_relatedness.R")
 source("scripts/11_generode_symlink_checks_updated_for_relatedness.R")
 source("scripts/12_contamination_evidence_summary_location_era_integrated.R")
+source("scripts/13_historical_vs_contemporary_relatedness.R")
 ```
 
 The original pooled task 03–06 and task 12 scripts remain available as sensitivity analyses. The preferred integrated task 12 synthesis uses the location/era-stratified task 03–06 evidence together with task 07 and the integrity checks from tasks 08–11.
@@ -48,6 +51,10 @@ The original pooled task 03–06 and task 12 scripts remain available as sensiti
 | Library plate | 6 of 8 plate/location/era strata |
 
 The integrated task 12 synthesis includes 278 individuals, prioritizes 272 candidates, and labels 161 as high priority. Because library-plate evidence applies to all 278 individuals, this near-universal candidate rate indicates limited screening specificity and must not be interpreted as contamination prevalence.
+
+## Historical versus contemporary relatedness
+
+Within the 38 TUM K2 individuals that provide population-overlap between eras, contemporary mean relatedness was `0.11342` versus `0.03816` historically. The continuous-ancestry-adjusted difference was `0.06252` and exceeded all 10,000 era-label permutations (`p = 0.00010`). A broader CAT/TUM sensitivity model gave a similar adjusted difference (`0.06437`, `p = 0.00010`) but is model-dependent because CAT ancestry affiliation is completely separated by era.
 
 See `RESULTS.md` for full findings and limitations.
 
@@ -69,6 +76,10 @@ See `RESULTS.md` for full findings and limitations.
 
 ![Library-plate observed and permuted relatedness](output/TODO-06-location-era-stratified/library_plate_location_era_observed_vs_permuted.png)
 
+### Historical versus contemporary relatedness
+
+![Historical versus contemporary relatedness](output/TODO-13/historical_contemporary_relatedness_by_location.png)
+
 ## Workflow status
 
 | Task | Analysis | Status |
@@ -81,6 +92,7 @@ See `RESULTS.md` for full findings and limitations.
 | 07 | Dilution-plate adjacency | Complete; all 403 neighboring pairs had relatedness data |
 | 08–11 | Identifier and file-integrity checks | Complete |
 | 12 | Evidence synthesis | Preferred location/era-integrated and pooled sensitivity analyses complete |
+| 13 | Historical versus contemporary relatedness | Complete; primary inference restricted to the ancestry-overlapping TUM K2 population |
 
 ## Repository structure
 
@@ -101,3 +113,4 @@ See `RESULTS.md` for full findings and limitations.
 - Stratified task 05 reports 77 duplicate extraction-plate well records and 1,065 metadata records without usable plate coordinates; both require review.
 - Task 07 reports 127 metadata records with missing or unparsed dilution-plate coordinates.
 - Task 03 reconstructs adjacency from the complete 350-tissue source before applying the sequencing filter; 24 previously bridged pairs are now excluded.
+- Task 13 cannot estimate a population-independent era effect at CAT because ancestry affiliation and era do not overlap there. Its broader CAT/TUM model is sensitivity evidence; the TUM K2 permutation is primary.

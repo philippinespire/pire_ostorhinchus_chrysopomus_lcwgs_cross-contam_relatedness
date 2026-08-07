@@ -34,3 +34,7 @@ All files in this directory are generated analysis products. Each output directo
 - `TODO-12/`: pooled sensitivity synthesis.
 
 The integrated synthesis prioritizes 272 of 278 individuals. This near-universal rate indicates limited screening specificity and is not an estimate of contamination prevalence.
+
+## Biological relatedness context
+
+- `TODO-13/`: historical-versus-contemporary background-relatedness comparison with location, NGSremix ancestry, and pair-dependence controls.

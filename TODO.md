@@ -18,6 +18,7 @@ Determine whether unexpectedly elevated pairwise relatedness is associated with 
 - [x] 10. Compare sequencing-run decode files with expected metadata mappings.
 - [x] 11. Compare GenErode symlink names with their FASTQ targets.
 - [x] 12. Combine genetic, laboratory, and informatic screening evidence.
+- [x] 13. Compare historical and contemporary background relatedness while accounting for location, ancestry affiliation, and pair dependence.
 
 ## Completed stratified extensions
 
@@ -31,6 +32,7 @@ Determine whether unexpectedly elevated pairwise relatedness is associated with 
 - [x] Correct task 03 adjacency so unsequenced tissues are not bridged; retain the complete-source order and export omission diagnostics.
 - [x] Standardize all active task 03–07 permutation tests at 10,000 permutations with fixed random seeds and regenerate downstream task 12 results.
 - [x] Make mean lag-1 relatedness residual the primary task 03 statistic, apply BH across 12 testable batches, retain median/maximum as sensitivity summaries, and remove threshold-proportion tests and plot lines.
+- [x] Complete the Issue #5 era comparison: use TUM K2 as the ancestry-overlapping primary population and retain the broader CAT/TUM adjusted model as sensitivity evidence.
 
 Stratified task 06 has relatedness for all 587 reconstructed within-stratum neighboring pairs, and task 07 has relatedness for all 403 neighboring pairs.
 
@@ -46,4 +48,4 @@ Stratified task 06 has relatedness for all 587 reconstructed within-stratum neig
 - [ ] Separate active relatedness scripts from legacy admixture scripts and standardize filenames.
 - [ ] Record R and package versions and add an end-to-end workflow driver; active task 03–07 permutation scripts already use the shared seed `123`.
 
-Detailed task documentation is in `PLANS/TODO-01.md` through `PLANS/TODO-12.md`.
+Detailed task documentation is in `PLANS/TODO-01.md` through `PLANS/TODO-13.md`.
