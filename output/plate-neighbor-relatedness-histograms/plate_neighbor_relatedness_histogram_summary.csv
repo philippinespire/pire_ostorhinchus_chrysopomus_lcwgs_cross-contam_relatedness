@@ -1,0 +1,4 @@
+todo,plate_stage,n_neighbor_pairs,n_same_location_era_pairs,proportion_same_location_era,mean_relatedness_all_pairs,median_relatedness_all_pairs,maximum_relatedness_all_pairs,n_pairs_ge_0_125_all,n_pairs_ge_0_25_all,mean_relatedness_same_location_era,median_relatedness_same_location_era,n_pairs_ge_0_125_same_location_era,n_pairs_ge_0_25_same_location_era
+TODO-05,Extraction plate,397,397,1,0.10012513979848867,0.093511,0.381784,144,5,0.10012513979848867,0.093511,144,5
+TODO-06,Library plate,587,587,1,0.09408187989778535,0.075401,0.381784,183,15,0.09408187989778535,0.075401,183,15
+TODO-07,Dilution plate,403,258,0.6401985111662531,0.0980123982630273,0.094965,0.353601,149,9,0.13396641472868218,0.14699825,149,9
