@@ -15,7 +15,7 @@ All files in this directory are generated analysis products. Each output directo
 
 ## Plate analyses
 
-- `TODO-05-location-era-stratified/`: preferred extraction-plate adjacency analysis within location/era strata with FDR correction.
+- `TODO-05-location-era-stratified/`: preferred extraction-plate adjacency analysis within location/era strata with FDR correction, an auditable well-neighbor summary, and comparable minimum/mean/maximum well heatmaps.
 - `TODO-05/`: pooled extraction-plate sensitivity analysis.
 - `TODO-06-location-era-stratified/`: preferred library-plate adjacency analysis within location/era strata with FDR correction.
 - `TODO-06/`: pooled library-plate sensitivity analysis.

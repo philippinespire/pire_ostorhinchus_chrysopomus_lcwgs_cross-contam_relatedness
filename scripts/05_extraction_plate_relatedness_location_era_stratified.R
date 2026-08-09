@@ -1102,16 +1102,6 @@ neighbor_pair_plot <-
       color = stratum_label
     )
   ) +
-  geom_hline(
-    yintercept =
-      relatedness_threshold_low,
-    linetype = "dotted"
-  ) +
-  geom_hline(
-    yintercept =
-      relatedness_threshold_high,
-    linetype = "dashed"
-  ) +
   geom_point(alpha = 0.7) +
   facet_wrap(
     ~plate_key,
@@ -1122,8 +1112,7 @@ neighbor_pair_plot <-
       "Relatedness of Neighboring Extraction-Plate Wells",
     subtitle = paste0(
       "Same-location and same-era ",
-      "orthogonal neighbors only; ",
-      "dotted = 0.125, dashed = 0.25"
+      "orthogonal neighbors only"
     ),
     x = "Neighboring well pair",
     y = "NGSremix relatedness",
@@ -1213,6 +1202,20 @@ well_neighbor_summary <- bind_rows(
     plate_col_num
   ) %>%
   summarise(
+    n_valid_neighbors =
+      sum(!is.na(relatedness)),
+    min_neighbor_relatedness =
+      if (all(is.na(relatedness))) {
+        NA_real_
+      } else {
+        min(relatedness, na.rm = TRUE)
+      },
+    mean_neighbor_relatedness =
+      if (all(is.na(relatedness))) {
+        NA_real_
+      } else {
+        mean(relatedness, na.rm = TRUE)
+      },
     max_neighbor_relatedness =
       if (all(is.na(relatedness))) {
         NA_real_
@@ -1220,7 +1223,23 @@ well_neighbor_summary <- bind_rows(
         max(relatedness, na.rm = TRUE)
       },
     .groups = "drop"
+  ) %>%
+  mutate(
+    stratum_label = paste(
+      plate_key,
+      era,
+      location,
+      sep = " | "
+    )
   )
+
+write_csv(
+  well_neighbor_summary,
+  file.path(
+    output_dir,
+    "extraction_plate_location_era_well_neighbor_summary.csv"
+  )
+)
 
 plate_row_levels <- sort(
   unique(plate_wells$plate_row_num)
@@ -1245,20 +1264,24 @@ plate_col_levels <- sort(
   unique(plate_wells$plate_col_num)
 )
 
-max_neighbor_heatmap <-
+make_neighbor_heatmap <- function(
+    metric_column,
+    metric_title,
+    fill_label
+) {
   well_neighbor_summary %>%
   ggplot(
     aes(
       x = plate_col_num,
       y = plate_row_num,
-      fill = max_neighbor_relatedness
+      fill = .data[[metric_column]]
     )
   ) +
   geom_tile(
     color = "white",
     linewidth = 0.15
   ) +
-  facet_wrap(~plate_key) +
+  facet_wrap(~stratum_label) +
   coord_equal() +
   scale_x_continuous(
     breaks = plate_col_levels
@@ -1270,19 +1293,24 @@ max_neighbor_heatmap <-
   scale_fill_gradient(
     low = "white",
     high = "black",
-    na.value = "grey90"
+    na.value = "grey90",
+    limits = c(0, 0.4),
+    oob = scales::squish
   ) +
   labs(
-    title =
-      "Maximum Neighbor Relatedness by Extraction Well",
+    title = paste0(
+      metric_title,
+      " Neighbor Relatedness by Extraction Well"
+    ),
     subtitle = paste0(
-      "Highest relatedness to a ",
+      metric_title,
+      " relatedness to ",
       "same-location and same-era ",
-      "orthogonally adjacent well"
+      "orthogonally adjacent wells"
     ),
     x = "Plate column",
     y = "Plate row",
-    fill = "Maximum\nrelatedness"
+    fill = fill_label
   ) +
   theme_minimal() +
   theme(
@@ -1312,6 +1340,25 @@ max_neighbor_heatmap <-
         color = NA
       )
   )
+}
+
+max_neighbor_heatmap <- make_neighbor_heatmap(
+  metric_column = "max_neighbor_relatedness",
+  metric_title = "Maximum",
+  fill_label = "Maximum\nrelatedness"
+)
+
+mean_neighbor_heatmap <- make_neighbor_heatmap(
+  metric_column = "mean_neighbor_relatedness",
+  metric_title = "Mean",
+  fill_label = "Mean\nrelatedness"
+)
+
+min_neighbor_heatmap <- make_neighbor_heatmap(
+  metric_column = "min_neighbor_relatedness",
+  metric_title = "Minimum",
+  fill_label = "Minimum\nrelatedness"
+)
 
 ggsave(
   filename = file.path(
@@ -1319,6 +1366,32 @@ ggsave(
     "extraction_plate_location_era_max_neighbor_heatmap.png"
   ),
   plot = max_neighbor_heatmap,
+  width = 12,
+  height = 8,
+  units = "in",
+  dpi = 300,
+  bg = "white"
+)
+
+ggsave(
+  filename = file.path(
+    output_dir,
+    "extraction_plate_location_era_mean_neighbor_heatmap.png"
+  ),
+  plot = mean_neighbor_heatmap,
+  width = 12,
+  height = 8,
+  units = "in",
+  dpi = 300,
+  bg = "white"
+)
+
+ggsave(
+  filename = file.path(
+    output_dir,
+    "extraction_plate_location_era_min_neighbor_heatmap.png"
+  ),
+  plot = min_neighbor_heatmap,
   width = 12,
   height = 8,
   units = "in",

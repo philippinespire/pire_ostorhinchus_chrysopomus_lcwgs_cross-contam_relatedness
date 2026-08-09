@@ -31,7 +31,7 @@ Run scripts from the repository root. The location/era-stratified variants are p
 - Batch-stratum enrichment p-values receive Benjamini–Hochberg FDR correction.
 - Person-by-location/era summary tables aggregate evidence across batches while retaining the stratum.
 - Task 03 and 04 observed-versus-permuted figures facet by era/location and color points by processing person. Observed-pair figures show a solid panel permutation mean and a shaded 2.5th-to-97.5th-percentile null band, with the underlying summaries exported as CSV files.
-- Plate analyses preserve plate identity while testing neighboring wells within location/era strata.
+- Plate analyses preserve plate identity while testing neighboring wells within location/era strata. Task 05 also exports each well's valid-neighbor count plus minimum, mean, and maximum relatedness, and displays the three metrics in plate/era/location-labeled heatmaps with a shared `0` to `0.4` scale.
 - Both task 12 variants use only task 03's primary mean FDR result for tissue-subsampling evidence; the integrated task 12 otherwise uses stratified task 03–06 outputs plus pooled task 07 and tasks 08–11.
 
 ## Historical-versus-contemporary behavior

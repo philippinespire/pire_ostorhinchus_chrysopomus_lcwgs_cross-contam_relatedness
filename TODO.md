@@ -34,6 +34,7 @@ Determine whether unexpectedly elevated pairwise relatedness is associated with 
 - [x] Make mean lag-1 relatedness residual the primary task 03 statistic, apply BH across 12 testable batches, retain median/maximum as sensitivity summaries, and remove threshold-proportion tests and plot lines.
 - [x] Complete the Issue #5 era comparison: use TUM K2 as the ancestry-overlapping primary population and retain the broader CAT/TUM adjusted model as sensitivity evidence.
 - [x] Complete the Issue #6 task 03/04 figure revisions: panel observed-versus-permuted results by era/location, color by processing person, and replace arbitrary observed-pair cutoffs with panel-specific permutation means and 95% null intervals.
+- [x] Complete the Issue #8 task 05 figure revisions: remove arbitrary neighbor-pair guide lines, add plate/era/location labels to well heatmaps, and export comparable minimum, mean, and maximum neighbor summaries.
 
 Stratified task 06 has relatedness for all 587 reconstructed within-stratum neighboring pairs, and task 07 has relatedness for all 403 neighboring pairs.
 

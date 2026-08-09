@@ -52,6 +52,8 @@ FDR-significant results occurred in `Mix-A_005 | historical | CAN` (mean and med
 
 The extraction-plate diagnostics report no missing era/location assignments or plate individuals missing from the relatedness data. They also report 77 duplicate well records and 1,065 metadata records without usable plate coordinates, so the reconstructed plate subset and duplicate-well handling require review.
 
+Revised descriptive heatmaps show each well's minimum, mean, and maximum relatedness to valid same-location and same-era orthogonal neighbors, with facets labeled by plate, era, and location and a common `0` to `0.4` scale. B3 (`CCAT037`) on `Och-C_002|1 | contemporary | CAT` has three valid neighbors (minimum `0.285165`, mean `0.340844`, maximum `0.381784`). Elevated values elsewhere in the early rows indicate that the pattern is not confined to B3; this observation is descriptive and does not change the stratum-level permutation inference.
+
 ### Library plates
 
 FDR-significant results occurred in `Och-ACan_LCWGS-libraries | historical | CAN`, `Och-A_RedoLibraries | historical | CAT`, `Och-A_RedoLibraries | historical | TUM`, `Och-CBur_LCWGS-libraries | contemporary | BUR`, `PIRE-C_Libraries-Apr2023-1 | contemporary | CAT`, and `PIRE-C_LibrariesforCapture_Jan2023-2 | contemporary | TUM`. The historical CAT and TUM strata from `PIRE-A_LibrariesforCapture_Jan2023-2` were not FDR significant.
