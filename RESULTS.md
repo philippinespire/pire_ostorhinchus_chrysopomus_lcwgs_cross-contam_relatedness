@@ -6,6 +6,8 @@ These results screen for possible cross-contamination, sample duplication, or sa
 
 All active task 03–07 permutation analyses use 10,000 permutations with `set.seed(123)`. This improves empirical p-value resolution while leaving observed pairs and observed relatedness unchanged.
 
+Task 03 and 04 observed-pair figures now replace arbitrary relatedness cutoffs with panel-specific null references. Within each era/location panel, the dashed line is the mean of the batch-weighted constrained permutations and the dotted lines mark the 2.5th and 97.5th percentiles. These guides describe the permutation expectation and are not biological-relatedness thresholds.
+
 ## Historical versus contemporary relatedness
 
 Task 13 addresses whether contemporary collections have higher background relatedness after considering location and population affiliation. CAT and TUM contain both eras, but dominant NGSremix ancestry and era have limited overlap: all 63 contemporary CAT individuals are K1, all 41 historical CAT individuals are K2, and TUM K2 is the only location-by-ancestry group represented in both eras.
@@ -27,13 +29,13 @@ Mean lag-1 relatedness residual was predeclared as the primary statistic, and BH
 
 Median and maximum relatedness remain sensitivity summaries without FDR claims. For example, the `2022-02-14 | Hunter_Martin` median sensitivity result had an enrichment `p = 0.00160`, but no q-value is assigned. Proportions above `0.125` and `0.25` were removed from task 03 calculations, permutation outputs, and figures.
 
-In the pooled subsampler-by-location/era summary, `John_Schaefer | historical | CAN` remained FDR significant.
+After correcting the multi-batch weighted mean, the pooled subsampler-by-location/era summary contains all eight valid combinations. `Hunter_Martin | contemporary | TUM` and `John_Schaefer | historical | CAN` are FDR significant (both `q = 0.00600`).
 
 ## Primary extraction-order analysis
 
 The stratified analysis included all 278 individuals with no missing extraction date, tube stuffer, era, or location assignments.
 
-The only FDR-significant batch stratum was `2022-11-09 | John_Schaefer | historical | TUM` for mean adjacent relatedness (`q = 0.02720`). The effect also remained significant in the pooled tube-stuffer-by-location/era summary (`q = 0.02380`).
+The only FDR-significant batch stratum was `2022-11-09 | John_Schaefer | historical | TUM` for mean adjacent relatedness (`q = 0.02720`). The effect also remained significant in the corrected 15-combination pooled tube-stuffer-by-location/era summary (`q = 0.02550`).
 
 The mean-relatedness result for `2022-10-05 | Chandy_Jablonski | historical | CAN` remained nominally significant (`p = 0.00970`) but no longer passed FDR correction (`q = 0.07759`; previously `q = 0.04795` with 1,000 permutations).
 

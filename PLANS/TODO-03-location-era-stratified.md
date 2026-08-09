@@ -21,7 +21,9 @@ Relatedness may differ naturally among locations and eras. Restricting adjacency
 5. Use mean lag-1 relatedness residual as the primary statistic and calculate its empirical enrichment and two-sided p-values.
 6. Apply Benjamini–Hochberg correction across the 12 testable batch-level primary mean tests.
 7. Retain median and maximum relatedness as sensitivity summaries without primary q-values; omit threshold proportions.
-8. Aggregate primary mean effects within location/era strata and generate diagnostic figures without arbitrary threshold lines.
+8. Aggregate primary mean effects within location/era strata. Calculate each pooled observed value before summing its pair-count weight so multi-batch person/stratum groups retain valid weighted means.
+9. Aggregate every permutation across batches within era/location using the number of usable adjacent pairs as weights. Export the panel permutation mean and central 95% null interval.
+10. Panel observed-versus-permuted results by era/location and color points by subsampler. Display the panel null mean and 95% interval on the observed-pair figure instead of arbitrary biological-relatedness cutoffs.
 
 ## Outputs
 
@@ -38,4 +40,4 @@ FDR-significant primary mean batch strata were:
 
 The `2022-02-14 | Hunter_Martin` median result remains a sensitivity result (`p = 0.00160`) without a primary q-value.
 
-In the pooled subsampler-by-location/era summary, `John_Schaefer | historical | CAN` remained FDR significant.
+After correcting multi-batch weighting, all eight valid subsampler/location/era combinations have pooled estimates. `Hunter_Martin | contemporary | TUM` and `John_Schaefer | historical | CAN` are FDR significant (both `q = 0.00600`).

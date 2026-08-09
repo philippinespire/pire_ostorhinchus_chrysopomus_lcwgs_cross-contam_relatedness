@@ -15,6 +15,8 @@ Elevated relatedness near a laboratory or informatic boundary is evidence for fo
 
 The preferred tissue-subsampling, extraction-order, extraction-plate, and library-plate analyses constrain comparisons and permutations by location and era. This reduces the chance that naturally elevated within-population relatedness is mistaken for a laboratory-processing effect. The stratified scripts also report Benjamini–Hochberg false-discovery-rate corrections.
 
+For tasks 03 and 04, observed-versus-permuted figures are paneled by era and location and colored by the responsible processing person. Their observed-pair figures use the panel-specific permutation mean and central 95% null interval as reference lines; the plotted values are exported in each output directory.
+
 All active permutation analyses in tasks 03–07 use 10,000 permutations with a fixed random seed. Existing 100,000-permutation sensitivity analyses are not rerun by this workflow.
 
 For task 03, mean lag-1 relatedness residual is the predeclared primary statistic, with Benjamini–Hochberg correction across the 12 testable batches. Median and maximum relatedness are sensitivity summaries only. Proportions above `0.125` and `0.25` are not calculated or tested in task 03.
@@ -113,4 +115,5 @@ See `RESULTS.md` for full findings and limitations.
 - Stratified task 05 reports 77 duplicate extraction-plate well records and 1,065 metadata records without usable plate coordinates; both require review.
 - Task 07 reports 127 metadata records with missing or unparsed dilution-plate coordinates.
 - Task 03 reconstructs adjacency from the complete 350-tissue source before applying the sequencing filter; 24 previously bridged pairs are now excluded.
+- Task 03 and 04 panel reference lines summarize constrained adjacency permutations; they are not pedigree thresholds or estimates of contamination prevalence.
 - Task 13 cannot estimate a population-independent era effect at CAT because ancestry affiliation and era do not overlap there. Its broader CAT/TUM model is sensitivity evidence; the TUM K2 permutation is primary.

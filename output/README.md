@@ -8,9 +8,9 @@ All files in this directory are generated analysis products. Each output directo
 
 ## Processing-order analyses
 
-- `TODO-03-location-era-stratified/`: preferred tissue-subsampling analysis, stratified by era and location with FDR correction.
+- `TODO-03-location-era-stratified/`: preferred tissue-subsampling analysis, stratified by era and location with FDR correction and panel-level permutation reference summaries.
 - `TODO-03/`: pooled tissue-subsampling sensitivity analysis.
-- `TODO-04-location-era-stratified/`: preferred extraction-order analysis, stratified by era and location with FDR correction.
+- `TODO-04-location-era-stratified/`: preferred extraction-order analysis, stratified by era and location with FDR correction and panel-level permutation reference summaries.
 - `TODO-04/`: pooled extraction-order sensitivity analysis.
 
 ## Plate analyses

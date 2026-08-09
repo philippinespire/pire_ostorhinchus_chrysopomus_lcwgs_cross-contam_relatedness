@@ -53,6 +53,19 @@ safe_weighted_mean <- function(values, weights) {
   weighted.mean(values[keep], weights[keep])
 }
 
+safe_mean <- function(values) {
+  valid <- values[!is.na(values)]
+  if (length(valid) == 0) NA_real_ else mean(valid)
+}
+
+safe_quantile <- function(values, probability) {
+  valid <- values[!is.na(values)]
+  if (length(valid) == 0) {
+    return(NA_real_)
+  }
+  as.numeric(quantile(valid, probability, names = FALSE))
+}
+
 summarise_permutation <- function(permuted_values, observed_value) {
   valid <- permuted_values[!is.na(permuted_values)]
   
@@ -644,11 +657,11 @@ observed_person_stratum <- adjacency_metrics %>%
     n_batches = n_distinct(batch_id),
     n_individuals = sum(n_stratum),
     n_adjacent_pairs = sum(n_adjacent_pairs),
-    n_adjacent_pairs_with_data = sum(
-      n_adjacent_pairs_with_data
-    ),
     observed_value = safe_weighted_mean(
       adjacent_relatedness_mean,
+      n_adjacent_pairs_with_data
+    ),
+    n_adjacent_pairs_with_data = sum(
       n_adjacent_pairs_with_data
     ),
     .groups = "drop"
@@ -726,6 +739,36 @@ person_location_era_summary <- observed_person_stratum %>%
   ) %>%
   arrange(era, location, tube_stuffer)
 
+#### ERA-LOCATION NULL REFERENCE SUMMARY ####
+panel_null_distribution <- permutation_distributions %>%
+  group_by(era, location, location_era, permutation) %>%
+  summarise(
+    null_relatedness = safe_weighted_mean(
+      adjacent_relatedness_mean,
+      n_adjacent_pairs_with_data
+    ),
+    n_batches = n_distinct(batch_id),
+    n_adjacent_pairs_with_data = sum(
+      n_adjacent_pairs_with_data
+    ),
+    .groups = "drop"
+  )
+
+panel_null_summary <- panel_null_distribution %>%
+  group_by(era, location, location_era) %>%
+  summarise(
+    n_permutations = sum(!is.na(null_relatedness)),
+    n_batches = max(n_batches),
+    n_adjacent_pairs_with_data = max(
+      n_adjacent_pairs_with_data
+    ),
+    permutation_mean = safe_mean(null_relatedness),
+    null_lower_95 = safe_quantile(null_relatedness, 0.025),
+    null_upper_95 = safe_quantile(null_relatedness, 0.975),
+    .groups = "drop"
+  ) %>%
+  arrange(era, location)
+
 #### EXPORT OUTPUTS ####
 write_csv(
   adjacency_metrics,
@@ -768,6 +811,14 @@ write_csv(
 )
 
 write_csv(
+  panel_null_summary,
+  file.path(
+    output_dir,
+    "extraction_order_location_era_panel_null_summary.csv"
+  )
+)
+
+write_csv(
   metadata_diagnostics,
   file.path(
     output_dir,
@@ -791,7 +842,7 @@ observed_vs_permuted_plot <- ggplot(
   aes(
     x = permutation_mean,
     y = observed_value,
-    color = stratum_label,
+    color = tube_stuffer,
     shape = enrichment_fdr_flag
   )
 ) +
@@ -802,7 +853,7 @@ observed_vs_permuted_plot <- ggplot(
     color = "grey40"
   ) +
   geom_point(aes(size = n_adjacent_pairs_with_data), alpha = 0.85) +
-  facet_wrap(~tube_stuffer) +
+  facet_grid(era ~ location) +
   labs(
     title = "Extraction-Order Adjacency Relatedness",
     subtitle = paste0(
@@ -811,7 +862,7 @@ observed_vs_permuted_plot <- ggplot(
     ),
     x = "Permuted mean adjacent relatedness",
     y = "Observed mean adjacent relatedness",
-    color = "Era | location",
+    color = "Tube stuffer",
     shape = "FDR significant",
     size = "Adjacent pairs"
   ) +
@@ -890,12 +941,14 @@ ggsave(
 )
 
 #### VISUALIZATION 3: OBSERVED ADJACENT PAIRS ####
-pair_plot <- observed_adjacent_pairs %>%
+pair_plot_data <- observed_adjacent_pairs %>%
   filter(!is.na(relatedness)) %>%
   mutate(
     stratum_label = paste(era, location, sep = " | ")
-  ) %>%
-  ggplot(
+  )
+
+pair_plot <- ggplot(
+  pair_plot_data,
     aes(
       x = tube_stuffer,
       y = relatedness,
@@ -903,21 +956,34 @@ pair_plot <- observed_adjacent_pairs %>%
     )
   ) +
   geom_hline(
-    yintercept = relatedness_threshold_low,
+    data = panel_null_summary,
+    aes(yintercept = permutation_mean),
     linetype = "dashed",
-    color = "orange3"
+    color = "grey25",
+    linewidth = 0.7
   ) +
   geom_hline(
-    yintercept = relatedness_threshold_high,
+    data = panel_null_summary,
+    aes(yintercept = null_lower_95),
     linetype = "dotted",
-    color = "red3"
+    color = "grey45",
+    linewidth = 0.6
+  ) +
+  geom_hline(
+    data = panel_null_summary,
+    aes(yintercept = null_upper_95),
+    linetype = "dotted",
+    color = "grey45",
+    linewidth = 0.6
   ) +
   geom_boxplot(outlier.shape = NA, alpha = 0.2) +
   geom_jitter(width = 0.15, alpha = 0.65) +
-  facet_wrap(~stratum_label, scales = "free_x") +
+  facet_grid(era ~ location, scales = "free_x", space = "free_x") +
   labs(
     title = "Observed Adjacent-Pair Relatedness by Tube Stuffer",
-    subtitle = "Only physically adjacent pairs from the same era and location",
+    subtitle = paste0(
+      "Dashed: panel permutation mean; dotted: panel 95% null interval"
+    ),
     x = "Tube stuffer",
     y = "NGSremix relatedness",
     color = "Era | location"

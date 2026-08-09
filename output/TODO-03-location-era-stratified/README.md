@@ -13,7 +13,9 @@ FDR-significant primary mean batch strata after BH correction across 12 testable
 
 The Hunter Martin median result remains a sensitivity result (`p = 0.00160`) without a primary q-value. Arbitrary `0.125` and `0.25` lines were removed from the observed-pair figure.
 
-The pooled subsampler-by-location/era summary retains `John_Schaefer | historical | CAN` as FDR significant.
+The corrected pooled summary contains all eight valid subsampler/location/era combinations. `Hunter_Martin | contemporary | TUM` and `John_Schaefer | historical | CAN` are FDR significant (both `q = 0.00600`). Pooled values are calculated with the original batch pair counts before those counts are summed, which preserves valid weighted means for people represented in multiple batches.
+
+The observed-versus-permuted figure is paneled by era and location and colored by subsampler. Empty era/location panels indicate combinations absent from the data. In the observed-pair figure, the dashed line is the batch-weighted permutation mean for that era/location panel and the dotted lines are its 2.5th and 97.5th percentiles. These are null-distribution guides, not pedigree thresholds.
 
 ## Figures
 
@@ -36,6 +38,7 @@ The pooled subsampler-by-location/era summary retains `John_Schaefer | historica
 - `tissue_subsampling_location_era_permutation_summary.csv`: primary/sensitivity roles, residual effects, raw p-values, and primary mean FDR results.
 - `tissue_subsampling_location_era_permutation_distributions.csv`: full null distributions.
 - `tissue_subsampler_location_era_summary.csv`: pooled subsampler effects by stratum.
+- `tissue_subsampling_location_era_panel_null_summary.csv`: panel-specific permutation means and central 95% null intervals used in the observed-pair figure.
 - `tissue_subsampling_location_era_diagnostics.csv`: metadata, source-order, omission, and bridge-prevention counts.
 - `tissue_subsampling_location_era_omitted_tissues.csv`: the 72 complete-source tissues absent from the sequenced analysis, including their neighboring source records.
 - `tissue_subsampling_location_era_prevented_bridged_pairs.csv`: the 24 former post-filter pairs excluded by the corrected adjacency topology.
