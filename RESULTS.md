@@ -6,7 +6,7 @@ These results screen for possible cross-contamination, sample duplication, or sa
 
 All active task 03–07 permutation analyses use 10,000 permutations with `set.seed(123)`. This improves empirical p-value resolution while leaving observed pairs and observed relatedness unchanged.
 
-Task 03 and 04 observed-pair figures now replace arbitrary relatedness cutoffs with panel-specific null references. Within each era/location panel, the dashed line is the mean of the batch-weighted constrained permutations and the dotted lines mark the 2.5th and 97.5th percentiles. These guides describe the permutation expectation and are not biological-relatedness thresholds.
+Task 03 and 04 observed-pair figures now replace arbitrary relatedness cutoffs with panel-specific null references. Within each era/location panel, a solid line marks the mean of the batch-weighted constrained permutations and a shaded band spans the 2.5th to 97.5th percentiles. These guides describe the permutation expectation and are not biological-relatedness thresholds.
 
 ## Historical versus contemporary relatedness
 

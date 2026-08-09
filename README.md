@@ -15,7 +15,7 @@ Elevated relatedness near a laboratory or informatic boundary is evidence for fo
 
 The preferred tissue-subsampling, extraction-order, extraction-plate, and library-plate analyses constrain comparisons and permutations by location and era. This reduces the chance that naturally elevated within-population relatedness is mistaken for a laboratory-processing effect. The stratified scripts also report Benjamini–Hochberg false-discovery-rate corrections.
 
-For tasks 03 and 04, observed-versus-permuted figures are paneled by era and location and colored by the responsible processing person. Their observed-pair figures use the panel-specific permutation mean and central 95% null interval as reference lines; the plotted values are exported in each output directory.
+For tasks 03 and 04, observed-versus-permuted figures are paneled by era and location and colored by the responsible processing person. Their observed-pair figures show the panel-specific permutation mean as a solid line and the central 95% null interval as a shaded band; the plotted values are exported in each output directory.
 
 All active permutation analyses in tasks 03–07 use 10,000 permutations with a fixed random seed. Existing 100,000-permutation sensitivity analyses are not rerun by this workflow.
 

@@ -15,7 +15,7 @@ The Hunter Martin median result remains a sensitivity result (`p = 0.00160`) wit
 
 The corrected pooled summary contains all eight valid subsampler/location/era combinations. `Hunter_Martin | contemporary | TUM` and `John_Schaefer | historical | CAN` are FDR significant (both `q = 0.00600`). Pooled values are calculated with the original batch pair counts before those counts are summed, which preserves valid weighted means for people represented in multiple batches.
 
-The observed-versus-permuted figure is paneled by era and location and colored by subsampler. Empty era/location panels indicate combinations absent from the data. In the observed-pair figure, the dashed line is the batch-weighted permutation mean for that era/location panel and the dotted lines are its 2.5th and 97.5th percentiles. These are null-distribution guides, not pedigree thresholds.
+The observed-versus-permuted figure is paneled by era and location and colored by subsampler. Empty era/location panels indicate combinations absent from the data. In the observed-pair figure, a solid line marks the batch-weighted permutation mean for that era/location panel and a shaded band spans its 2.5th to 97.5th percentiles. These are null-distribution guides, not pedigree thresholds.
 
 ## Figures
 

@@ -30,7 +30,7 @@ Run scripts from the repository root. The location/era-stratified variants are p
 - All active task 03–07 analyses use 10,000 permutations and the shared random seed `123`.
 - Batch-stratum enrichment p-values receive Benjamini–Hochberg FDR correction.
 - Person-by-location/era summary tables aggregate evidence across batches while retaining the stratum.
-- Task 03 and 04 observed-versus-permuted figures facet by era/location and color points by processing person. Observed-pair figures show a dashed panel permutation mean and dotted 2.5th/97.5th null percentiles, with the underlying summaries exported as CSV files.
+- Task 03 and 04 observed-versus-permuted figures facet by era/location and color points by processing person. Observed-pair figures show a solid panel permutation mean and a shaded 2.5th-to-97.5th-percentile null band, with the underlying summaries exported as CSV files.
 - Plate analyses preserve plate identity while testing neighboring wells within location/era strata.
 - Both task 12 variants use only task 03's primary mean FDR result for tissue-subsampling evidence; the integrated task 12 otherwise uses stratified task 03–06 outputs plus pooled task 07 and tasks 08–11.
 

@@ -955,26 +955,24 @@ pair_plot <- ggplot(
       color = stratum_label
     )
   ) +
+  geom_rect(
+    data = panel_null_summary,
+    aes(
+      xmin = -Inf,
+      xmax = Inf,
+      ymin = null_lower_95,
+      ymax = null_upper_95
+    ),
+    inherit.aes = FALSE,
+    fill = "grey70",
+    alpha = 0.25
+  ) +
   geom_hline(
     data = panel_null_summary,
     aes(yintercept = permutation_mean),
-    linetype = "dashed",
+    linetype = "solid",
     color = "grey25",
     linewidth = 0.7
-  ) +
-  geom_hline(
-    data = panel_null_summary,
-    aes(yintercept = null_lower_95),
-    linetype = "dotted",
-    color = "grey45",
-    linewidth = 0.6
-  ) +
-  geom_hline(
-    data = panel_null_summary,
-    aes(yintercept = null_upper_95),
-    linetype = "dotted",
-    color = "grey45",
-    linewidth = 0.6
   ) +
   geom_boxplot(outlier.shape = NA, alpha = 0.2) +
   geom_jitter(width = 0.15, alpha = 0.65) +
@@ -982,7 +980,7 @@ pair_plot <- ggplot(
   labs(
     title = "Observed Adjacent-Pair Relatedness by Tube Stuffer",
     subtitle = paste0(
-      "Dashed: panel permutation mean; dotted: panel 95% null interval"
+      "Solid line: panel permutation mean; shading: panel 95% null interval"
     ),
     x = "Tube stuffer",
     y = "NGSremix relatedness",

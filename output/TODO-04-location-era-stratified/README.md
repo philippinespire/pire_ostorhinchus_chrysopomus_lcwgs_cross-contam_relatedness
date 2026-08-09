@@ -10,7 +10,7 @@ The only FDR-significant batch stratum was `2022-11-09 | John_Schaefer | histori
 
 The `2022-10-05 | Chandy_Jablonski | historical | CAN` mean result remained nominally significant (`p = 0.00970`) but no longer passed FDR correction (`q = 0.07759`; previously `q = 0.04795` with 1,000 permutations).
 
-The observed-versus-permuted figure is paneled by era and location and colored by tube stuffer. Empty era/location panels indicate combinations absent from the data. In the observed-pair figure, the former arbitrary `0.125` and `0.25` lines are replaced by a dashed batch-weighted permutation mean and dotted 2.5th and 97.5th percentiles for each era/location panel. These are null-distribution guides, not pedigree thresholds.
+The observed-versus-permuted figure is paneled by era and location and colored by tube stuffer. Empty era/location panels indicate combinations absent from the data. In the observed-pair figure, the former arbitrary `0.125` and `0.25` lines are replaced by a solid batch-weighted permutation mean and a shaded band spanning the 2.5th to 97.5th percentiles for each era/location panel. These are null-distribution guides, not pedigree thresholds.
 
 ## Figures
 
