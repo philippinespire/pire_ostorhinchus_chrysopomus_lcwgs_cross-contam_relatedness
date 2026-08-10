@@ -15,6 +15,7 @@ All files in this directory are generated analysis products. Each output directo
 
 ## Plate analyses
 
+- `TODO-04-plate-effect/`: Issue 7 extension linking tube-stuffer identity to two-dimensional extraction-plate adjacency with constrained identity and label permutations.
 - `TODO-05-location-era-stratified/`: preferred extraction-plate adjacency analysis within location/era strata with FDR correction, an auditable well-neighbor summary, and comparable minimum/mean/maximum well heatmaps.
 - `TODO-05/`: pooled extraction-plate sensitivity analysis.
 - `TODO-06-location-era-stratified/`: preferred library-plate adjacency analysis within location/era strata with FDR correction.

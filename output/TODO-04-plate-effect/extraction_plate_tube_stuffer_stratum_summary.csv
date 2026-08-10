@@ -1,0 +1,9 @@
+plate_key,era,location,location_era,plate_stratum,n_wells,n_extraction_dates,n_tube_stuffers,stuffer_comparison_informative,n_neighbor_pairs,n_same_stuffer_pairs,n_different_stuffer_pairs,same_stuffer_adjacency_proportion,same_stuffer_relatedness_mean,same_stuffer_relatedness_median,same_stuffer_relatedness_maximum,different_stuffer_relatedness_mean,same_minus_different_mean_relatedness
+Mix-A_005|1,historical,CAN,historical|CAN,Mix-A_005|1 | historical | CAN,24,1,2,TRUE,34,32,2,0.9411764705882353,0.11097273437499999,0.14044774999999998,0.166622,0.14699825,-0.036025515625000004
+Mix-C_005|1,contemporary,TUM,contemporary|TUM,Mix-C_005|1 | contemporary | TUM,8,1,1,FALSE,6,6,0,1,0.12204050000000001,0.120879,0.13036550000000002,NA,NA
+Mix-C_008|1,contemporary,TUM,contemporary|TUM,Mix-C_008|1 | contemporary | TUM,42,1,2,TRUE,66,63,3,0.9545454545454546,0.08643288095238096,0.0972535,0.1590315,0.10824916666666666,-0.021816285714285705
+Mix-C_010|1,contemporary,CAT,contemporary|CAT,Mix-C_010|1 | contemporary | CAT,22,1,2,TRUE,30,28,2,0.9333333333333333,0.12102305357142858,0.140308,0.210442,0.08566399999999999,0.035359053571428586
+Och-A_001|1,historical,CAT,historical|CAT,Och-A_001|1 | historical | CAT,41,1,2,TRUE,66,63,3,0.9545454545454546,0.05896716666666667,0.053401,0.151627,0.07652033333333333,-0.01755316666666666
+Och-A_001|1,historical,TUM,historical|TUM,Och-A_001|1 | historical | TUM,36,1,2,TRUE,56,53,3,0.9464285714285714,0.03918809433962264,0.036486,0.12023,0.026915166666666664,0.012272927672955979
+Och-C_001|1,contemporary,BUR,contemporary|BUR,Och-C_001|1 | contemporary | BUR,64,1,3,TRUE,93,84,9,0.9032258064516129,0.14624626785714284,0.18302649999999998,0.208277,0.17081561111111113,-0.024569343253968284
+Och-C_002|1,contemporary,CAT,contemporary|CAT,Och-C_002|1 | contemporary | CAT,40,1,2,TRUE,46,44,2,0.9565217391304348,0.12779178409090908,0.1207495,0.381784,0.14762424999999998,-0.019832465909090907

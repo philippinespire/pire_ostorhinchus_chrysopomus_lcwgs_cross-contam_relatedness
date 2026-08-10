@@ -2,6 +2,8 @@
 
 Status: complete. Implemented in `scripts/04_extraction_order_relatedness_location_era_stratified.R`.
 
+The complementary two-dimensional extraction-plate/tube-stuffer analysis requested in Issue 7 is documented in `PLANS/TODO-04-plate-effect.md`.
+
 ## Rationale
 
 Relatedness may differ naturally among locations and eras. Restricting adjacency comparisons and permutations to a shared location/era stratum reduces the chance that population structure is mistaken for an extraction-order effect.

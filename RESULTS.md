@@ -39,6 +39,14 @@ The only FDR-significant batch stratum was `2022-11-09 | John_Schaefer | histori
 
 The mean-relatedness result for `2022-10-05 | Chandy_Jablonski | historical | CAN` remained nominally significant (`p = 0.00970`) but no longer passed FDR correction (`q = 0.07759`; previously `q = 0.04795` with 1,000 permutations).
 
+### Two-dimensional tube-stuffer plate extension
+
+The Issue 7 extension combined tube-stuffer metadata with all 397 same-location and same-era orthogonal extraction-plate neighbor pairs from task 05. All pairs had complete tube-stuffer and extraction-date assignments; 373 (`93.95%`) were within the same tube stuffer and 24 crossed tube-stuffer boundaries.
+
+The primary test held the observed plate/person layout fixed and permuted specimen identities within plate, era, location, and extraction date. Two of seven multi-stuffer strata passed BH correction: `Mix-A_005|1 | historical | CAN` (observed mean `0.11097`, permutation mean `0.09814`, `p = 0.01020`, `q = 0.03570`) and `Och-A_001|1 | historical | CAT` (observed mean `0.05897`, permutation mean `0.05095`, `p = 0.00590`, `q = 0.03570`). The single-stuffer `Mix-C_005|1 | contemporary | TUM` stratum was excluded from the Issue 7 testing family.
+
+All seven multi-stuffer layouts had FDR-significant spatial clustering of tube-stuffer labels (`q = 0.00010` each), confirming that people worked in contiguous plate regions. No same-minus-different-stuffer relatedness contrast and no person-specific effect passed FDR correction. Only 24 pairs crossed tube-stuffer boundaries, so those secondary comparisons are low-powered. The extension is not added to task 12 because it overlaps task 05 extraction-plate evidence.
+
 ## Primary plate-adjacency analyses
 
 | Analysis | Location/era strata tested | Strata with at least one FDR-significant enrichment |

@@ -17,6 +17,8 @@ The preferred tissue-subsampling, extraction-order, extraction-plate, and librar
 
 For tasks 03 and 04, observed-versus-permuted figures are paneled by era and location and colored by the responsible processing person. Their observed-pair figures show the panel-specific permutation mean as a solid line and the central 95% null interval as a shaded band; the plotted values are exported in each output directory.
 
+The Issue 7 task 04/05 extension links tube-stuffer identity to the two-dimensional extraction-plate neighbor graph. It runs after task 05 and remains separate from task 12 to avoid counting the same extraction-plate evidence twice.
+
 All active permutation analyses in tasks 03–07 use 10,000 permutations with a fixed random seed. Existing 100,000-permutation sensitivity analyses are not rerun by this workflow.
 
 For task 03, mean lag-1 relatedness residual is the predeclared primary statistic, with Benjamini–Hochberg correction across the 12 testable batches. Median and maximum relatedness are sensitivity summaries only. Proportions above `0.125` and `0.25` are not calculated or tested in task 03.
@@ -31,6 +33,7 @@ source("scripts/02_calculate_relatedness_metrics.R")
 source("scripts/03_tissue_subsampling_relatedness_location_era_stratified.R")
 source("scripts/04_extraction_order_relatedness_location_era_stratified.R")
 source("scripts/05_extraction_plate_relatedness_location_era_stratified.R")
+source("scripts/04_extraction_plate_tube_stuffer_2d_adjacency.R")
 source("scripts/06_library_plate_relatedness_location_era_stratified.R")
 source("scripts/07_dilution_plate_relatedness_adjacency.R")
 source("scripts/08_index_integrity_checks_updated_for_relatedness.R")
@@ -49,6 +52,7 @@ The original pooled task 03–06 and task 12 scripts remain available as sensiti
 |---|---|
 | Tissue subsampling | `2022-02-14 | Hunter_Martin | contemporary | TUM`; `2022-09-22 | John_Schaefer | historical | CAN` |
 | Extraction order | `2022-11-09 | John_Schaefer | historical | TUM` |
+| Tube-stuffer 2D plate extension | 2 of 7 multi-stuffer plate/location/era strata |
 | Extraction plate | 6 of 8 plate/location/era strata |
 | Library plate | 6 of 8 plate/location/era strata |
 
@@ -74,6 +78,10 @@ See `RESULTS.md` for full findings and limitations.
 
 ![Extraction-plate observed and permuted relatedness](output/TODO-05-location-era-stratified/extraction_plate_location_era_observed_vs_permuted.png)
 
+### Tube-stuffer layout on extraction plates
+
+![Tube-stuffer layout on extraction plates](output/TODO-04-plate-effect/extraction_plate_tube_stuffer_layout.png)
+
 ### Library-plate effect by location and era
 
 ![Library-plate observed and permuted relatedness](output/TODO-06-location-era-stratified/library_plate_location_era_observed_vs_permuted.png)
@@ -88,7 +96,7 @@ See `RESULTS.md` for full findings and limitations.
 |---|---|---|
 | 01–02 | Build metadata and pairwise relatedness | Complete |
 | 03 | Tissue-subsampling order | Preferred stratified and pooled sensitivity analyses complete |
-| 04 | Extraction order | Preferred stratified and pooled sensitivity analyses complete |
+| 04 | Extraction order | Preferred stratified and pooled sensitivity analyses complete; Issue 7 two-dimensional tube-stuffer plate extension complete |
 | 05 | Extraction-plate adjacency | Preferred stratified and pooled sensitivity analyses complete; duplicate-well records require review |
 | 06 | Library-plate adjacency | Preferred stratified and pooled sensitivity analyses complete; all 587 stratified neighboring pairs had relatedness data |
 | 07 | Dilution-plate adjacency | Complete; all 403 neighboring pairs had relatedness data |
@@ -113,6 +121,7 @@ See `RESULTS.md` for full findings and limitations.
 - Candidate flags combine screening signals and do not classify an individual as contaminated.
 - Plate-level evidence currently propagates broadly across individuals, limiting task 12 specificity.
 - Stratified task 05 reports 77 duplicate extraction-plate well records and 1,065 metadata records without usable plate coordinates; both require review.
+- The Issue 7 extension contains only 24 different-stuffer neighbor pairs, limiting power for direct same-versus-different and person-specific comparisons.
 - Task 07 reports 127 metadata records with missing or unparsed dilution-plate coordinates.
 - Task 03 reconstructs adjacency from the complete 350-tissue source before applying the sequencing filter; 24 previously bridged pairs are now excluded.
 - Task 03 and 04 panel reference lines summarize constrained adjacency permutations; they are not pedigree thresholds or estimates of contamination prevalence.

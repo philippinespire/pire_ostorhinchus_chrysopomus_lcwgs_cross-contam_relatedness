@@ -11,6 +11,7 @@ Run scripts from the repository root. The location/era-stratified variants are p
 | 03 | `03_tissue_subsampling_relatedness_location_era_stratified.R` | `03_tissue_subsampling_relatedness_tests.R` | `output/TODO-03-location-era-stratified/`; `output/TODO-03/` |
 | 04 | `04_extraction_order_relatedness_location_era_stratified.R` | `04_extraction_order_relatedness_tests.R` | `output/TODO-04-location-era-stratified/`; `output/TODO-04/` |
 | 05 | `05_extraction_plate_relatedness_location_era_stratified.R` | `05_extraction_plate_adjacency_relatedness.R` | `output/TODO-05-location-era-stratified/`; `output/TODO-05/` |
+| 04/05 extension | `04_extraction_plate_tube_stuffer_2d_adjacency.R` | — | `output/TODO-04-plate-effect/` |
 | 06 | `06_library_plate_relatedness_location_era_stratified.R` | `06_library_plate_relatedness_adjacency.R` | `output/TODO-06-location-era-stratified/`; `output/TODO-06/` |
 | 07 | `07_dilution_plate_relatedness_adjacency.R` | — | `output/TODO-07/` |
 | 08 | `08_index_integrity_checks_updated_for_relatedness.R` | — | `output/TODO-08/` |
@@ -32,6 +33,7 @@ Run scripts from the repository root. The location/era-stratified variants are p
 - Person-by-location/era summary tables aggregate evidence across batches while retaining the stratum.
 - Task 03 and 04 observed-versus-permuted figures facet by era/location and color points by processing person. Observed-pair figures show a solid panel permutation mean and a shaded 2.5th-to-97.5th-percentile null band, with the underlying summaries exported as CSV files.
 - Plate analyses preserve plate identity while testing neighboring wells within location/era strata. Task 05 also exports each well's valid-neighbor count plus minimum, mean, and maximum relatedness, and displays the three metrics in plate/era/location-labeled heatmaps with a shared `0` to `0.4` scale.
+- The Issue 7 task 04/05 extension must run after stratified task 05. It holds the observed tube-stuffer-by-well layout fixed, permutes specimen identities within plate/era/location/date, and applies BH to the primary same-stuffer neighbor mean across seven multi-stuffer strata. A separate label permutation tests spatial clustering.
 - Both task 12 variants use only task 03's primary mean FDR result for tissue-subsampling evidence; the integrated task 12 otherwise uses stratified task 03–06 outputs plus pooled task 07 and tasks 08–11.
 
 ## Historical-versus-contemporary behavior
@@ -46,6 +48,7 @@ Run scripts from the repository root. The location/era-stratified variants are p
 
 - Scripts 01–02 currently reference generated filenames directly under `output/`, while stored files and downstream scripts use `output/relatedness/`.
 - Stratified task 05 reports 77 duplicate well records and 1,065 records without usable plate coordinates; both require review.
+- The Issue 7 plate-effect extension uses all 397 task 05 neighbor pairs, including 373 same-stuffer and 24 different-stuffer pairs. It is not integrated into task 12 because it overlaps task 05 evidence.
 - Stratified task 06 has relatedness for all 587 reconstructed neighboring pairs; task 07 has all 403.
 - Corrected task 03 retains 241 physical sequenced adjacencies and prevents 24 post-filter bridges.
 - Task 12 prioritizes 272 of 278 individuals because plate evidence is widespread. Treat this as a specificity warning, not a contamination prevalence estimate.

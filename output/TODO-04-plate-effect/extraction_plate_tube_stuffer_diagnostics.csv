@@ -1,0 +1,14 @@
+diagnostic,count,examples
+task05_neighbor_pairs,397,
+pairs_missing_tube_stuffer,0,
+pairs_with_different_extraction_dates,0,
+pairs_used_in_analysis,397,
+same_tube_stuffer_pairs,373,
+different_tube_stuffer_pairs,24,
+unique_wells_in_neighbor_graph,277,
+metadata_ids_with_multiple_tube_stuffers,0,
+metadata_ids_with_multiple_extraction_dates,0,
+inherited_task05_missing_plate_coordinates,1065,Och-ACan_001-Ex1;Och-ACan_002-Ex1;Och-ACan_003-Ex1;Och-ACan_004-Ex1;Och-ACan_005-Ex1;Och-ACan_006-Ex1;Och-ACan_007-Ex1;Och-ACan_008-Ex1;Och-ACan_009-Ex1;Och-ACan_010-Ex1
+inherited_task05_duplicate_plate_wells,77,Och-A_001|1
+inherited_task05_missing_era_or_location,0,NA
+inherited_task05_plate_individuals_missing_from_relatedness,0,NA
