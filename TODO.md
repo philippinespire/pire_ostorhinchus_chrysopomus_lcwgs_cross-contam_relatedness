@@ -47,8 +47,9 @@ Stratified task 06 has relatedness for all 587 reconstructed within-stratum neig
 - [ ] Select primary metrics for tasks 04–07 and add documented multiple-testing corrections; task 03 now has a predeclared primary mean statistic and BH correction.
 - [ ] Reassess task 12 candidate rules: 272 of 278 individuals are currently prioritized, so the screen has little specificity.
 - [ ] Decide whether plate-level significance should flag every individual on a plate or require pair-level/local supporting evidence.
-- [ ] Harmonize scripts 01–02 with the canonical `output/relatedness/` paths.
+- [x] Harmonize scripts 01–02 with the canonical `output/relatedness/` paths.
 - [ ] Separate active relatedness scripts from legacy admixture scripts and standardize filenames.
-- [ ] Record R and package versions and add an end-to-end workflow driver; active task 03–07 permutation scripts already use the shared seed `123`.
+- [x] Add an end-to-end workflow driver with preferred, core, integrity, and full profiles, and document the required R packages.
+- [ ] Record exact R and package versions in a reproducible environment lockfile; active task 03–07 permutation scripts already use the shared seed `123`.
 
 Detailed task documentation is in `PLANS/TODO-01.md` through `PLANS/TODO-13.md`.

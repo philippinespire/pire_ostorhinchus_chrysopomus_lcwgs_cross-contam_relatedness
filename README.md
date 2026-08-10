@@ -11,6 +11,46 @@ kinship     = 0.25 × k1 + 0.5 × k2
 
 Elevated relatedness near a laboratory or informatic boundary is evidence for follow-up, not proof of contamination. Genuine biological relatives, population structure, uncertainty from low-coverage sequencing, sample duplication, and sample misassignment remain alternative explanations.
 
+## Start here
+
+| I want to... | Go to... |
+|---|---|
+| Understand the main findings | [Results summary](RESULTS.md) |
+| Run or reproduce the analysis | [Requirements and quick start](#requirements-and-quick-start) and the [script guide](scripts/README.md) |
+| Find a figure or generated table | [Output guide](output/README.md) |
+| Understand the input files | [Data guide](data/README.md) |
+| Review the scientific questions | [Objectives](OBJECTIVES.md) |
+| Read a task-specific method | [Analysis plans](PLANS/) |
+| See completed and remaining work | [Analysis status](TODO.md) |
+
+The preferred results use location/era-stratified analyses for tasks 03–06 and the location/era-integrated task 12 synthesis. Pooled analyses are retained as sensitivity analyses, not as the primary results.
+
+## Requirements and quick start
+
+Run the workflow from the repository root with a current installation of R. The active scripts require `tidyverse`, `readxl`, and `janitor`. Packages such as `dplyr`, `ggplot2`, `purrr`, `readr`, `stringr`, and `tidyr` are installed with `tidyverse`.
+
+```r
+install.packages(c("tidyverse", "readxl", "janitor"))
+```
+
+The workflow driver checks the working directory, required packages, and script files before starting:
+
+```bash
+# Complete preferred workflow (default)
+Rscript scripts/run_relatedness_workflow.R
+
+# Build only the master metadata and pairwise relatedness tables
+Rscript scripts/run_relatedness_workflow.R --profile=core
+
+# Run the identifier and file-integrity checks
+Rscript scripts/run_relatedness_workflow.R --profile=integrity
+
+# Include the pooled sensitivity analyses
+Rscript scripts/run_relatedness_workflow.R --profile=full
+```
+
+The `preferred` and `full` profiles include 10,000-permutation analyses and can take substantially longer than the `core` or `integrity` profiles. Existing generated outputs are included in the repository, so readers can inspect the findings without rerunning the workflow.
+
 ## Preferred analysis
 
 The preferred tissue-subsampling, extraction-order, extraction-plate, and library-plate analyses constrain comparisons and permutations by location and era. This reduces the chance that naturally elevated within-population relatedness is mistaken for a laboratory-processing effect. The stratified scripts also report Benjamini–Hochberg false-discovery-rate corrections.
@@ -25,26 +65,7 @@ For task 03, mean lag-1 relatedness residual is the predeclared primary statisti
 
 Task 13 separately tests historical versus contemporary background relatedness. Its primary comparison is restricted to TUM K2, the only location-by-ancestry group represented in both eras, and permutes individual era labels rather than treating relatedness pairs as independent.
 
-Run the workflow from the repository root:
-
-```r
-source("scripts/01_build_relatedness_metadata_table.R")
-source("scripts/02_calculate_relatedness_metrics.R")
-source("scripts/03_tissue_subsampling_relatedness_location_era_stratified.R")
-source("scripts/04_extraction_order_relatedness_location_era_stratified.R")
-source("scripts/05_extraction_plate_relatedness_location_era_stratified.R")
-source("scripts/04_extraction_plate_tube_stuffer_2d_adjacency.R")
-source("scripts/06_library_plate_relatedness_location_era_stratified.R")
-source("scripts/07_dilution_plate_relatedness_adjacency.R")
-source("scripts/08_index_integrity_checks_updated_for_relatedness.R")
-source("scripts/09_seq_name_integrity_checks_updated_for_relatedness.R")
-source("scripts/10_decode_file_checks_updated_for_relatedness.R")
-source("scripts/11_generode_symlink_checks_updated_for_relatedness.R")
-source("scripts/12_contamination_evidence_summary_location_era_integrated.R")
-source("scripts/13_historical_vs_contemporary_relatedness.R")
-```
-
-The original pooled task 03–06 and task 12 scripts remain available as sensitivity analyses. The preferred integrated task 12 synthesis uses the location/era-stratified task 03–06 evidence together with task 07 and the integrity checks from tasks 08–11.
+The original pooled task 03–06 and task 12 scripts remain available as sensitivity analyses. The preferred integrated task 12 synthesis uses the location/era-stratified task 03–06 evidence together with task 07 and the integrity checks from tasks 08–11. See the [script guide](scripts/README.md) for the manual execution order and behavior of each analysis.
 
 ## Primary stratified results
 
@@ -90,6 +111,12 @@ See `RESULTS.md` for full findings and limitations.
 
 ![Historical versus contemporary relatedness](output/TODO-13/historical_contemporary_relatedness_by_location.png)
 
+### Relatedness distributions among neighboring plate wells
+
+![Neighboring-well relatedness by plate stage](output/plate-neighbor-relatedness-histograms/same_location_era_plate_neighbor_relatedness_histograms.png)
+
+See the [neighboring-well histogram guide](output/plate-neighbor-relatedness-histograms/README.md) for the full and location/era-stratified views.
+
 ## Workflow status
 
 | Task | Analysis | Status |
@@ -106,13 +133,16 @@ See `RESULTS.md` for full findings and limitations.
 
 ## Repository structure
 
-- `data/`: genetic results and laboratory, sample, sequencing, and provenance metadata.
-- `scripts/`: active relatedness scripts; older admixture scripts are under `scripts/duplicate_scripts/`.
-- `PLANS/`: task-specific methods and stratified-analysis extensions.
-- `output/relatedness/`: master metadata and pairwise relatedness tables.
-- `output/TODO-*/`: pooled, stratified, integrity-check, and synthesis outputs.
-- `RESULTS.md`: primary results, sensitivity context, and limitations.
-- `output/README.md`: output-directory guide.
+| Path | Contents |
+|---|---|
+| [`data/`](data/) | Genetic results and laboratory, sample, sequencing, and provenance metadata; see the [data guide](data/README.md). |
+| [`scripts/`](scripts/) | Active relatedness scripts and the workflow driver; see the [script guide](scripts/README.md). |
+| [`scripts/duplicate_scripts/`](scripts/duplicate_scripts/) | Earlier admixture-based scripts retained for provenance; these are not part of the active workflow. |
+| [`PLANS/`](PLANS/) | Task-specific methods and stratified-analysis extensions. |
+| [`output/relatedness/`](output/relatedness/) | Master metadata and pairwise relatedness tables. |
+| [`output/`](output/) | Pooled, stratified, integrity-check, synthesis, and figure outputs; see the [output guide](output/README.md). |
+| [`RESULTS.md`](RESULTS.md) | Primary results, sensitivity context, and limitations. |
+| [`TODO.md`](TODO.md) | Completed analyses and recommended follow-up work. |
 
 ## Interpretation cautions
 

@@ -1,0 +1,20 @@
+# R session and project files
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+
+# Local package libraries and caches
+r_libs/
+renv/library/
+.cache/
+
+# Editor and operating-system files
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Temporary analysis files
+*.tmp
+*.temp

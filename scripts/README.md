@@ -2,6 +2,25 @@
 
 Run scripts from the repository root. The location/era-stratified variants are preferred for tasks 03–06; pooled variants are retained for sensitivity analyses. Task 12 integrates the stratified task 03–06 results.
 
+## Quick start
+
+Install the required R packages once:
+
+```r
+install.packages(c("tidyverse", "readxl", "janitor"))
+```
+
+Then run one of the workflow profiles from the repository root:
+
+| Profile | Command | Purpose |
+|---|---|---|
+| Preferred | `Rscript scripts/run_relatedness_workflow.R` | Run the complete preferred analysis, integrity checks, synthesis, context analysis, and neighboring-well histograms. |
+| Core | `Rscript scripts/run_relatedness_workflow.R --profile=core` | Build the master metadata and pairwise relatedness tables only. |
+| Integrity | `Rscript scripts/run_relatedness_workflow.R --profile=integrity` | Run tasks 08–11 only, using the repository's existing inputs. |
+| Full | `Rscript scripts/run_relatedness_workflow.R --profile=full` | Run the preferred workflow and the pooled task 03–06 and task 12 sensitivity analyses. |
+
+The driver stops with a useful message when it is launched outside the repository root, a required package is missing, or a workflow script cannot be found. Each script runs in a separate R environment. The preferred and full profiles include 10,000-permutation analyses and can take substantially longer than the core or integrity profiles.
+
 ## Workflow
 
 | Task | Preferred script | Supporting pooled script | Output |
@@ -20,6 +39,7 @@ Run scripts from the repository root. The location/era-stratified variants are p
 | 11 | `11_generode_symlink_checks_updated_for_relatedness.R` | — | `output/TODO-11/` |
 | 12 | `12_contamination_evidence_summary_location_era_integrated.R` | `12_contamination_evidence_summary_updated_for_relatedness.R` | `output/TODO-12-location-era-integrated/`; `output/TODO-12/` |
 | 13 | `13_historical_vs_contemporary_relatedness.R` | — | `output/TODO-13/` |
+| 14 | `14_plate_neighbor_relatedness_histograms.R` | — | `output/plate-neighbor-relatedness-histograms/` |
 
 ## Stratified-analysis behavior
 
@@ -46,7 +66,7 @@ Run scripts from the repository root. The location/era-stratified variants are p
 
 ## Execution notes
 
-- Scripts 01–02 currently reference generated filenames directly under `output/`, while stored files and downstream scripts use `output/relatedness/`.
+- Scripts 01–02 create and use the canonical `output/relatedness/` directory for the master metadata and pairwise relatedness tables.
 - Stratified task 05 reports 77 duplicate well records and 1,065 records without usable plate coordinates; both require review.
 - The Issue 7 plate-effect extension uses all 397 task 05 neighbor pairs, including 373 same-stuffer and 24 different-stuffer pairs. It is not integrated into task 12 because it overlaps task 05 evidence.
 - Stratified task 06 has relatedness for all 587 reconstructed neighboring pairs; task 07 has all 403.

@@ -5,6 +5,8 @@
 
 library(tidyverse)
 
+relatedness_dir <- file.path("output", "relatedness")
+dir.create(relatedness_dir, showWarnings = FALSE, recursive = TRUE)
 
 ############################################################
 ## Load metadata
@@ -12,7 +14,7 @@ library(tidyverse)
 
 metadata <-
   read_csv(
-    "output/relatedness_master_metadata.csv",
+    file.path(relatedness_dir, "relatedness_master_metadata.csv"),
     show_col_types = FALSE
   )
 
@@ -100,12 +102,12 @@ relatedness <-
 
 write_csv(
   relatedness,
-  "output/ngsremix_relatedness_pairs.csv"
+  file.path(relatedness_dir, "ngsremix_relatedness_pairs.csv")
 )
 
 
 cat("\nSaved:\n")
-cat("output/ngsremix_relatedness_pairs.csv\n")
+cat(file.path(relatedness_dir, "ngsremix_relatedness_pairs.csv"), "\n")
 
 cat("\nRows:")
 cat(nrow(relatedness), "\n")

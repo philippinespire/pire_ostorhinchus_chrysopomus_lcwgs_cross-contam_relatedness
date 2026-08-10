@@ -8,6 +8,9 @@ library(tidyverse)
 library(readxl)
 library(janitor)
 
+relatedness_dir <- file.path("output", "relatedness")
+dir.create(relatedness_dir, showWarnings = FALSE, recursive = TRUE)
+
 ############################################################
 ## Read bam list
 ############################################################
@@ -173,10 +176,10 @@ metadata <-
 
 write_csv(
   metadata,
-  "output/relatedness_master_metadata.csv"
+  file.path(relatedness_dir, "relatedness_master_metadata.csv")
 )
 
 cat("\nSaved:\n")
-cat("output/relatedness_master_metadata.csv\n")
+cat(file.path(relatedness_dir, "relatedness_master_metadata.csv"), "\n")
 cat("\nRows:", nrow(metadata), "\n")
 cat("Columns:", ncol(metadata), "\n")

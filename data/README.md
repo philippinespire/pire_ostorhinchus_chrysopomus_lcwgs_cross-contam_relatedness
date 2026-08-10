@@ -2,6 +2,15 @@
 
 This directory contains genetic results and laboratory, sequencing, and provenance metadata for the relatedness-based cross-contamination investigation.
 
+## Data flow
+
+1. NGSremix estimates and specimen metadata in this directory are joined by `scripts/01_build_relatedness_metadata_table.R`.
+2. `scripts/02_calculate_relatedness_metrics.R` converts the NGSremix coefficients to named pairwise relatedness and kinship estimates.
+3. The generated core tables are written to `output/relatedness/`.
+4. Tasks 03–14 combine those core tables with the laboratory, plate, sequencing, and provenance metadata described below.
+
+The source spreadsheets and NGSremix files are inputs. Files under `output/` are generated products and should not be edited by hand.
+
 ## Primary relatedness inputs
 
 - `ngsRemix/ngsremix_fixed_k3`: pairwise NGSremix `k0`, `k1`, and `k2` estimates.
